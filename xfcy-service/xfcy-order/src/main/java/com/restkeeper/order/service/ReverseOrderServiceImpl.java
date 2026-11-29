@@ -1,6 +1,7 @@
 package com.restkeeper.order.service;
 
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.restkeeper.constants.OrderPayType;
 import com.restkeeper.constants.SystemCode;
 import com.restkeeper.entity.OrderEntity;
 import com.restkeeper.entity.ReverseOrder;
@@ -64,7 +65,9 @@ public class ReverseOrderServiceImpl extends ServiceImpl<ReverseOrderMapper, Rev
                 break;
             }
         }
-        if (!handled) {
+        if (!handled && isExternalAccountPay(payType)) {
+            //仅“有平台侧账务”的支付方式缺撤销处理器才是问题，需要人工介入；
+            //现金/扫码等即时支付无平台账务可撤，属正常路径
             log.warn("反结账未找到支付方式的撤销处理器, orderId={}, payType={}", orderId, payType);
         }
 
@@ -90,6 +93,14 @@ public class ReverseOrderServiceImpl extends ServiceImpl<ReverseOrderMapper, Rev
 
 
         return this.save(reverseOrder);
+    }
+
+    /**
+     * 反结时是否需要撤销平台侧外部账务：目前只有挂账会占用挂账主体额度，
+     * 现金/微信/支付宝/银行卡/免单均为即时支付，没有平台账务可撤。
+     */
+    private boolean isExternalAccountPay(Integer payType) {
+        return payType != null && payType.equals(OrderPayType.CREDIT.getType());
     }
 
 }
