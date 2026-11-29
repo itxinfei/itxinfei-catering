@@ -8,7 +8,7 @@
 
 | 组件 | 定版 |
 |---|---|
-| JDK / Spring Boot | 25.0.3 / 4.1.3 |
+| JDK / Spring Boot | 25.0.3 / 4.0.10 |
 | MySQL / Redis | 8.4.13 / 8.10.3 |
 | Elasticsearch / Kibana | 9.5.7 / 9.5.7 |
 | Nacos / RabbitMQ | 3.3.0 / 4.4.0 |
