@@ -79,11 +79,12 @@ public class ReportPayServiceImpl extends ServiceImpl<ReportPayMapper, ReportPay
         return result;
     }
 
-    //收款构成
+    //收款构成：按支付方式统计交易笔数（DTO.totalCount 语义为「收款笔数」，
+    //旧实现误把 SUM(pay_amount) 金额塞进该字段，前端展示成「4900 笔」）
     public List<PayTypeCollectDTO> getPayTypeCollect(LocalDate start, LocalDate end) {
 
         QueryWrapper<ReportPay> wrapper = new QueryWrapper<>();
-        wrapper.select("sum(pay_amount) as total_amount","pay_type")
+        wrapper.select("sum(pay_count) as pay_count","pay_type")
                 .lambda().ge(ReportPay::getPayDate,start).lt(ReportPay::getPayDate,end)
                 .isNotNull(ReportPay::getPayType)
                 .groupBy(ReportPay::getPayType);
@@ -93,7 +94,7 @@ public class ReportPayServiceImpl extends ServiceImpl<ReportPayMapper, ReportPay
         return reportPayList.stream().map(reportPay -> {
             PayTypeCollectDTO dto = new PayTypeCollectDTO();
             dto.setPayType(reportPay.getPayType());
-            dto.setTotalCount(reportPay.getTotalAmount());
+            dto.setTotalCount(reportPay.getPayCount() == null ? 0 : reportPay.getPayCount());
             dto.setPayName(PayType.getName(reportPay.getPayType()));
             return dto;
         }).collect(Collectors.toList());

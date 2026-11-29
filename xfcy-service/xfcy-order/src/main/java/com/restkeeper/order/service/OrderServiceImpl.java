@@ -195,11 +195,12 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, OrderEntity> {
      * 同一单内重复菜品只查一次价，减少跨服务往返。
      */
     private int recalcDetailAmount(List<OrderDetailEntity> details) {
-        Map<String, Integer> priceCache = new HashMap<>();
+        //同单内重复菜品只查一次库，名称/分类/单价一并缓存
+        Map<String, DishInfo> dishCache = new HashMap<>();
         int sum = 0;
         for (OrderDetailEntity detail : details) {
             checkOrderDetailParam(detail);
-            int price = resolveDishPrice(detail, priceCache);
+            int price = resolveDishPrice(detail, dishCache);
             detail.setDishPrice(price);
             //赠菜不计入订单总额：小计置 0，单价保留用于赠品价值统计
             boolean present = OrderDetailType.PRESENT_DISH.getType().equals(detail.getDetailStatus());
@@ -211,15 +212,21 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, OrderEntity> {
 
     /**
      * 查询菜品/套餐表单价：查不到或已停售直接报业务错误，避免伪造低价单。
+     * 同时回填明细的菜品名称与分类名：这两个字段是报表（销量排行 / 分类汇总）的唯一来源，
+     * 若只靠收银端回传，microapp / provider 直连入口下的单会缺名称和分类，
+     * 报表出现「未分类 / null」行。
      */
-    private int resolveDishPrice(OrderDetailEntity detail, Map<String, Integer> priceCache) {
+    private int resolveDishPrice(OrderDetailEntity detail, Map<String, DishInfo> dishCache) {
         String dishId = detail.getDishId();
         String name = detail.getDishName() == null ? dishId : detail.getDishName();
-        Integer cached = priceCache.get(dishId);
+        DishInfo cached = dishCache.get(dishId);
         if (cached != null) {
-            return cached;
+            applyDishInfo(detail, cached);
+            return cached.price;
         }
         Integer price;
+        String dishName = null;
+        String categoryName = null;
         if (SystemCode.DISH_TYPE_SETMEAL == detail.getDishType()) {
             SetMeal setMeal = setMealService.getById(dishId);
             if (setMeal == null) {
@@ -235,6 +242,10 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, OrderEntity> {
                 throw new BussinessException("套餐[" + name + "]未配置菜品，无法下单");
             }
             price = setMeal.getPrice();
+            dishName = setMeal.getName();
+            if (setMeal.getCategory() != null) {
+                categoryName = setMeal.getCategory().getName();
+            }
         } else {
             Dish dish = dishService.getById(dishId);
             if (dish == null) {
@@ -244,12 +255,46 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, OrderEntity> {
                 throw new BussinessException("菜品[" + name + "]已停售");
             }
             price = dish.getPrice();
+            dishName = dish.getName();
+            if (dish.getDishCategory() != null) {
+                categoryName = dish.getDishCategory().getName();
+            }
         }
         if (price == null || price < 0) {
             throw new BussinessException("菜品[" + name + "]价格未维护，无法下单");
         }
-        priceCache.put(dishId, price);
-        return price;
+        DishInfo info = new DishInfo(price, dishName, categoryName);
+        dishCache.put(dishId, info);
+        applyDishInfo(detail, info);
+        return info.price;
+    }
+
+    /**
+     * 回填服务端查到的菜品名称 / 分类名，仅在调用方没给时补，保留已有快照。
+     */
+    private void applyDishInfo(OrderDetailEntity detail, DishInfo info) {
+        if ((detail.getDishName() == null || detail.getDishName().isEmpty()) && info.dishName != null) {
+            detail.setDishName(info.dishName);
+        }
+        if ((detail.getDishCategoryName() == null || detail.getDishCategoryName().isEmpty())
+                && info.categoryName != null) {
+            detail.setDishCategoryName(info.categoryName);
+        }
+    }
+
+    /**
+     * 单次跨服务查询到的菜品信息，供同一单内重复菜品复用。
+     */
+    private static final class DishInfo {
+        private final int price;
+        private final String dishName;
+        private final String categoryName;
+
+        private DishInfo(int price, String dishName, String categoryName) {
+            this.price = price;
+            this.dishName = dishName;
+            this.categoryName = categoryName;
+        }
     }
 
     /**
@@ -830,32 +875,13 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, OrderEntity> {
         return result;
     }
 
-    //收款方式构成
+    //收款方式构成：按支付方式统计交易笔数（DTO.totalCount 语义为「收款笔数」）
     public List<PayTypeCollectDTO> getPayTypeCollect(LocalDate start, LocalDate end) {
 
-        List<PayTypeCollectDTO> result = new ArrayList<>();
+        List<PayTypeCollectDTO> rows = this.baseMapper.selectPayTypeCount(start, end);
 
-        QueryWrapper<OrderEntity> wrapper = new QueryWrapper<>();
-
-        wrapper.select("pay_type","SUM(pay_amount) as total_amount")
-                .lambda().ge(OrderEntity::getLastUpdateTime,start)
-                .lt(OrderEntity::getLastUpdateTime,end)
-                .eq(OrderEntity::getPayStatus,SystemCode.ORDER_STATUS_PAYED)
-                .groupBy(OrderEntity::getPayType);
-
-        List<OrderEntity> orderEntityList = this.getBaseMapper().selectList(wrapper);
-
-        orderEntityList.forEach(orderEntity -> {
-
-            PayTypeCollectDTO dto = new PayTypeCollectDTO();
-
-            dto.setPayType(orderEntity.getPayType());
-            dto.setPayName(PayType.getName(orderEntity.getPayType()));
-            dto.setTotalCount(orderEntity.getTotalAmount());
-            result.add(dto);
-        });
-
-        return result;
+        rows.forEach(dto -> dto.setPayName(PayType.getName(dto.getPayType())));
+        return rows;
     }
 
     //优惠数据统计

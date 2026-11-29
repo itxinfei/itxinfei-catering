@@ -1,38 +1,27 @@
 package com.restkeeper.dto;
 
-public enum PayType{
-    Free(0,"免单"),
-    Cash(1,"现金"),
-    WeiXin(2,"微信"),
-    AliPay(3,"支付宝"),
-    Card(4,"银行卡");
+import com.restkeeper.constants.OrderPayType;
 
-    private String name;
-    private int value;
+/**
+ * 支付方式名称字典。
+ * 枚举值真源是 {@link OrderPayType}，此处只做翻译，避免第二份枚举漏项
+ * （挂账 5 曾缺失，导致报表里支付方式名称显示为空）。
+ */
+public final class PayType {
 
-    public String getName() {
-        return name;
-    }
-
-    public int getValue() {
-        return value;
-    }
-
-    private PayType(int value,String name){
-        this.name = name;
-        this.value = value;
+    private PayType() {
     }
 
     /**
-     * 根据值获取枚举名称
-     * @param value
-     * @return
+     * 根据支付类型值获取展示名称，未匹配时返回 null。
+     * @param value 支付类型值，见 {@link OrderPayType}
      */
     public static String getName(int value){
-        for (PayType p : PayType.values()){
-            if(p.getValue() == value) return p.getName();
+        for (OrderPayType p : OrderPayType.values()){
+            if (p.getType() == value) {
+                return p.getDesc();
+            }
         }
-
         return null;
     }
 }
