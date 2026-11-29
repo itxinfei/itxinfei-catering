@@ -275,7 +275,7 @@ provider 均无 servlet context-path 配置，路径前缀全部由契约类级 
 
 ## 八、非功能需求（重构目标）
 
-1. 运行基线：JDK 25（虚拟线程）、Spring Boot 4.1.1、Spring Cloud 2025.1.4、SCA 2025.1.0.0；全反应堆编译通过。
+1. 运行基线：JDK 25（虚拟线程）、Spring Boot 4.1.3、Spring Cloud 2025.1.4、SCA 2025.1.0.0；全反应堆编译通过。
 2. 去 Dubbo：28 契约改 Spring HTTP Interface，provider/web 两端复用一套接口。
 3. 认证统一：Sa-Token 1.46 + Redis 共享会话替换自研 JWT；BCrypt 替换全部 MD5 密码。
 4. 多租户可靠：双 TenantLineInnerInterceptor + PaginationInnerInterceptor（分页最后）；HTTP 头透传替换 RpcContext；ThreadLocal 必清理。
