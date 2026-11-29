@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
   <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.4-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
   <img src="https://img.shields.io/badge/JDK-25-007396.svg?logo=openjdk&logoColor=white" alt="JDK">
   <img src="https://img.shields.io/badge/Nacos-3.1-2B6CB0.svg" alt="Nacos">
@@ -51,7 +51,7 @@
 
 「心飞餐饮」是「餐掌柜」课程项目的二次开发版：一套面向餐饮行业的多租户 SaaS。集团或单店在同一套系统内完成 **点餐 → 收银 → 挂账 → 经营报表** 的闭环，靠 `shop_id`（集团）/ `store_id`（门店）双租户字段隔离数据。
 
-课程原版的技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.1.1 + JDK 25 + Spring Cloud 2025.1.4 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.restkeeper`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃二次开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
+课程原版的技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.1.3 + JDK 25 + Spring Cloud 2025.1.4 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.restkeeper`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃二次开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
 
 ## 二、四个端
 
