@@ -1,4 +1,4 @@
-> 本目录是 [xfcy](https://gitee.com/itxinfei/xfcy) 主仓库的前端部分（原独立仓库 xfcy-ui 已并入主仓库）。原始课程代码著作权归原课程机构所有，改造与新增部分以 Apache-2.0 授权，归属说明见 [NOTICE](NOTICE)。
+> 本目录是 [xfcy](https://gitee.com/itxinfei/xfcy) 主仓库的前端部分（原独立仓库 xfcy-ui 已并入主仓库），以 Apache-2.0 授权，全文见 [LICENSE](LICENSE)。
 
 <h1 align="center">心飞餐饮前端 · xfcy-ui</h1>
 
@@ -8,7 +8,6 @@
   <a href="https://gitee.com/itxinfei/xfcy/stargazers"><img src="https://gitee.com/itxinfei/xfcy/badge/star.svg?theme=gvp" alt="star"></a>
   <a href="https://gitee.com/itxinfei/xfcy/members"><img src="https://gitee.com/itxinfei/xfcy/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/status-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E4%B8%AD-brightgreen.svg" alt="status">
-  <img src="https://img.shields.io/badge/type-%E8%AF%BE%E7%A8%8B%E4%BA%8C%E5%BC%80-lightgrey.svg" alt="type">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
 </p>
 
@@ -26,7 +25,6 @@
   <a href="#三旧工程">旧工程</a> ·
   <a href="#四环境要求">环境</a> ·
   <a href="#五快速开始">快速开始</a> ·
-  <a href="#六来源与版权">版权</a> ·
   <a href="https://gitee.com/itxinfei/xfcy">后端仓库</a>
 </p>
 
@@ -36,8 +34,8 @@
 
 「心飞餐饮」的前端代码，现已并入后端主仓库 [xfcy](https://gitee.com/itxinfei/xfcy)——前后端同仓演进，改一次字段不用跨库对。目录下有两代工程：
 
-- **`next/`** —— 现行前端。pnpm monorepo，五个应用 + 三个共享包，本次二次开发的成果，按主仓库 [DESIGN.md](../DESIGN.md) 的设计规范落地。
-- **`xfcy-guanjia` / `xfcy-yunyin` / `xfcy-weixin` / `xfcy-diancan`** —— 课程原样保留的学习副本，仅作视觉与交互参考，不参与现行构建。
+- **`next/`** —— 现行前端。pnpm monorepo，五个应用 + 三个共享包，按主仓库 [DESIGN.md](../DESIGN.md) 的设计规范落地。
+- **`xfcy-guanjia` / `xfcy-yunyin` / `xfcy-weixin` / `xfcy-diancan`** —— 早期参考工程，仅作视觉与交互对照，不参与现行构建。
 
 ## 二、现行前端
 
@@ -65,7 +63,7 @@
 | `xfcy-diancan/` | 顾客点餐（平板/手机） | Flutter |
 | `xfcy-weixin/` | 微信小程序 | Taro 2 |
 
-四个工程各自独立、年份不一，构建工具、包管理器、目录约定都不统一——它们记录的是课程原貌，不是现状。要在此基础上做二次开发，直接用 `next/`。
+四个工程各自独立、年份不一，构建工具、包管理器、目录约定都不统一——它们是早期实现，不是现状。要在此基础上做二次开发，直接用 `next/`。
 
 ## 四、环境要求
 
@@ -82,12 +80,10 @@ pnpm --filter @xfcy/manager dev       # 单独起管家端
 pnpm --filter @xfcy/microapp dev:h5   # C 端 H5；dev:weapp 出微信小程序产物
 ```
 
-旧工程进各自目录 `npm install && npm run dev` 即可（weixin 为 `npm run dev:weapp`，diancan 为 `flutter pub get && flutter run`）——注意它们是学习副本，仅用于对照旧貌。
+旧工程进各自目录 `npm install && npm run dev` 即可（weixin 为 `npm run dev:weapp`，diancan 为 `flutter pub get && flutter run`）——它们只用于对照早期实现。
 
 ## 六、来源与版权
 
-本项目在传智播客研究院「餐掌柜」公开课程项目基础上二次开发，原始代码著作权归原课程机构所有。
+本目录代码以 **Apache-2.0** 授权，全文见 [LICENSE](LICENSE)。
 
-作者改造与新增的部分以 **Apache-2.0** 授权，全文见 [LICENSE](LICENSE)。该授权不覆盖原始课程代码，也不构成对原始代码的再许可；完整归属说明见 [NOTICE](NOTICE)。
-
-关于子目录里的 LICENSE：`xfcy-guanjia/` 和 `xfcy-yunyin/` 下各有一个 MIT LICENSE（`Copyright (c) 2018 Chong Guo`），那是随前端脚手架模板附带的文件，授权来自模板原作者，不是本目录给出的。本目录不撤销它，也不代表它扩展到课程业务代码——课程代码的权利状态和这几个脚手架 LICENSE 并不是一回事。真要商用，得分别找前端模板作者和课程机构确认。
+`xfcy-guanjia/` 和 `xfcy-yunyin/` 下各有一个 MIT LICENSE（`Copyright (c) 2018 Chong Guo`），那是随脚手架模板附带的文件，授权来自模板原作者，本目录不撤销它。

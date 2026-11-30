@@ -19,12 +19,12 @@ spring:
               uri: lb://operator-web
               predicates:
                 - Path=/operator/**,/enterprise/account/**,/sysDict/**
-            # 餐掌柜收银端 BFF（8085）
+            # 心飞收银端 BFF（8085）
             - id: cash-web
               uri: lb://cash-web
               predicates:
                 - Path=/staff/login,/order/**,/sellCalculation/**,/search/**,/table/area/list,/table/log/open,/table/area/*/page/*
-            # 餐掌柜管家端 BFF（8081）
+            # 心飞管家端 BFF（8081）
             - id: enterprise-web
               uri: lb://enterprise-web
               predicates:

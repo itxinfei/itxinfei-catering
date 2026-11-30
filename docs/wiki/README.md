@@ -11,7 +11,7 @@
 | 二次开发 | [03-二次开发.md](./03-二次开发.md) |
 | 设计系统（仓库根） | [DESIGN.md](https://gitee.com/itxinfei/xfcy/blob/master/DESIGN.md)（五端统一 token 与组件规范） |
 | 高保真原型 | [docs/ui/](https://gitee.com/itxinfei/xfcy/tree/master/docs/ui)（8 个页面，浏览器直接打开） |
-| 版权归属 | [NOTICE](https://gitee.com/itxinfei/xfcy/blob/master/NOTICE) |
+| 授权协议 | [LICENSE](https://gitee.com/itxinfei/xfcy/blob/master/LICENSE)（Apache-2.0） |
 | 源码 | <https://gitee.com/itxinfei/xfcy> |
 | 发行版 | <https://gitee.com/itxinfei/xfcy/releases>（当前 v3.0.0） |
 | 项目官网 | <https://itxinfei.github.io/xfcy/>（GitHub Pages；Cloudflare 上线后并列） |

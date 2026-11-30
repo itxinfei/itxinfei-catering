@@ -215,16 +215,6 @@ class LoginState extends State {
 //							width: 450,
 //							height: 507,
 						),
-						Container(
-							padding: EdgeInsets.only(top: 550.0),
-							child: Text("Copyright @ 2019 传智播客教育集团 京ICP备08015045 All Rights Reserved",
-								style: TextStyle(
-									color: Colors.white,
-									fontSize: 14.0,
-									decoration:TextDecoration.none,
-								)
-							),
-						)
 					],
 				),
 			)

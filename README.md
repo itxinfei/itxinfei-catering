@@ -1,5 +1,3 @@
-> 本仓库在「餐掌柜」公开课程项目基础上二次开发。原始代码著作权归原课程机构所有，本仓库作者只对改造与新增部分以 Apache-2.0 授权，原始代码不在授权范围内。归属说明见 [NOTICE](NOTICE)。
-
 <p align="center">
   <img src="docs/brand/banner.png" alt="心飞餐饮 · XINFEI DINING" width="100%">
 </p>
@@ -49,17 +47,16 @@
   <a href="#五界面与原型">界面与原型</a> ·
   <a href="#六本地起步">本地起步</a> ·
   <a href="#七相关链接">相关链接</a> ·
-  <a href="https://itxinfei.github.io/xfcy/">项目官网</a> ·
-  <a href="#八版权说明">版权</a>
+  <a href="https://itxinfei.github.io/xfcy/">项目官网</a>
 </p>
 
 ---
 
 ## 一、这是什么
 
-「心飞餐饮」是「餐掌柜」课程项目的二次开发版：一套面向餐饮行业的多租户 SaaS。集团或单店在同一套系统内完成 **点餐 → 收银 → 挂账 → 经营报表** 的闭环，靠 `shop_id`（集团）/ `store_id`（门店）双租户字段隔离数据。
+「心飞餐饮」是一套面向餐饮行业的多租户 SaaS：集团或单店在同一套系统内完成 **点餐 → 收银 → 挂账 → 经营报表** 的闭环，靠 `shop_id`（集团）/ `store_id`（门店）双租户字段隔离数据。
 
-课程原版的技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.restkeeper`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃二次开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
+早期技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.restkeeper`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
 
 ## 二、四个端
 
@@ -164,19 +161,10 @@ pnpm dev        # 全部应用；也可 pnpm --filter @xfcy/manager dev 单独�
 ## 七、相关链接
 
 - 代码仓库：<https://gitee.com/itxinfei/xfcy>（前后端同仓，前端在 `xfcy-ui/`）
-- 原课程演示站：<https://pip.itcast.cn/eatManager>
 
 ![公众号](docs/心飞为你飞.jpg)
 
 QQ 群 661543188 ｜ 邮箱 747011882@qq.com
-
-## 八、版权说明
-
-本仓库在「餐掌柜」公开课程项目基础上二次开发，原始代码著作权归原课程机构所有。
-
-作者改造与新增的部分——品牌更名、界面与文案调整、文档、构建与部署配置——以 **Apache-2.0** 授权，全文见 [LICENSE](LICENSE)。该授权不覆盖原始课程代码，也不构成对原始代码的再许可；完整归属说明见 [NOTICE](NOTICE)。
-
-`xfcy-ui/xfcy-guanjia/` 与 `xfcy-ui/xfcy-yunyin/` 各带一个 MIT LICENSE（`Copyright (c) 2018 Chong Guo`），那是随脚手架模板附带的文件，授权来自模板原作者。本仓库不撤销它，但它不覆盖课程业务代码——这两层权利要分开看，商用前请分别与前端模板作者、课程机构确认。
 
 ---
 

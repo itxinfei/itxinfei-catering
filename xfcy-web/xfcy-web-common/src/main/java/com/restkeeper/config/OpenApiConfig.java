@@ -19,7 +19,7 @@ public class OpenApiConfig {
     @Bean
     public OpenAPI restkeeperOpenAPI() {
         return new OpenAPI()
-                .info(new Info().title("RestKeeper 餐掌柜 API").version("1.0"))
+                .info(new Info().title("心飞餐饮 RestKeeper API").version("1.0"))
                 .components(new Components().addSecuritySchemes(SECURITY_NAME,
                         new SecurityScheme()
                                 .type(SecurityScheme.Type.APIKEY)

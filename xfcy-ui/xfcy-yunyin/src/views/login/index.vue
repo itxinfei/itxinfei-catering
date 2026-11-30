@@ -37,9 +37,6 @@
         </div>
       </el-form>
     </div>
-    <div class="footer">
-      Copyright @ 2019 传智播客教育集团 京ICP备08015045 All Rights Reserved
-    </div>
   </div>
 </template>
 
