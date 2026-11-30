@@ -13,12 +13,12 @@
   <a href="https://gitee.com/itxinfei/xfcy/members"><img src="https://gitee.com/itxinfei/xfcy/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/status-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E4%B8%AD-brightgreen.svg" alt="status">
   <img src="https://img.shields.io/badge/type-%E8%AF%BE%E7%A8%8B%E4%BA%8C%E5%BC%80-lightgrey.svg" alt="type">
+    <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.1-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
+  <img src="https://img.shields.io/badge/JDK-25-007396.svg?logo=openjdk&logoColor=white" alt="JDK">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
-  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.1-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
-  <img src="https://img.shields.io/badge/JDK-25-007396.svg?logo=openjdk&logoColor=white" alt="JDK">
   <img src="https://img.shields.io/badge/Nacos-3.3.0-2B6CB0.svg" alt="Nacos">
   <img src="https://img.shields.io/badge/Sa--Token-1.46-4FC08D.svg" alt="Sa-Token">
   <img src="https://img.shields.io/badge/MyBatis--Plus-3.5.17-2176AE.svg" alt="MyBatis-Plus">
@@ -26,11 +26,11 @@
   <img src="https://img.shields.io/badge/MySQL-8.4-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Redis-8.10.3-DC382D.svg?logo=redis&logoColor=white" alt="Redis">
   <img src="https://img.shields.io/badge/RabbitMQ-4.4.1-FF6600.svg?logo=rabbitmq&logoColor=white" alt="RabbitMQ">
-  <img src="https://img.shields.io/badge/Elasticsearch-9.5.7-005571.svg?logo=elasticsearch&logoColor=white" alt="Elasticsearch">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Elasticsearch-9.5.7-005571.svg?logo=elasticsearch&logoColor=white" alt="Elasticsearch">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
   <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue">
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6.svg?logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Vite-6-646CFF.svg?logo=vite&logoColor=white" alt="Vite">
