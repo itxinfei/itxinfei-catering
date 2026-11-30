@@ -8,7 +8,9 @@
 |---|---|
 | 源码（Gitee） | <https://gitee.com/itxinfei/xfcy> |
 | 发行版 | <https://gitee.com/itxinfei/xfcy/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfcy/>（GitHub Pages；Cloudflare 上线后并列） |
+| 项目官网 | <https://itxinfei.github.io/xfcy/>（GitHub Pages · 海外稳）<br>Cloudflare Pages · 项目名 `xfcy`（域名部署后回填） |
+| API 文档 | <https://itxinfei.github.io/xfcy/api.html> |
+| 文档站 | <https://itxinfei.github.io/xfcy/doc.html> |
 
 ## 使用手册（Wiki）
 
@@ -30,17 +32,6 @@ Gitee Wiki 页面需仓库成员在网页端开启后粘贴上述文件内容（
 | `ui/` | 高保真静态原型 8 页：运营中心、管家端（首页/菜品）、收银端、C 端（菜单/购物车/结果），纯 HTML 浏览器直接打开 |
 | `brand/` | 横幅 banner.png / banner.html、现场场景图 scene.png |
 
-## 仅在仓库本地维护（不随仓库公开）
+## 内部资料边界
 
-以下文档涉及内部需求与方案，保留在本地工作区，不发布到公开仓库；引用它们时请线下获取：
-
-| 文件 | 内容 |
-|---|---|
-| `requirements.md` | 需求全量清单（含库表字段依据） |
-| `BUSINESS.md` | 状态机、金额口径、租户隔离等业务细则 |
-| `MIDDLEWARE_DEPLOYMENT.md` | 内网虚机中间件部署方案与验证清单 |
-| `UI_OPTIMIZATION.md` | UI 优化批次记录 |
-| `需求分析与技术选型.md` | 早期需求分析与选型过程 |
-| `仓库合并方案.md` | 多仓合并过程方案 |
-
-> 如需在公开仓库中补充业务细则，请先把内容脱敏并改写为面向外部读者的版本，再放入 `wiki/`。
+需求与方案、业务细则、中间件部署记录等仅保留在本地工作区，不随仓库公开，也不出现在线上站点；需要时线下获取。
