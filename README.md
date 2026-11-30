@@ -1,5 +1,9 @@
 > 本仓库在「餐掌柜」公开课程项目基础上二次开发。原始代码著作权归原课程机构所有，本仓库作者只对改造与新增部分以 Apache-2.0 授权，原始代码不在授权范围内。归属说明见 [NOTICE](NOTICE)。
 
+<p align="center">
+  <img src="docs/brand/banner.png" alt="心飞餐饮 · XINFEI DINING" width="100%">
+</p>
+
 <h1 align="center">心飞餐饮 · XinFei Dining</h1>
 
 <h4 align="center">多租户餐饮 SaaS —— 运营中心 / 商家管家 / 触屏收银 / 扫码点餐，共用同一套门店、菜品、订单数据</h4>
