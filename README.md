@@ -12,16 +12,19 @@
   <a href="https://gitee.com/itxinfei/xfcy/stargazers"><img src="https://gitee.com/itxinfei/xfcy/badge/star.svg?theme=gvp" alt="star"></a>
   <a href="https://gitee.com/itxinfei/xfcy/members"><img src="https://gitee.com/itxinfei/xfcy/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/status-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E4%B8%AD-brightgreen.svg" alt="status">
-  <img src="https://img.shields.io/badge/type-%E8%AF%BE%E7%A8%8B%E4%BA%8C%E5%BC%80-lightgrey.svg" alt="type">
-    <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
-  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.1-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
+  <img src="https://img.shields.io/badge/type-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91-lightgrey.svg" alt="type">
+  <img src="https://img.shields.io/badge/release-v3.0.0-C2410C.svg" alt="release">
+  <a href="https://github.com/itxinfei/xfcy"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fxfcy-181717.svg?logo=github&logoColor=white" alt="github"></a>
+  <a href="https://itxinfei.github.io/xfcy/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E5%AE%98%E7%BD%91-itxinfei.github.io%2Fxfcy-C2410C.svg" alt="site"></a>
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
   <img src="https://img.shields.io/badge/JDK-25-007396.svg?logo=openjdk&logoColor=white" alt="JDK">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Nacos-3.3.0-2B6CB0.svg" alt="Nacos">
   <img src="https://img.shields.io/badge/Sa--Token-1.46-4FC08D.svg" alt="Sa-Token">
-  <img src="https://img.shields.io/badge/MyBatis--Plus-3.5.17-2176AE.svg" alt="MyBatis-Plus">
+  <img src="https://img.shields.io/badge/MyBatis--Plus-3.5.18.1-2176AE.svg" alt="MyBatis-Plus">
   <img src="https://img.shields.io/badge/Seata-2.6.0-1C7ED6.svg" alt="Seata">
   <img src="https://img.shields.io/badge/MySQL-8.4-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Redis-8.10.3-DC382D.svg?logo=redis&logoColor=white" alt="Redis">
@@ -46,6 +49,7 @@
   <a href="#五界面与原型">界面与原型</a> ·
   <a href="#六本地起步">本地起步</a> ·
   <a href="#七相关链接">相关链接</a> ·
+  <a href="https://itxinfei.github.io/xfcy/">项目官网</a> ·
   <a href="#八版权说明">版权</a>
 </p>
 
@@ -55,7 +59,7 @@
 
 「心飞餐饮」是「餐掌柜」课程项目的二次开发版：一套面向餐饮行业的多租户 SaaS。集团或单店在同一套系统内完成 **点餐 → 收银 → 挂账 → 经营报表** 的闭环，靠 `shop_id`（集团）/ `store_id`（门店）双租户字段隔离数据。
 
-课程原版的技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.1 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.restkeeper`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃二次开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
+课程原版的技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.restkeeper`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃二次开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
 
 ## 二、四个端
 
@@ -133,11 +137,11 @@ docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.optional.ym
 docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.optional.yml --profile seata  up -d
 ```
 
-库表：先执行 [deploy/sql/init.sql](deploy/sql/init.sql) 建 4 个业务库，表结构由 Flyway V1 自动产出。
+库表：先执行 [deploy/sql/init.sql](deploy/sql/init.sql) 建 4 个业务库，再按顺序导入 [deploy/sql/](deploy/sql/) 下的 `V1__restkeeper_*.sql`（29 张表 + 视图，需手工导入，未接入自动迁移）。
 
 ### 2、后端
 
-应用 `bootstrap.yml` 默认连内网 Nacos（192.168.200.128:8848），本地需覆盖地址后再启动：
+应用 `application.yml` 默认连内网 Nacos（192.168.20.88:8848），本地需覆盖地址后再启动：
 
 ```powershell
 $env:SPRING_CLOUD_NACOS_DISCOVERY_SERVERADDR = "127.0.0.1:8848"
@@ -173,3 +177,9 @@ QQ 群 661543188 ｜ 邮箱 747011882@qq.com
 作者改造与新增的部分——品牌更名、界面与文案调整、文档、构建与部署配置——以 **Apache-2.0** 授权，全文见 [LICENSE](LICENSE)。该授权不覆盖原始课程代码，也不构成对原始代码的再许可；完整归属说明见 [NOTICE](NOTICE)。
 
 `xfcy-ui/xfcy-guanjia/` 与 `xfcy-ui/xfcy-yunyin/` 各带一个 MIT LICENSE（`Copyright (c) 2018 Chong Guo`），那是随脚手架模板附带的文件，授权来自模板原作者。本仓库不撤销它，但它不覆盖课程业务代码——这两层权利要分开看，商用前请分别与前端模板作者、课程机构确认。
+
+---
+
+仓库：[gitee.com/itxinfei/xfcy](https://gitee.com/itxinfei/xfcy)<br>
+项目官网（GitHub Pages · 海外稳）：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)<br>
+GitHub 镜像：[github.com/itxinfei/xfcy](https://github.com/itxinfei/xfcy)
