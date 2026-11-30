@@ -23,8 +23,8 @@
 docker compose -f deploy/docker-compose.yml up -d
 ```
 
-含：Nacos 3.3.0(8848/9848，控制台 8080) / MySQL 8.4.13(3306, root/123456, 自动建 4 库 + 业务账号 xf/123456) /
-Redis 8.10.3(6379, 密码 123456) / RabbitMQ 4.4.0(5672, xf/123456) /
+含：Nacos 3.3.1(8848/9848，控制台 8080) / MySQL 8.4.13(3306, root/123456, 自动建 4 库 + 业务账号 xf/123456) /
+Redis 8.10.3(6379, 密码 123456) / RabbitMQ 4.4.1(5672, xf/123456) /
 Elasticsearch 9.5.7(9200，单节点无鉴权) / Kibana 9.5.7(5601) / MinIO(9000/9001, minioadmin/itxinfei123)。
 
 可选（XXL-Job Admin、Seata）：

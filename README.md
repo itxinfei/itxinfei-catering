@@ -30,6 +30,13 @@
 </p>
 
 <p align="center">
+项目官网（两个站内容一致，按自己的网络选一个打得开的）<br>
+<a href="https://itxinfei.github.io/xfcy/"><b>itxinfei.github.io/xfcy</b></a>（GitHub Pages · 海外更稳）　·　Cloudflare Pages · 项目名 <code>xfcy</code>（域名部署后回填）
+<br>
+<sub>API 文档 <a href="https://itxinfei.github.io/xfcy/api.html">api.html</a>、文档站 <a href="https://itxinfei.github.io/xfcy/doc.html">doc.html</a> 两个站同路径都有</sub>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Elasticsearch-9.5.7-005571.svg?logo=elasticsearch&logoColor=white" alt="Elasticsearch">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
   <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue">
@@ -123,7 +130,7 @@ Spring Cloud 微服务：Nacos 注册与配置中心，网关统一路由 + Sa-T
 ### 1、中间件（Docker Compose）
 
 ```powershell
-docker compose -f deploy/docker-compose.yml up -d     # Nacos 3.3.0 / MySQL 8.4.13 / Redis 8.10.3 / RabbitMQ 4.4.1 / Elasticsearch 9.5.7
+docker compose -f deploy/docker-compose.yml up -d     # Nacos 3.3.1 / MySQL 8.4.13 / Redis 8.10.3 / RabbitMQ 4.4.1 / Elasticsearch 9.5.7
 pwsh deploy/nacos/import.ps1                          # 导入 Nacos 配置清单
 ```
 
@@ -169,5 +176,5 @@ QQ 群 661543188 ｜ 邮箱 747011882@qq.com
 ---
 
 仓库：[gitee.com/itxinfei/xfcy](https://gitee.com/itxinfei/xfcy)<br>
-项目官网（GitHub Pages · 海外稳）：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)<br>
+项目官网（两个站内容一致，按自己的网络选一个打得开的）：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)（GitHub Pages · 海外稳） · Cloudflare Pages · 项目名 <code>xfcy</code>（域名部署后回填）<br>
 GitHub 镜像：[github.com/itxinfei/xfcy](https://github.com/itxinfei/xfcy)
