@@ -74,6 +74,7 @@ GEMINI.md
 *.bak-*
 .shot/
 _site/
+.site-publish/
 tmp-verify/
 .wrangler/
 
