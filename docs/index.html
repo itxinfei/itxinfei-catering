@@ -1,119 +1,377 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>心飞餐饮 · XFCY — 多租户餐饮 SaaS，四端共用一套门店菜品订单</title>
-  <meta name="description" content="心飞餐饮（xfcy）：多租户餐饮 SaaS 服务端，运营中心 / 商家管家 / 触屏收银 / 扫码点餐四端共用同一套门店、菜品、订单数据。Spring Boot 4.0.10 + JDK 25 微服务，shop_id + store_id 双租户隔离，Seata 挂账事务。Apache-2.0，支付开发期打桩。">
-  <link rel="stylesheet" href="site/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>心飞餐饮 · XINFEI DINING — 多租户餐饮 SaaS，四端共用一套数据</title>
+<meta name="description" content="心飞餐饮（xfcy）：多租户餐饮 SaaS，运营中心 / 商家管家 / 触屏收银 / 扫码点餐共用同一套门店、菜品、订单数据。JDK 25 + Spring Boot 4.0.10 + Spring Cloud 2025.1.5 微服务，shop_id + store_id 双租户隔离，Seata 挂账事务，Apache-2.0。">
+<style>
+:root{
+  --bg:#FDF6EC;
+  --surface:#FFFFFF;
+  --surface-2:#F7E9D8;
+  --surface-3:#FFF9F0;
+  --line:#2E1E12;
+  --line-soft:#E3CFAF;
+  --brand:#E4572E;
+  --brand-dark:#C7431F;
+  --cream:#FDF6EC;
+  --ink:#2E1E12;
+  --muted:#7A6152;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;
+  --radius-sm:2px;--radius-md:4px;--radius-lg:8px;
+  --font-sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.7;max-width:100%;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:800}
+p{margin:0}
+a{color:inherit}
+code,pre{font-family:var(--font-mono)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--cream);padding:var(--space-3) var(--space-4);z-index:20}
+.skip:focus{left:var(--space-4);top:var(--space-4)}
+
+.container{width:100%;max-width:1120px;margin-inline:auto;padding-inline:var(--space-5)}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:2px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:var(--space-5);padding-block:var(--space-3);flex-wrap:wrap}
+.brandmark{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;min-width:0}
+.brandmark .glyph{width:32px;height:32px;flex:0 0 auto;background:var(--brand);border:2px solid var(--line);border-radius:var(--radius-sm);
+  display:grid;place-items:center;color:#FFFFFF;font-family:var(--font-mono);font-weight:700;font-size:14px}
+.brandmark .name{font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.brandmark .name small{display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.12em;font-weight:400}
+.navlinks{display:flex;gap:var(--space-4);margin-left:auto;flex-wrap:wrap}
+.navlinks a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding-block:var(--space-1);border-bottom:2px solid transparent}
+.navlinks a:hover{border-bottom-color:var(--brand);color:var(--brand-dark)}
+.topacts{display:flex;gap:var(--space-2);flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:40px;
+  padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);border:2px solid var(--line);
+  font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;line-height:1.4;background:var(--surface)}
+.btn-primary{background:var(--brand);border-color:var(--line);color:#FFFFFF;box-shadow:3px 3px 0 var(--line)}
+.btn-primary:hover{background:var(--brand-dark);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.btn-ghost{background:var(--surface);color:var(--ink);box-shadow:3px 3px 0 var(--line)}
+.btn-ghost:hover{background:var(--surface-2);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.btn-sm{min-height:32px;padding:var(--space-1) var(--space-3);font-size:13px;box-shadow:2px 2px 0 var(--line)}
+.btn-sm:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--line)}
+
+/* ---------- Hero ---------- */
+.hero{padding-block:var(--space-8) var(--space-7);background:var(--cream);border-bottom:2px solid var(--line);
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,var(--line-soft) 31px 32px);}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--space-7);align-items:center}
+.kicker{display:inline-block;background:var(--ink);color:var(--cream);font-family:var(--font-mono);font-size:12px;
+  letter-spacing:.18em;padding:var(--space-1) var(--space-3);border-radius:var(--radius-sm);text-transform:uppercase}
+.hero h1{font-size:42px;letter-spacing:-.01em;margin-block:var(--space-4) var(--space-5)}
+.hero h1 em{font-style:normal;background:var(--brand);color:#FFFFFF;padding-inline:var(--space-2);border:2px solid var(--line);border-radius:var(--radius-sm);white-space:nowrap}
+.lead{color:var(--muted);font-size:16.5px;max-width:56ch}
+.dual{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin-block:var(--space-5);
+  padding:var(--space-3) var(--space-4);border:2px dashed var(--line);border-radius:var(--radius-md);background:var(--surface-3);
+  font-family:var(--font-mono);font-size:13px;color:var(--ink)}
+.dual a{color:var(--brand-dark);text-decoration:none;border-bottom:2px solid var(--brand)}
+.dual a:hover{color:var(--brand)}
+.hero-cta{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-6)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);max-width:520px}
+.stat{border:2px solid var(--line);border-radius:var(--radius-md);background:var(--surface);padding:var(--space-3);box-shadow:4px 4px 0 var(--line-soft)}
+.stat b{display:block;font-family:var(--font-mono);font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.1}
+.stat span{font-size:13px;color:var(--ink);font-weight:600}
+
+.board-figure{margin:0}
+.board{border:2px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:6px 6px 0 var(--line-soft);overflow:hidden}
+.board svg{display:block;width:100%;height:auto}
+figcaption{margin-top:var(--space-3);font-size:12.5px;color:var(--muted)}
+
+/* ---------- 区块 ---------- */
+.section{padding-block:var(--space-8)}
+.section + .section{border-top:2px solid var(--line)}
+.section-head{display:flex;gap:var(--space-5);align-items:flex-start;max-width:900px;margin-bottom:var(--space-6)}
+.section-no{font-family:var(--font-mono);font-size:44px;font-weight:700;color:var(--brand);line-height:1;flex:0 0 auto}
+.section-head h2{font-size:28px;margin-bottom:var(--space-3)}
+.section-head p{color:var(--muted);font-size:15.5px}
+.section-head .txt{min-width:0}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-md);padding:var(--space-5);
+  box-shadow:4px 4px 0 var(--line-soft);display:flex;flex-direction:column;gap:var(--space-3)}
+.card:hover{box-shadow:6px 6px 0 var(--line);transform:translate(-1px,-1px)}
+.card .tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--brand-dark);text-transform:uppercase}
+.card h3{font-size:17.5px}
+.card p{color:var(--muted);font-size:14.5px}
+.card p strong{color:var(--ink);font-weight:700}
+
+/* ---------- 业务链路（票根） ---------- */
+.tickets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.ticket{position:relative;background:var(--surface);border:2px solid var(--line);padding:var(--space-4);margin-right:var(--space-3);border-radius:var(--radius-sm)}
+.ticket:not(:last-child)::after{content:"";position:absolute;top:50%;right:calc(var(--space-3) * -1);width:var(--space-3);height:2px;background:var(--brand)}
+.ticket .no{font-family:var(--font-mono);font-size:12px;color:var(--brand-dark);letter-spacing:.12em}
+.ticket h3{font-size:16px;margin-block:var(--space-2)}
+.ticket p{font-size:13px;color:var(--muted)}
+.ticket .api{display:inline-block;margin-top:var(--space-2);font-family:var(--font-mono);font-size:11.5px;
+  background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:var(--space-1) var(--space-2);color:var(--ink)}
+
+/* ---------- 技术栈 ---------- */
+.badges{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.badge{font-family:var(--font-mono);font-size:13px;font-weight:700;color:#FFFFFF;background:var(--brand);
+  border:2px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-1) var(--space-3)}
+.badge:hover{background:var(--brand-dark)}
+.badge.neutral{background:var(--surface);color:var(--ink)}
+.badge.neutral:hover{background:var(--surface-2);color:var(--brand-dark)}
+
+/* ---------- 快速开始 ---------- */
+.codeblock{border:2px solid var(--line);border-radius:var(--radius-md);background:var(--surface);box-shadow:5px 5px 0 var(--line-soft);overflow:hidden}
+.codeblock-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-2) var(--space-4);border-bottom:2px solid var(--line);background:var(--surface-2)}
+.codeblock-bar span{font-family:var(--font-mono);font-size:12px;color:var(--ink);letter-spacing:.08em;font-weight:700}
+.copy{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius-sm);
+  font-family:var(--font-mono);font-size:12.5px;font-weight:700;padding:var(--space-1) var(--space-3);cursor:pointer;min-height:32px;box-shadow:2px 2px 0 var(--line)}
+.copy:hover{background:var(--brand);color:#FFFFFF}
+.codeblock pre{margin:0;padding:var(--space-4);overflow-x:auto;color:var(--ink);font-size:13.5px;line-height:1.75}
+.codeblock pre .cm{color:#A08A76}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-5)}
+.note{border:2px solid var(--line);background:var(--surface-3);padding:var(--space-4);border-radius:var(--radius-md)}
+.note h3{font-size:14px;color:var(--brand-dark);margin-bottom:var(--space-2);font-family:var(--font-mono);letter-spacing:.06em}
+.note p{font-size:13.5px;color:var(--muted)}
+
+/* ---------- 页脚 ---------- */
+.footer{border-top:2px solid var(--line);padding-block:var(--space-6);background:var(--ink);color:var(--cream)}
+.footer a{color:var(--cream);text-decoration:none;border-bottom:2px solid var(--brand)}
+.footer a:hover{color:var(--brand)}
+.footer-links{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:14px;font-weight:600}
+.footer-meta{font-size:12.5px;color:#C9B6A4;margin-top:var(--space-4);font-family:var(--font-mono)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1280px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+  .board-figure{max-width:600px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  .ticket{margin-right:0}
+  .ticket::after{display:none}
+  .section-head{gap:var(--space-4)}
+  .section-no{font-size:36px}
+}
+@media (max-width:768px){
+  body{font-size:15px}
+  .container{padding-inline:var(--space-4)}
+  .hero{padding-block:var(--space-7) var(--space-6)}
+  .hero h1{font-size:30px}
+  .lead{font-size:15.5px}
+  .section{padding-block:var(--space-7)}
+  .section-head{flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-5)}
+  .section-no{font-size:28px}
+  .section-head h2{font-size:23px}
+  .stats{gap:var(--space-3)}
+  .stat b{font-size:22px}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .tickets{grid-template-columns:minmax(0,1fr)}
+  .notes{grid-template-columns:minmax(0,1fr)}
+  .navlinks{display:none}
+  .dual{font-size:12px}
+  .btn-primary,.btn-ghost{width:100%}
+  .hero-cta .btn{width:100%}
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">跳到正文</a>
 
-<header class="nav">
-  <div class="container nav-inner">
-    <a class="nav-logo" href="#top">心飞餐饮<span class="nav-logo-sub">xfcy</span></a>
-    <nav class="nav-links">
-      <a href="#services">服务与端口</a>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brandmark" href="#top" aria-label="心飞餐饮首页">
+      <span class="glyph" aria-hidden="true">CY</span>
+      <span class="name">心飞餐饮<small>XINFEI DINING · xfcy</small></span>
+    </a>
+    <nav class="navlinks" aria-label="页面导航">
+      <a href="#features">核心能力</a>
+      <a href="#flow">业务流程</a>
       <a href="#stack">技术栈</a>
       <a href="#start">快速开始</a>
-      <a href="#docs">文档</a>
     </nav>
-    <div class="nav-actions">
-      <a class="btn btn-outline" href="https://gitee.com/itxinfei/xfcy" target="_blank" rel="noopener">Gitee</a>
-      <a class="btn btn-primary" href="https://github.com/itxinfei/xfcy" target="_blank" rel="noopener">GitHub</a>
+    <div class="topacts">
+      <a class="btn btn-ghost btn-sm" href="https://itxinfei.github.io/xfcy/" target="_blank" rel="noopener">GitHub Pages</a>
+      <a class="btn btn-ghost btn-sm" href="https://xfcy.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/itxinfei/xfcy" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
   </div>
 </header>
 
+<main id="main">
 <section class="hero" id="top">
   <div class="container hero-grid">
     <div>
-      <h1>多租户餐饮 SaaS 服务端<br>四端共用一套门店菜品订单</h1>
-      <p class="lead">集团或单店在同一套系统内完成「点餐 → 收银 → 挂账 → 经营报表」闭环：运营中心管准入，管家端管品牌门店与菜品，收银端管台面，顾客扫码管自己那一单。靠 <code>shop_id</code>（集团）+ <code>store_id</code>（门店）双租户字段隔离数据。</p>
-      <div class="badges">
-        <span class="tag">Spring Boot 4.0.10</span>
-        <span class="tag">JDK 25</span>
-        <span class="tag">四端 BFF</span>
-        <span class="tag">双租户隔离</span>
-        <span class="tag">Seata 分布式事务</span>
-        <span class="tag">Elasticsearch 检索</span>
-        <span class="tag">Vue 3 + Taro 4</span>
-        <span class="tag">Apache-2.0</span>
+      <span class="kicker">MULTI-TENANT RESTAURANT SAAS · v3.0.0</span>
+      <h1>一套数据<br>撑住<em>四个端</em></h1>
+      <p class="lead">集团或单店在同一套系统内完成「点餐 → 收银 → 挂账 → 经营报表」闭环。运营中心管准入，管家端管品牌门店与菜品，收银端管台面，顾客扫码管自己那一单——靠 <code>shop_id</code>（集团）+ <code>store_id</code>（门店）双租户字段隔离数据。</p>
+      <div class="dual">
+        <span>GitHub Pages　<a href="https://itxinfei.github.io/xfcy/" target="_blank" rel="noopener">itxinfei.github.io/xfcy</a></span>
+        <span>Cloudflare Pages　<a href="https://xfcy.pages.dev/" target="_blank" rel="noopener">xfcy.pages.dev</a></span>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#start">快速开始</a>
-        <a class="btn btn-outline" href="https://gitee.com/itxinfei/xfcy/releases" target="_blank" rel="noopener">发行版 v3.0.0</a>
-        <a class="btn btn-outline" href="#docs">使用文档</a>
+        <a class="btn btn-primary" href="https://xfcy.pages.dev/" target="_blank" rel="noopener">打开 Cloudflare Pages 站</a>
+        <a class="btn btn-ghost" href="https://github.com/itxinfei/xfcy" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
       <div class="stats">
-        <div><div class="num">4</div><div class="lab">业务端</div></div>
-        <div><div class="num">29</div><div class="lab">数据表</div></div>
-        <div><div class="num">5</div><div class="lab">前端应用</div></div>
-        <div><div class="num">18</div><div class="lab">单元测试</div></div>
+        <div class="stat"><b>4</b><span>业务端</span></div>
+        <div class="stat"><b>5</b><span>前端应用</span></div>
+        <div class="stat"><b>29</b><span>数据表 + 视图</span></div>
       </div>
     </div>
-    <figure class="hero-shot">
-      <img src="site/shots/cashier.png" alt="触屏收银原型">
-      <figcaption>触屏收银原型 · 分类菜品网格 + 订单明细，命中区按触屏标准设计</figcaption>
+    <figure class="board-figure">
+      <div class="board">
+        <svg viewBox="0 0 480 360" role="img" aria-label="菜单格与桌台编号示意">
+          <rect x="0" y="0" width="480" height="360" fill="#FFF9F0"/>
+          <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#2E1E12">
+            <rect x="24" y="24" width="204" height="132" fill="#F7E9D8" stroke="#2E1E12" stroke-width="2"/>
+            <text x="40" y="52" font-size="12" fill="#C7431F" font-family="ui-monospace,Consolas,monospace">MENU 01</text>
+            <text x="40" y="80" font-weight="700">招牌热菜</text>
+            <line x1="40" y1="96" x2="204" y2="96" stroke="#E3CFAF" stroke-width="2" stroke-dasharray="6 6"/>
+            <text x="40" y="120" color="#7A6152">分类 · 价格 · 沽清</text>
+            <rect x="252" y="24" width="204" height="132" fill="#FFFFFF" stroke="#2E1E12" stroke-width="2"/>
+            <text x="268" y="52" font-size="12" fill="#C7431F" font-family="ui-monospace,Consolas,monospace">MENU 02</text>
+            <text x="268" y="80" font-weight="700">凉菜与汤</text>
+            <line x1="268" y1="96" x2="436" y2="96" stroke="#E3CFAF" stroke-width="2" stroke-dasharray="6 6"/>
+            <text x="268" y="120" fill="#7A6152">按分类检索 · ES</text>
+          </g>
+          <g font-family="ui-monospace,Consolas,monospace">
+            <rect x="24" y="180" width="96" height="72" fill="#E4572E" stroke="#2E1E12" stroke-width="2"/>
+            <text x="72" y="222" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">A1</text>
+            <rect x="144" y="180" width="96" height="72" fill="#FFFFFF" stroke="#2E1E12" stroke-width="2"/>
+            <text x="192" y="222" text-anchor="middle" fill="#2E1E12" font-size="20" font-weight="700">A2</text>
+            <rect x="264" y="180" width="96" height="72" fill="#FFFFFF" stroke="#2E1E12" stroke-width="2"/>
+            <text x="312" y="222" text-anchor="middle" fill="#2E1E12" font-size="20" font-weight="700">B1</text>
+            <rect x="384" y="180" width="72" height="72" fill="#F7E9D8" stroke="#2E1E12" stroke-width="2"/>
+            <text x="420" y="222" text-anchor="middle" fill="#C7431F" font-size="20" font-weight="700">B2</text>
+          </g>
+          <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7A6152">
+            <rect x="24" y="276" width="432" height="60" fill="#FFFFFF" stroke="#2E1E12" stroke-width="2"/>
+            <text x="40" y="302">开台 → 点餐 → 加菜 / 退菜 → 结账 → 反结账</text>
+            <text x="40" y="322" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#C7431F">/table/log/open · /order/add · /order/pay · /order/reverse</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>界面示意：菜单格与桌台编号，非真实门店数据。原型为 docs/ui/ 下的静态页面，触屏命中区按收银场景设计。</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="section" id="services">
+<section class="section" id="features">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">SERVICES</span>
-      <h2>服务拆分与端口</h2>
-      <p>网关统一入口，BFF 按端拆分，provider 按业务域拆分；operator / shop / es 只暴露服务，不占独立 Web 端口。</p>
+      <span class="section-no">01</span>
+      <div class="txt">
+        <h2>核心能力</h2>
+        <p>四端权限边界清楚、互不越界；B 端三端与 C 端共用同一套门店、菜品、订单、桌台数据。</p>
+      </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>服务</th><th class="num">端口</th><th>职责</th></tr></thead>
-        <tbody>
-          <tr><td><code>xfcy-gateway</code></td><td class="num">8080</td><td>网关：路由、CORS、Sa-Token 校验、租户上下文注入</td></tr>
-          <tr><td><code>xfcy-enterprise-web</code></td><td class="num">8081</td><td>管家端 BFF</td></tr>
-          <tr><td><code>xfcy-operator-web</code></td><td class="num">8083</td><td>运营中心 BFF</td></tr>
-          <tr><td><code>xfcy-cash-web</code></td><td class="num">8085</td><td>触屏收银 BFF</td></tr>
-          <tr><td><code>xfcy-microapp-web</code></td><td class="num">8087</td><td>扫码点餐 BFF（context-path <code>/microApp</code>）</td></tr>
-          <tr><td><code>xfcy-order</code></td><td class="num">9992</td><td>订单域 provider：开台、点餐、结账、反结账</td></tr>
-          <tr><td><code>xfcy-store</code></td><td class="num">9991</td><td>门店域 provider：菜品、套餐、桌台、挂账、报表</td></tr>
-          <tr><td><code>xfcy-service-job</code></td><td class="num">8001</td><td>定时任务（XXL-Job）</td></tr>
-          <tr><td><code>xfcy-service-mq</code></td><td class="num">8089</td><td>消息消费（RabbitMQ，如开通短信）</td></tr>
-        </tbody>
-      </table>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">TENANCY</span>
+        <h3>双租户字段隔离</h3>
+        <p><code>shop_id</code>（集团）+ <code>store_id</code>（门店）贯穿查询，网关注入租户上下文，Redis 共享会话。运营方管准入，集团与店长各管自己的店。</p>
+      </article>
+      <article class="card">
+        <span class="tag">ONBOARDING</span>
+        <h3>入驻开通</h3>
+        <p>运营中心开通企业账号（8 位随机 shopId + 6 位随机密码），经 RabbitMQ 异步下发短信；试用 7 天，到期转正式或续费。</p>
+      </article>
+      <article class="card">
+        <span class="tag">ORDER LINE</span>
+        <h3>堂食主线闭环</h3>
+        <p>开台 → 点餐 → 加菜 / 退菜 → 结账。现金走 <code>/order/pay</code>，挂账走 <code>/order/pay/credit</code>；已结订单可反结账回退为未付并留痕。</p>
+      </article>
+      <article class="card">
+        <span class="tag">TRANSACTION</span>
+        <h3>挂账走分布式事务</h3>
+        <p>Seata 2.6.0 承载挂账链路，同步累加挂账主体额度；后续在管家端还款，<code>/credit/repayment</code> 落账。</p>
+      </article>
+      <article class="card">
+        <span class="tag">SCAN ORDER</span>
+        <h3>扫码点餐复用订单域</h3>
+        <p>顾客扫桌上二维码进门店页，按分类或搜索（Elasticsearch）浏览菜品与套餐，购物车下单复用 <code>/order/add</code>，支付开发期打桩。</p>
+      </article>
+      <article class="card">
+        <span class="tag">FRONTEND</span>
+        <h3>四端五应用</h3>
+        <p><code>xfcy-ui/next/</code> pnpm monorepo：operator / manager / cashier / microapp / playground 五应用 + ui、api、auth 三个 packages；B 端 Vue 3 + TS + Vite，C 端 Taro 4 编译到小程序与 H5。</p>
+      </article>
     </div>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-no">02</span>
+      <div class="txt">
+        <h2>业务链路：从开通到报表</h2>
+        <p>五个节点是真实调用顺序，接口名写在票面上，便于对照仓库代码。</p>
+      </div>
+    </div>
+    <ol class="tickets">
+      <li class="ticket">
+        <span class="no">STEP 01</span>
+        <h3>开通企业账号</h3>
+        <p>运营中心建号，RabbitMQ 异步发短信；试用 7 天。</p>
+        <span class="api">operator-web :8083</span>
+      </li>
+      <li class="ticket">
+        <span class="no">STEP 02</span>
+        <h3>维护门店与菜品</h3>
+        <p>品牌、门店、菜品分类与套餐、桌台区域、员工与权限。</p>
+        <span class="api">enterprise-web :8081</span>
+      </li>
+      <li class="ticket">
+        <span class="no">STEP 03</span>
+        <h3>开台点餐</h3>
+        <p>开台后记桌面；点餐与加菜同端点，退菜单独端点。</p>
+        <span class="api">cash-web :8085</span>
+      </li>
+      <li class="ticket">
+        <span class="no">STEP 04</span>
+        <h3>结账与挂账</h3>
+        <p>现金直接结；挂账走 Seata，额度同步累加；可反结账。</p>
+        <span class="api">/order/pay · /order/pay/credit</span>
+      </li>
+      <li class="ticket">
+        <span class="no">STEP 05</span>
+        <h3>报表与还款</h3>
+        <p>经营报表看台面与挂账；挂账在管家端还款销账。</p>
+        <span class="api">/credit/repayment</span>
+      </li>
+    </ol>
   </div>
 </section>
 
 <section class="section" id="stack">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">STACK</span>
-      <h2>技术栈</h2>
-      <p>版本以仓库 pom.xml 为准；中间件定版见《部署手册-中间件与数据》。</p>
+      <span class="section-no">03</span>
+      <div class="txt">
+        <h2>技术栈</h2>
+        <p>版本取自 README 的徽章与部署命令；中间件定版以《部署手册-中间件与数据》为准。</p>
+      </div>
     </div>
-    <div class="card-grid">
-      <div class="card"><h3>后端基线</h3><p>JDK 25 · Spring Boot 4.0.10 · Spring Cloud 2025.1.5 · Spring Cloud Alibaba 2025.1.0.0 · Nacos 3.3.x 注册与配置。</p></div>
-      <div class="card"><h3>数据与事务</h3><p>MySQL 8.4 + MyBatis-Plus 3.5.18.1；挂账链路走 Seata 2.6.0，同步累加挂账主体额度。</p></div>
-      <div class="card"><h3>检索与消息</h3><p>Redis 8.10 共享会话；Elasticsearch 9.5 菜品检索；RabbitMQ 承载异步消息（开通短信等）。</p></div>
-      <div class="card"><h3>治理与调度</h3><p>Sa-Token 1.46 鉴权（C 端独立 StpLogic）；XXL-Job 3.3.2 定时任务；springdoc 接口文档。</p></div>
-      <div class="card"><h3>前端 monorepo</h3><p><code>xfcy-ui/next/</code> pnpm 工程：operator / manager / cashier / microapp / playground 五应用 + ui、api、auth 三个 packages；B 端 Vue 3 + TS + Vite，C 端 Taro 4。</p></div>
-      <div class="card"><h3>交付与部署</h3><p>deploy/ 提供 compose（含可选 XXL-Job / Seata profile）、Nacos 配置清单与导入脚本、4 库建库脚本、29 张表的 DDL、重启脚本。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="shots">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">SCREENSHOTS</span>
-      <h2>界面一瞥</h2>
-      <p>高保真静态原型（<code>docs/ui/</code>），纯 HTML，浏览器直接打开；新前端按此落地。</p>
-    </div>
-    <div class="shot-grid">
-      <figure class="shot"><img src="site/shots/cashier.png" alt="触屏收银原型"><figcaption>触屏收银 · 分类网格 + 订单明细</figcaption></figure>
-      <figure class="shot"><img src="site/shots/manager.png" alt="商家管家原型"><figcaption>商家管家 · 经营总览</figcaption></figure>
-      <figure class="shot"><img src="site/shots/microapp-menu.png" alt="扫码点餐原型"><figcaption>扫码点餐 · 分类菜单</figcaption></figure>
+    <div class="badges">
+      <span class="badge">JDK 25</span>
+      <span class="badge">Spring Boot 4.0.10</span>
+      <span class="badge">Spring Cloud 2025.1.5</span>
+      <span class="badge">Spring Cloud Alibaba 2025.1.0.0</span>
+      <span class="badge">Nacos 3.3.0</span>
+      <span class="badge">Sa-Token 1.46</span>
+      <span class="badge">MyBatis-Plus 3.5.18.1</span>
+      <span class="badge">Seata 2.6.0</span>
+      <span class="badge">MySQL 8.4</span>
+      <span class="badge">Redis 8.10.3</span>
+      <span class="badge">RabbitMQ 4.4.1</span>
+      <span class="badge">Elasticsearch 9.5.7</span>
+      <span class="badge">Vue 3</span>
+      <span class="badge">TypeScript 5</span>
+      <span class="badge">Vite 6</span>
+      <span class="badge">Taro 4</span>
+      <span class="badge neutral">Apache-2.0</span>
     </div>
   </div>
 </section>
@@ -121,53 +379,92 @@
 <section class="section" id="start">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">GET STARTED</span>
-      <h2>快速开始</h2>
-      <p>环境：JDK 25、Maven 3.9+、Node ≥ 18 + pnpm、Docker Desktop。详细步骤见 Wiki《快速开始》。</p>
+      <span class="section-no">04</span>
+      <div class="txt">
+        <h2>快速开始</h2>
+        <p>环境：JDK 25、Maven 3.9+、Node ≥ 18 + pnpm、Docker Desktop。默认配置连内网 Nacos，本地跑用同名环境变量覆盖地址。仓库：<a href="https://gitee.com/itxinfei/xfcy" target="_blank" rel="noopener">Gitee · gitee.com/itxinfei/xfcy</a>　·　<a href="https://github.com/itxinfei/xfcy" target="_blank" rel="noopener">GitHub · github.com/itxinfei/xfcy</a></p>
+      </div>
     </div>
-<pre>git clone https://gitee.com/itxinfei/xfcy.git
+    <div class="codeblock">
+      <div class="codeblock-bar">
+        <span>powershell · 本地起步</span>
+        <button class="copy" id="copy-btn" type="button" aria-live="polite">复制命令</button>
+      </div>
+      <pre><code id="start-code"><span class="cm"># 克隆仓库（地址见上一行链接），然后进入目录</span>
+git clone &lt;仓库地址&gt;
 cd xfcy
-mvn clean install -DskipTests
 
-# 中间件一键起（Nacos / MySQL / Redis / RabbitMQ / ES / Kibana / MinIO）
+<span class="cm"># 中间件一键起（Nacos / MySQL / Redis / RabbitMQ / Elasticsearch）</span>
 docker compose -f deploy/docker-compose.yml up -d
 pwsh deploy/nacos/import.ps1
 
-# 建库导表（4 库 + 29 张表，脚本需手工导入）
-docker exec -i &lt;mysql容器&gt; mysql -uroot -p123456 &lt; deploy/sql/init.sql
+<span class="cm"># 建 4 个业务库，再按顺序导入 deploy/sql 下的建表脚本（29 张表 + 视图）</span>
+<span class="cm"># 启动顺序：provider → 各端 BFF → 网关</span>
+$env:SPRING_CLOUD_NACOS_DISCOVERY_SERVERADDR = "127.0.0.1:8848"
+$env:SPRING_CLOUD_NACOS_CONFIG_SERVERADDR    = "127.0.0.1:8848"
 
-# 启动顺序：provider → BFF → 网关（端口见上表）
-mvn -f xfcy-gateway/pom.xml spring-boot:run</pre>
-    <p class="notice">默认配置连内网 Nacos（192.168.20.88:8848）。本地跑用同名环境变量覆盖 discovery 与 config 两组地址；<strong>网关与 Nacos 控制台都用 8080，同机部署必须错开</strong>。细节见 Wiki《部署与运维》。</p>
-  </div>
-</section>
-
-<section class="section" id="docs">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">DOCS</span>
-      <h2>文档与入口</h2>
-      <p>先按任务挑一篇 Wiki，再动手。</p>
+<span class="cm"># 前端</span>
+cd xfcy-ui/next
+pnpm install
+pnpm dev</code></pre>
     </div>
-    <ul class="entry-list">
-      <li><a href="https://gitee.com/itxinfei/xfcy/tree/master/docs/wiki" target="_blank" rel="noopener"><span class="t">快速开始 Wiki</span><span class="d">构建、建库导表、Nacos 导入、启动顺序、常见失败</span></a></li>
-      <li><a href="https://gitee.com/itxinfei/xfcy/tree/master/docs/wiki" target="_blank" rel="noopener"><span class="t">部署与运维 Wiki</span><span class="d">中间件清单、打包、生产启动坑、备份、监控入口</span></a></li>
-      <li><a href="https://gitee.com/itxinfei/xfcy/tree/master/docs/wiki" target="_blank" rel="noopener"><span class="t">二次开发 Wiki</span><span class="d">分层、加业务域步骤、双租户与状态机注意、验证</span></a></li>
-      <li><a href="https://gitee.com/itxinfei/xfcy/blob/master/DESIGN.md" target="_blank" rel="noopener"><span class="t">DESIGN.md（设计系统）</span><span class="d">五端统一 token、组件与状态语义</span></a></li>
-      <li><a href="https://gitee.com/itxinfei/xfcy/tree/master/docs/ui" target="_blank" rel="noopener"><span class="t">高保真原型</span><span class="d">8 个静态页面，浏览器直接打开</span></a></li>
-      <li><a href="https://gitee.com/itxinfei/xfcy/releases" target="_blank" rel="noopener"><span class="t">发行版 v3.0.0</span><span class="d">发布说明与部署工具包（不含源码）</span></a></li>
-      <li><a href="https://gitee.com/itxinfei/xfcy" target="_blank" rel="noopener"><span class="t">Gitee 源码</span><span class="d">主仓库，Star / Fork 在这里</span></a></li>
-      <li><a href="https://github.com/itxinfei/xfcy" target="_blank" rel="noopener"><span class="t">GitHub 镜像</span><span class="d">海外访问入口，同步更新</span></a></li>
-    </ul>
+    <div class="notes">
+      <div class="note">
+        <h3>端口别撞车</h3>
+        <p>网关用 8080，Nacos 控制台也是 8080，同机部署必须错开；BFF 分别是 8081 / 8083 / 8085 / 8087。</p>
+      </div>
+      <div class="note">
+        <h3>支付是打桩状态</h3>
+        <p>README 明确：支付在开发期打桩，点餐下单链路可跑通、钱不动；接入真实支付前不要把线上交易压上来。</p>
+      </div>
+    </div>
   </div>
 </section>
+</main>
 
-<footer>
+<footer class="footer">
   <div class="container">
-    <span>© 2025 心飞餐饮 xfcy · Apache-2.0 · 支付为开发期打桩</span>
-    <span>Powered by Spring Boot 4.0.10 / JDK 25 / Nacos · Built with 心飞为你飞</span>
+    <div class="footer-links">
+      <a href="https://gitee.com/itxinfei/xfcy" target="_blank" rel="noopener">Gitee 主仓</a>
+      <a href="https://github.com/itxinfei/xfcy" target="_blank" rel="noopener">GitHub 镜像</a>
+      <a href="https://itxinfei.github.io/xfcy/" target="_blank" rel="noopener">GitHub Pages</a>
+      <a href="https://xfcy.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages</a>
+      <a href="https://gitee.com/itxinfei/xfcy/releases" target="_blank" rel="noopener">发行版 v3.0.0</a>
+      <a href="https://gitee.com/itxinfei/xfcy/blob/master/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>
+    </div>
+    <p class="footer-meta">© 2026 心飞餐饮 xfcy · Apache-2.0 · JDK 25 / Spring Boot 4.0.10 / Nacos / Seata / Vue 3 + Taro 4 · 单文件页面，无外部请求</p>
   </div>
 </footer>
 
+<script>
+(function () {
+  var btn = document.getElementById('copy-btn');
+  var code = document.getElementById('start-code');
+  if (!btn || !code) return;
+  function feedback(text) {
+    btn.textContent = text;
+    window.setTimeout(function () { btn.textContent = '复制命令'; }, 1600);
+  }
+  function legacyCopy() {
+    var range = document.createRange();
+    range.selectNodeContents(code);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    feedback('已选中，按 Ctrl+C 复制');
+    return true;
+  }
+  btn.addEventListener('click', function () {
+    var text = code.innerText;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        feedback('已复制');
+      }, legacyCopy);
+    } else {
+      legacyCopy();
+    }
+  });
+})();
+</script>
 </body>
 </html>
