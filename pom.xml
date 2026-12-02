@@ -33,8 +33,6 @@
         <spring-cloud.version>2025.1.5</spring-cloud.version>
         <!-- Spring Cloud Alibaba 版本信息 -->
         <spring.cloud.alibaba.version>2025.1.0.0</spring.cloud.alibaba.version>
-        <!-- Seata：SAA 2025.1.0.0 默认管到 2.5.0，必须与服务端 2.6.0 对齐 -->
-        <seata.version>2.6.0</seata.version>
         <!-- 三方组件版本 -->
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
         <springdoc.version>3.2.1</springdoc.version>
@@ -84,17 +82,8 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- Seata：SAA BOM 默认 2.5.0，与服务端 2.6.0 不一致；必须声明在 SAA import 之前才会优先命中 -->
-            <dependency>
-                <groupId>org.apache.seata</groupId>
-                <artifactId>seata-spring-boot-starter</artifactId>
-                <version>${seata.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.seata</groupId>
-                <artifactId>seata-all</artifactId>
-                <version>${seata.version}</version>
-            </dependency>
+            <!-- Seata：只由 SCA BOM 托管（模块实际仅用 spring-cloud-starter-alibaba-seata）；
+                 org.apache.seata 坐标系的 seata-spring-boot-starter 2.6.0 中央不存在，不在此重复声明 -->
             <!-- Spring Cloud begin-->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
