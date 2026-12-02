@@ -20,6 +20,14 @@
 </p>
 
 <p align="center">
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfcy/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b> <a href="https://itxinfei-xfcy.pages.dev/xfcy/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Nacos-3.3.0-2B6CB0.svg" alt="Nacos">
   <img src="https://img.shields.io/badge/Sa--Token-1.46-4FC08D.svg" alt="Sa-Token">
   <img src="https://img.shields.io/badge/MyBatis--Plus-3.5.18.1-2176AE.svg" alt="MyBatis-Plus">
