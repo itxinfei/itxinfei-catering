@@ -39,7 +39,7 @@
 
 <p align="center">
 项目官网（两个站内容一致，按自己的网络选一个打得开的）<br>
-<a href="https://itxinfei.github.io/xfcy/"><b>itxinfei.github.io/xfcy</b></a>（GitHub Pages · 海外更稳）　·　Cloudflare Pages · 项目名 <code>xfcy</code>（域名部署后回填）
+<a href="https://itxinfei.github.io/xfcy/"><b>itxinfei.github.io/xfcy</b></a>（GitHub Pages · 海外更稳）　·　<a href="https://itxinfei-xfcy.pages.dev/xfcy/"><b>itxinfei-xfcy.pages.dev/xfcy</b></a>（Cloudflare Pages · 国内更快）
 <br>
 <sub>API 文档 <a href="https://itxinfei.github.io/xfcy/api.html">api.html</a>、文档站 <a href="https://itxinfei.github.io/xfcy/doc.html">doc.html</a> 两个站同路径都有</sub>
 </p>
@@ -184,5 +184,5 @@ QQ 群 661543188 ｜ 邮箱 747011882@qq.com
 ---
 
 仓库：[gitee.com/itxinfei/xfcy](https://gitee.com/itxinfei/xfcy)<br>
-项目官网（两个站内容一致，按自己的网络选一个打得开的）：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)（GitHub Pages · 海外稳） · Cloudflare Pages · 项目名 <code>xfcy</code>（域名部署后回填）<br>
+项目官网（两个站内容一致，按自己的网络选一个打得开的）：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)（GitHub Pages · 海外稳） · [itxinfei-xfcy.pages.dev/xfcy](https://itxinfei-xfcy.pages.dev/xfcy/)（Cloudflare Pages · 国内快）<br>
 GitHub 镜像：[github.com/itxinfei/xfcy](https://github.com/itxinfei/xfcy)
