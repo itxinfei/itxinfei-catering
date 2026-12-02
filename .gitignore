@@ -112,3 +112,10 @@ tmp-verify/
 !/docs/index.html
 !/docs/README.md
 !/docs/README.en.md
+# 官网 UI 演示页随仓库发布（GitHub Pages 需要）
+!/docs/ui/
+!/docs/ui/**
+
+# --- 在线演示页放行（2026-12-02）
+!/docs/demo/
+!/docs/demo/**
