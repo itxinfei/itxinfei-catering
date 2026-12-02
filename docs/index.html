@@ -149,8 +149,8 @@ img{max-width:100%;height:auto;display:block}
 .lead{font-size:var(--fs-18);color:var(--body);max-width:32em;margin-top:var(--sp-4);line-height:1.65}
 .hero-actions{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4);flex-wrap:wrap;padding-top:var(--sp-6)}
 .hero-note{margin-top:var(--sp-2);font-size:var(--fs-13);color:var(--muted)}
-.hero-note a{color:var(--brand);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 38%,transparent);padding-bottom:1px;transition:color .16s ease,border-color .16s ease}
-.hero-note a:hover{color:var(--ink);border-color:var(--ink)}
+.hero-note a,.section-head p a{color:var(--brand);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 38%,transparent);padding-bottom:1px;transition:color .16s ease,border-color .16s ease}
+.hero-note a:hover,.section-head p a:hover{color:var(--ink);border-color:var(--ink)}
 .loc-figure{align-self:center;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--sp-8);margin:0;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .loc-figure svg{width:100%;height:auto;display:block}
 .loc-figure text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
@@ -681,7 +681,7 @@ img{max-width:100%;height:auto;display:block}
   <div class="wrap">
     <div class="section-head">
       <h2>界面长什么样</h2>
-      <p>三张都是仓库 docs/site/shots 下的真实截图，截自 docs/ui 里的可点原型。原型是静态页，数据是演示种子，不是线上门店。</p>
+      <p>三张都是仓库 site/shots 下的真实截图，来源是 docs/ui 的可点原型；可点的版本在下面的在线演示区，数据是演示种子，不是线上门店。<a href="#demo">去演示区</a></p>
     </div>
     <div class="shots">
       <figure class="shot is-lead">
