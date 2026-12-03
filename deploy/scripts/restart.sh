@@ -79,7 +79,7 @@ cmd_stop() {
   IFS='|' read -r module port envstr <<<"$svc"
   local pid; pid="$(pid_on_port "$port")"
   if [ -z "$pid" ]; then
-    pid="$(pid_by_class "com.restkeeper.$(echo "$module" | sed 's#.*/##')" 2>/dev/null)" || true
+    pid="$(pid_by_class "com.itxinfei.xfcy.$(echo "$module" | sed 's#.*/##')" 2>/dev/null)" || true
     # 上面拼接不可靠，直接按主类关键字找
     case "$1" in
       gateway) pid="$(pid_by_class 'GateWayApplication')" ;;

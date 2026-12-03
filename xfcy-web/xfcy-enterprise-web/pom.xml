@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>xfcy-web</artifactId>
-        <groupId>com.restkeeper</groupId>
-        <version>1.0-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -13,21 +13,21 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.restkeeper</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfcy-web-common</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0.0</version>
         </dependency>
 
         <dependency>
-            <groupId>com.restkeeper</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfcy-operator-api</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0.0</version>
         </dependency>
 
         <dependency>
-            <groupId>com.restkeeper</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfcy-shop-api</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0.0</version>
         </dependency>
         <!-- 阶段4：SCA 2025.1 已移除 spring-cloud-starter-alicloud-oss，改用官方 SDK -->
         <dependency>
@@ -36,14 +36,14 @@
             <version>3.18.5</version>
         </dependency>
         <dependency>
-            <groupId>com.restkeeper</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfcy-store-api</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0.0</version>
         </dependency>
         <dependency>
-            <groupId>com.restkeeper</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfcy-order-api</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0.0</version>
         </dependency>
     </dependencies>
 
