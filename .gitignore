@@ -119,3 +119,6 @@ tmp-verify/
 # --- 在线演示页放行（2026-12-02）
 !/docs/demo/
 !/docs/demo/**
+
+### flatten-maven-plugin 生成物
+.flattened-pom.xml

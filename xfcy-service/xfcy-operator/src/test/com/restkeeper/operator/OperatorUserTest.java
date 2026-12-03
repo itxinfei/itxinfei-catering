@@ -1,7 +1,7 @@
-package com.restkeeper.operator;
+package com.itxinfei.xfcy.operator;
 
-import com.restkeeper.operator.entity.OperatorUser;
-import com.restkeeper.operator.service.IOperatorUserService;
+import com.itxinfei.xfcy.operator.entity.OperatorUser;
+import com.itxinfei.xfcy.operator.service.IOperatorUserService;
 import org.apache.commons.codec.digest.Md5Crypt;
 import org.apache.dubbo.config.annotation.Reference;
 import org.junit.Test;

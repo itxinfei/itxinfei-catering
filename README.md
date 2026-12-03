@@ -71,7 +71,7 @@
 
 「心飞餐饮」是一套面向餐饮行业的多租户 SaaS：集团或单店在同一套系统内完成 **点餐 → 收银 → 挂账 → 经营报表** 的闭环，靠 `shop_id`（集团）/ `store_id`（门店）双租户字段隔离数据。
 
-早期技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.restkeeper`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
+早期技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.itxinfei.xfcy`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
 
 ## 二、四个端
 

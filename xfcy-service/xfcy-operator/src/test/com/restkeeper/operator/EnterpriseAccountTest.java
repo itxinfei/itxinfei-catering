@@ -1,6 +1,6 @@
-package com.restkeeper.operator;
+package com.itxinfei.xfcy.operator;
 
-import com.restkeeper.operator.service.IEnterpriseAccountService;
+import com.itxinfei.xfcy.operator.service.IEnterpriseAccountService;
 import org.apache.dubbo.config.annotation.Reference;
 import org.junit.Test;
 import org.junit.runner.RunWith;
