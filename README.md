@@ -21,12 +21,18 @@
 
 <p align="center">
   <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfcy/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/xfcy/demo/admin/"><b>🖥 后台演示</b></a>
+  <a href="https://itxinfei.github.io/xfcy/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/xfcy/demo/manager/"><b>🏠 门店管家</b></a> ·
+  <a href="https://itxinfei.github.io/xfcy/demo/cashier/"><b>💰 收银点餐台</b></a> ·
+  <a href="https://itxinfei.github.io/xfcy/demo/miniapp/"><b>🍜 扫码点餐</b></a>
 </p>
 
 <p align="center">
   <b>Cloudflare</b> <a href="https://itxinfei-xfcy.pages.dev/xfcy/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/admin/"><b>🖥 后台演示</b></a>
+  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/manager/"><b>🏠 门店管家</b></a> ·
+  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/cashier/"><b>💰 收银点餐台</b></a> ·
+  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/miniapp/"><b>🍜 扫码点餐</b></a>
 </p>
 
 <p align="center">
