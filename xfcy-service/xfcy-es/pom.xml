@@ -24,7 +24,7 @@
             <version>1.0.0</version>
         </dependency>
 
-        <!-- Spring Data Elasticsearch（Boot 4.1 BOM 管版，底层为官方新版 Elasticsearch Java Client）-->
+        <!-- Spring Data Elasticsearch（Boot 4.0.10 BOM 管版，底层为官方新版 Elasticsearch Java Client）-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-elasticsearch</artifactId>
