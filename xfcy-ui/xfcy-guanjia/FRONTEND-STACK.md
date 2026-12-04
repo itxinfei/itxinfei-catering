@@ -27,15 +27,17 @@
 - 目标栈：Vite 8.4.1 / Vue 3.5.46 / TS 6.0.3 / Pinia 4.1.0 / vue-router 5.6.0 / Element Plus 2.14.9
 - 页面全过一遍（Options API -> `<script setup>`）；组件名/API 全过 Element UI -> Plus 差异表
 
-## 三、重写进度（2026-12-04 排期）
+## 三、重写进度（2026-12-04 guiānjiā 批 1-2 完成，d38b88b 双端同步）
 
-- [x] 摸底与排期（本文件第二节，实测数据已落档）；本文件与 xfcy-yunyin/FRONTEND-STACK.md 内容同步
-- [ ] 立项：确认重写范围（页面清单）与迁移对照
-- [ ] vue-cli/webpack -> Vite 8 构建迁移
-- [ ] Vue 2 -> 3 页面改写（Options API -> `<script setup>`）——按页面分组分批，每批 build 验证
-- [ ] Element UI -> Element Plus（组件名/API 全过）
-- [ ] Vuex -> Pinia
-- [ ] build + 页面抽样验收
+- [x] 摸底与排期（本文件第二节，实测数据已落档）
+- [x] 立项：迁移方案定版（class 栈 → script setup + Pinia 纵切；见 commit 0377558/d38b88b 正文）
+- [x] vue-cli/webpack -> Vite 8 构建迁移（vite.config.ts / index.html / tsconfig；删 postcss.config.js 遗留）
+- [x] Vuex(VuexModule 装饰器) -> Pinia setup 风格（store 两模块全迁）
+- [x] 布局与登录页（App/layout 全家/Navbar/Sidebar/Breadcrumb/Hamburger/login 迁 script setup）
+- [x] Element UI -> Element Plus：主题迁 EP CSS 变量、size=mini 移除、slot= 迁 EP 插槽、$message 迁 ElMessage、Form/Input 类型迁 EP
+- [x] 插件替换：vue-svgicon 弃（插件与 Vite 8 不兼容）→ import.meta.glob 内联 SVG；vue-area-linkage 零页面使用直接弃；node path 迁 path-browserify
+- [ ] **剩余：41 个业务页 class 栈 → script setup**（build 阻塞点仅剩此类错误；下一批从 views/brand 起，按模块分批：brand/shop/shopowner → shopAbout/member/class/foodType/package/shopTable/area → account/pay/shopSet/chart/jobLevel）
+- [ ] build（Vue3 栈全绿）+ 页面抽样验收；yunyin 应用随后按同一模板复用（同构参照 guānjiā）
 - 排期定位：xfcy 先于 xfqx（模板同构一份改双应用，页面量小），xfqx 随后（116 页 + Avue 迁移点）
 
 ## 四、升级铁律

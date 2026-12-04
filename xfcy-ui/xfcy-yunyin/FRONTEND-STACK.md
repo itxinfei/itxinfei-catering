@@ -27,15 +27,11 @@
 - 目标栈：Vite 8.4.1 / Vue 3.5.46 / TS 6.0.3 / Pinia 4.1.0 / vue-router 5.6.0 / Element Plus 2.14.9
 - 页面全过一遍（Options API -> `<script setup>`）；组件名/API 全过 Element UI -> Plus 差异表
 
-## 三、重写进度（2026-12-04 排期）
+## 三、重写进度（2026-12-04 同步自 guanjia 台账）
 
-- [x] 摸底与排期（本文件第二节，实测数据已落档）；本文件与 xfcy-guanjia/FRONTEND-STACK.md 内容同步
-- [ ] 立项：确认重写范围（页面清单）与迁移对照
-- [ ] vue-cli/webpack -> Vite 8 构建迁移
-- [ ] Vue 2 -> 3 页面改写（Options API -> `<script setup>`）——按页面分组分批，每批 build 验证
-- [ ] Element UI -> Element Plus（组件名/API 全过）
-- [ ] Vuex -> Pinia
-- [ ] build + 页面抽样验收
+- guānjiā 已做（d38b88b 双端同步）：构建栈 Vite 8/Vue 3/Pinia/vue-router 5/Element Plus 2.14.9 全落；store/layout/登录页迁毕；**41 个业务页 class 栈待迁**（方案与明细见 guānjiā 台账第三节）
+- yunyin 与 guānjiā 同构（差 chart 页）：guānjiā 迁完验证 build 后，yunyin 按同构模板批量复用
+- [ ] yunyin 等待 guānjiā 模板验证后迁移
 - 排期定位：xfcy 先于 xfqx（模板同构一份改双应用，页面量小），xfqx 随后（116 页 + Avue 迁移点）
 
 ## 四、升级铁律
