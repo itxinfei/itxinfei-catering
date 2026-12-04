@@ -14,7 +14,7 @@
 | 授权协议 | [LICENSE](https://gitee.com/itxinfei/xfcy/blob/master/LICENSE)（Apache-2.0） |
 | 源码 | <https://gitee.com/itxinfei/xfcy> |
 | 发行版 | <https://gitee.com/itxinfei/xfcy/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfcy/>（GitHub Pages · 海外稳）<br>Cloudflare Pages · 项目名 `xfcy`（域名部署后回填） |
+| 项目官网 | <https://itxinfei.github.io/xfcy/> · <https://itxinfei-xfcy.pages.dev/xfcy/> |
 
 ## 适用读者
 
