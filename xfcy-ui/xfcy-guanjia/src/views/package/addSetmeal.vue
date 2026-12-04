@@ -236,8 +236,8 @@
 
 <script lang="ts">
 import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable';
-import AddDish from './components/AddDish';
+import HeadLable from '@/components/HeadLable/index.vue';
+import AddDish from './components/AddDish.vue';
 import {getSetMealDel, addSetMeal, editSetMeal} from '@/api/setMeal';
 import {getDishTypeList, getDishListType} from '@/api/dish';
 

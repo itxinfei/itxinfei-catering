@@ -151,7 +151,7 @@
 
 <script lang="ts">
 import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable';
+import HeadLable from '@/components/HeadLable/index.vue';
 import {getTableList, getAreaList, addTable, editTable, delTable} from '@/api/table';
 
 

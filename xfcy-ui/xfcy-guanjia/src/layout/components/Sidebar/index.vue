@@ -39,7 +39,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAppStore } from '@/store/modules/app'
 import { useUserStore } from '@/store/modules/user'
 import SidebarItem from './SidebarItem.vue'
-import variables from '@/styles/_variables.scss'
+import variables from '@/styles/variables'
 
 const appStore = useAppStore()
 const userStore = useUserStore()

@@ -109,10 +109,10 @@
 
 <script lang="ts">
 import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable';
+import HeadLable from '@/components/HeadLable/index.vue';
 import Basic from '@/components/Charts/Basic.vue';
-import BarChart from '@/components/Charts/BarChart';
-import MixedChart from '@/components/Charts/MixedChart';
+import BarChart from '@/components/Charts/BarChart.vue';
+import MixedChart from '@/components/Charts/MixedChart.vue';
 import { getDataes, getDayPayType,getDayDataes,getSalesRanking,getDayRanking,getTimeQuantumDataes,getTimeQuantumReceivables,getTimeQuantumType,getTimeQuantumDishes,getTimeQuantumDiscount } from '@/api/charts';
 
     @Component({

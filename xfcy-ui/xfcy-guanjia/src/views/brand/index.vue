@@ -42,7 +42,7 @@
 
 <script lang="ts">
 import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable';
+import HeadLable from '@/components/HeadLable/index.vue';
 import { getBrandList } from '@/api/brand';
 import { IbrandListData } from '@/api/types';
 

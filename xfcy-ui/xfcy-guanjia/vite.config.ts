@@ -20,8 +20,13 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         // 旧 vue-cli 的 style-resources-loader 曾自动注入全部 scss 的变量与 mixin，
-        // Vite 下用 additionalData 等价补齐，保持存量样式零改动
-        additionalData: `@use "@/styles/_variables.scss" as *;\n@use "@/styles/_mixins.scss" as *;`
+        // Vite 下用 additionalData 等价补齐；_variables/_mixins 自身跳过防自引用循环
+        additionalData: (source: string, filename: string) => {
+          if (/[\\/]_variables\.scss$|[\\/]_mixins\.scss$/.test(filename)) {
+            return source
+          }
+          return `@use "@/styles/_variables.scss" as *;\n@use "@/styles/_mixins.scss" as *;\n${source}`
+        }
       }
     }
   },

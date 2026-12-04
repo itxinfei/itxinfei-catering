@@ -121,7 +121,7 @@
 
 <script lang="ts">
 import {Component, Vue} from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable';
+import HeadLable from '@/components/HeadLable/index.vue';
 import {getClassList, addCategory, editCategory, delCategory} from '@/api/category';
 
     @Component({
