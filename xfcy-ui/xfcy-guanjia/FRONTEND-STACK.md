@@ -16,29 +16,27 @@
 | sass | **1.108.2** | prettier | **3.10.1** |
 
 
-## 二、本项目现状（xfcy-guanjia）
+## 二、本项目现状（xfcy-guanjia，2026-12-04 实测）
 
-**重写工程（不在 Vue 3 校准批内，独立排期）：**
+- vue 2.6.10 / vue-router 3.1.2 / vuex 3.1.1 / element-ui 2.12 / @vue/cli-service 3.11.0；43 个 .vue
+- views：account / area / brand / **chart** / class / foodType / jobLevel / login / member / package / pay / shop / shopAbout / shopSet / shopTable / shopowner / 404
+- **与 yunyin 高度同构**：yunyin 页面清单与 guanjia 几乎一致（仅差 chart 页）——两应用是同一套模板的实例（管卡 / 运营），重写可一份模板双实例应用，guanjia 独有 chart 页单独补
 
-- Vue 2.6 vue-cli 栈重写: Vite 8 + Vue 3.5.46 + 基线工具链; 页面全过一遍（Options API -> script setup）
+**重写方案（定版）**：
+- 参照物：模板共享，一份改写两应用受益
+- 目标栈：Vite 8.4.1 / Vue 3.5.46 / TS 6.0.3 / Pinia 4.1.0 / vue-router 5.6.0 / Element Plus 2.14.9
+- 页面全过一遍（Options API -> `<script setup>`）；组件名/API 全过 Element UI -> Plus 差异表
 
-**重写后仍按定版基线对齐**：Vite 8.4.1 / Vue 3.5.46 / TS 6.0.3 / Pinia 4.1.0 / Element Plus 2.14.9 / eslint 10.16 / stylelint 18.2。
+## 三、重写进度（2026-12-04 排期）
 
-## 三、重写进度
-
-- [ ] 立项：确认重写范围（页面清单）与迁移对照（RuoYi 官方 Vue3 版可参照）
+- [x] 摸底与排期（本文件第二节，实测数据已落档）；本文件与 xfcy-yunyin/FRONTEND-STACK.md 内容同步
+- [ ] 立项：确认重写范围（页面清单）与迁移对照
 - [ ] vue-cli/webpack -> Vite 8 构建迁移
-- [ ] Vue 2 -> 3 页面改写（Options API -> `<script setup>`）
+- [ ] Vue 2 -> 3 页面改写（Options API -> `<script setup>`）——按页面分组分批，每批 build 验证
 - [ ] Element UI -> Element Plus（组件名/API 全过）
 - [ ] Vuex -> Pinia
 - [ ] build + 页面抽样验收
-
-## 三、升级进度
-
-- [ ] 核对 package.json 现值（实测，非估）
-- [ ] 按差距升版本（精确号，不用 ^），每队改完 build 验证
-- [ ] `vite build` + `vue-tsc --noEmit` 通过
-- [ ] 本文档勾进度 + commit（中文 type: 简述）
+- 排期定位：xfcy 先于 xfqx（模板同构一份改双应用，页面量小），xfqx 随后（116 页 + Avue 迁移点）
 
 ## 四、升级铁律
 
