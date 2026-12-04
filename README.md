@@ -38,13 +38,6 @@
 </p>
 
 <p align="center">
-项目官网（两个站内容一致，按自己的网络选一个打得开的）<br>
-<a href="https://itxinfei.github.io/xfcy/"><b>itxinfei.github.io/xfcy</b></a>（GitHub Pages · 海外更稳）　·　<a href="https://itxinfei-xfcy.pages.dev/xfcy/"><b>itxinfei-xfcy.pages.dev/xfcy</b></a>（Cloudflare Pages · 国内更快）
-<br>
-<sub>API 文档 <a href="https://itxinfei.github.io/xfcy/api.html">api.html</a>、文档站 <a href="https://itxinfei.github.io/xfcy/doc.html">doc.html</a> 两个站同路径都有</sub>
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/Elasticsearch-9.5.7-005571.svg?logo=elasticsearch&logoColor=white" alt="Elasticsearch">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
   <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue">
@@ -183,6 +176,5 @@ QQ 群 661543188 ｜ 邮箱 747011882@qq.com
 
 ---
 
-仓库：[gitee.com/itxinfei/xfcy](https://gitee.com/itxinfei/xfcy)<br>
-项目官网（两个站内容一致，按自己的网络选一个打得开的）：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)（GitHub Pages · 海外稳） · [itxinfei-xfcy.pages.dev/xfcy](https://itxinfei-xfcy.pages.dev/xfcy/)（Cloudflare Pages · 国内快）<br>
-GitHub 镜像：[github.com/itxinfei/xfcy](https://github.com/itxinfei/xfcy)
+仓库：[gitee.com/itxinfei/xfcy](https://gitee.com/itxinfei/xfcy)　·　[github.com/itxinfei/xfcy](https://github.com/itxinfei/xfcy)<br>
+官网：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)　·　[itxinfei-xfcy.pages.dev/xfcy](https://itxinfei-xfcy.pages.dev/xfcy/)
