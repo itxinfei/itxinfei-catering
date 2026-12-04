@@ -36,8 +36,11 @@
 - [x] 布局与登录页（App/layout 全家/Navbar/Sidebar/Breadcrumb/Hamburger/login 迁 script setup）
 - [x] Element UI -> Element Plus：主题迁 EP CSS 变量、size=mini 移除、slot= 迁 EP 插槽、$message 迁 ElMessage、Form/Input 类型迁 EP
 - [x] 插件替换：vue-svgicon 弃（插件与 Vite 8 不兼容）→ import.meta.glob 内联 SVG；vue-area-linkage 零页面使用直接弃；node path 迁 path-browserify
-- [ ] **剩余：41 个业务页 class 栈 → script setup**（build 阻塞点仅剩此类错误；下一批从 views/brand 起，按模块分批：brand/shop/shopowner → shopAbout/member/class/foodType/package/shopTable/area → account/pay/shopSet/chart/jobLevel）
-- [ ] build（Vue3 栈全绿）+ 页面抽样验收；yunyin 应用随后按同一模板复用（同构参照 guānjiā）
+- [x] **41 个业务页迁完**（733f64f）：brand/shop/shopowner/shopAbout/member/class/foodType/package/shopTable/area/shopSet/chart/jobLevel/pay/account/login/404 + Charts 全家 + useChartResize composable
+- [x] vite build 全绿（dist 75 产物）；**vue-tsc 剩 8 个 2021 存量代码宽松类型错**（历史代码口径，build 门不受影响，专项可后续清）
+- [ ] 启动页冒烟验收（dev server + 关键页登录走一遍）
+- [ ] yunyin 应用按同构模板复用（guānjiā 验证后照抄）
+- 迁移中发现并修复的真 bug：addShop/shopTable 局部函数与 api 同名递归、addTable ruleForm getter v-model 失效、loginRules key 永远不匹配、shopSet 下标越界、request.ts 成功分支误引 error
 - 排期定位：xfcy 先于 xfqx（模板同构一份改双应用，页面量小），xfqx 随后（116 页 + Avue 迁移点）
 
 ## 四、升级铁律
