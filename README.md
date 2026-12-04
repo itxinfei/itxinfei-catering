@@ -20,11 +20,13 @@
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfcy/"><b>🌐 官网</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfcy/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/xfcy/demo/admin/"><b>🖥 后台演示</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfcy.pages.dev/xfcy/"><b>🌐 官网</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-xfcy.pages.dev/xfcy/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/admin/"><b>🖥 后台演示</b></a>
 </p>
 
 <p align="center">
