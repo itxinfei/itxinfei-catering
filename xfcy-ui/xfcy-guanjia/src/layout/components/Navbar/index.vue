@@ -1,3 +1,9 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：顶部导航栏（class component 迁 script setup；element-ui $message 迁 ElMessage；模板与样式逐字沿用原件）
+-->
 <template>
   <div class="navbar">
     <!--    <breadcrumb-->
@@ -11,7 +17,7 @@
           v-model="storeId"
           placeholder="请选择"
           style="margin-right:10px;"
-          size="mini"
+          size="small"
           @change="changHandle"
         >
           <el-option
@@ -36,72 +42,43 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import { AppModule } from '@/store/modules/app';
-import { UserModule } from '@/store/modules/user';
-import Breadcrumb from '@/components/Breadcrumb/index.vue';
-import Hamburger from '@/components/Hamburger/index.vue';
-import {changStore} from '@/api/shopSet';
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { useUserStore } from '@/store/modules/user'
+import { changStore } from '@/api/shopSet'
 
-@Component({
-    'name': 'Navbar',
-    'components': {
-        Breadcrumb,
-        Hamburger
-    }
+const userStore = useUserStore()
+const route = useRoute()
+const router = useRouter()
+
+const roles = computed(() => userStore.roles[0] || '')
+const userInfo = computed(() => userStore.userInfo)
+const name = computed(() => userStore.name)
+const storeId = computed({
+  get: () => (userStore.storeId || userStore.userInfo.stores?.[0]?.storeId || '') as string,
+  set: (v: string) => {
+    userStore.storeId = v
+  }
 })
 
-export default class extends Vue {
+const changHandle = () => {
+  changStore({ storeId: storeId.value }).then((res) => {
+    userStore.changeStore(res.data)
+    if (route.path === '/shopAdmin/about') {
+      router.go(0)
+    } else {
+      router.push('/shopAdmin/about')
+    }
+  }).catch((err) => {
+    ElMessage.error('请求出错了：' + err)
+  })
+}
 
-  private storeId = this.getStoreId
-
-  get sidebar() {
-      return AppModule.sidebar;
-  }
-
-  get device() {
-      return AppModule.device.toString();
-  }
-
-  get userInfo() {
-      return UserModule.userInfo;
-  }
-
-  get name() {
-      return UserModule.name;
-  }
-
-  get roles() {
-      return UserModule.roles;
-  }
-
-  get getStoreId() {
-      const storeId = UserModule.storeId || UserModule.userInfo.stores[0].storeId;
-      return storeId;
-  }
-
-  private toggleSideBar() {
-      AppModule.ToggleSideBar(false);
-  }
-
-  private changHandle(){
-      changStore({'storeId':this.storeId}).then(res => {
-          UserModule.changeStore(res.data);
-          if (this.$route.path == '/shopAdmin/about') {
-              this.$router.go(0);
-          } else {
-              this.$router.push('/shopAdmin/about');
-          }
-      }).catch(err => {
-          this.$message.error('请求出错了：' + err);
-      });
-  }
-
-  private async logout() {
-      await UserModule.LogOut();
-      this.$router.push(`/login?redirect=${this.$route.fullPath}`);
-  }
+const logout = async () => {
+  await userStore.LogOut()
+  router.push(`/login?redirect=${route.fullPath}`)
 }
 </script>
 

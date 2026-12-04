@@ -1,28 +1,31 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：折叠按钮（class component 迁 script setup）
+-->
 <template>
   <div
-    :class="[{'is-active': isActive}]"
+    :class="[{ 'is-active': isActive }]"
     @click="toggleClick"
   >
     <svg-icon
       name="hamburger"
-      width="20"
-      height="20"
     />
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator';
+<script setup lang="ts">
+const props = defineProps<{
+  isActive?: boolean
+}>()
 
-@Component({
-    'name': 'Hamburger'
-})
-export default class extends Vue {
-  @Prop({ 'default': false }) private isActive!: boolean
+const emit = defineEmits<{
+  (e: 'toggleClick'): void
+}>()
 
-  private toggleClick() {
-      this.$emit('toggleClick');
-  }
+const toggleClick = () => {
+  emit('toggleClick')
 }
 </script>
 

@@ -1,24 +1,22 @@
-/* Element Variables */
+/* Element Plus 主题变量覆盖（旧 $--* SCSS 变量迁 CSS 变量口径） */
 
-// Override Element UI variables
+:root {
+  --el-color-primary: #ff903d;
+  --el-color-success: #13ce66;
+  --el-color-danger: #ff4949;
+  --el-color-warning: #ffb302;
+  --el-color-info: #5d5d5d;
 
-$--color-success: #13ce66;
-$--color-danger: #ff4949;
-$--color-info: #5d5d5d;
-$--button-font-weight: 400;
-$--border-color-light: #dfe4ed;
-$--border-color-lighter: #e6ebf5;
-$--table-border:1px solid #dfe6ec;
-$--color-primary:#FF903D;
-$--color-warning:#FFB302;
-$--color-text-primary:#20232A;
-$--color-text-regular:#818693;
-$--color-text-placeholder:#BAC0CD;
-$--border-color-base:#D8DDE3;
-$--background-color-base:#F3F4F7;
+  --el-text-color-primary: #20232a;
+  --el-text-color-regular: #818693;
+  --el-text-color-placeholder: #bac0cd;
 
-// Icon font path, required
-$--font-path: '~element-ui/lib/theme-chalk/fonts';
+  --el-border-color-light: #dfe4ed;
+  --el-border-color-lighter: #e6ebf5;
+  --el-border-color-base: #d8dde3;
+  --el-border-color: #dfe6ec;
 
-// Apply overrided variables in Element UI
-@import '~element-ui/packages/theme-chalk/src/index';
+  --el-fill-color-base: #f3f4f7;
+
+  --el-button-font-weight: 400;
+}

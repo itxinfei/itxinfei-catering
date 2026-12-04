@@ -1,3 +1,9 @@
+<!--
+  作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/xfcy
+ * 描述：登录页（class component 迁 script setup；element-ui Form/Input 迁 Element Plus；.native 事件修饰符移除）
+-->
 <template>
   <div class="login-container">
     <div class="header">
@@ -12,7 +18,7 @@
     <div class="content">
       <el-form
         v-if="step === 1"
-        ref="loginForm"
+        ref="loginFormRef"
         :model="loginForm"
         :rules="loginRules"
         class="login-form"
@@ -22,21 +28,20 @@
         <div class="formBox">
           <div class="title-container">
             <span
-              :class="{act: type === 1}"
+              :class="{ act: type === 1 }"
               @click="loginType(1)"
             >集团管理</span>
             <span
-              :class="{act: type === 2}"
+              :class="{ act: type === 2 }"
               @click="loginType(2)"
             >门店管理</span>
             <span
-              :class="{act: type === 3}"
+              :class="{ act: type === 3 }"
               @click="loginType(3)"
             >员工管理</span>
           </div>
-          <el-form-item prop="username">
+          <el-form-item prop="shopId">
             <el-input
-              ref="username"
               v-model="loginForm.shopId"
               name="username"
               type="text"
@@ -44,9 +49,8 @@
               placeholder="请输入商铺号"
             />
           </el-form-item>
-          <el-form-item prop="username">
+          <el-form-item prop="phone">
             <el-input
-              ref="username"
               v-model="loginForm.phone"
               name="username"
               type="text"
@@ -57,13 +61,12 @@
           <el-form-item prop="password">
             <el-input
               :key="passwordType"
-              ref="password"
               v-model="loginForm.password"
               :type="passwordType"
               placeholder="请输入密码"
               name="password"
               autocomplete="on"
-              @keyup.enter.native="handleLogin"
+              @keyup.enter="handleLogin"
             />
             <span
               class="show-pwd"
@@ -77,7 +80,7 @@
             :loading="loading"
             type="primary"
             style="width:100%; margin-bottom:30px;"
-            @click.native.prevent="handleLogin"
+            @click.prevent="handleLogin"
           >
             登录
           </el-button>
@@ -88,7 +91,7 @@
       </el-form>
       <el-form
         v-if="step === 2"
-        ref="loginForm"
+        ref="loginFormRef"
         :model="loginForm"
         :rules="loginRules"
         class="login-form"
@@ -99,9 +102,8 @@
           <div class="title-container">
             <span @click="loginType">密码修改</span>
           </div>
-          <el-form-item prop="username">
+          <el-form-item prop="shopId">
             <el-input
-              ref="username"
               v-model="loginForm.shopId"
               name="username"
               type="text"
@@ -109,9 +111,8 @@
               placeholder="请输入注册手机号"
             />
           </el-form-item>
-          <el-form-item prop="username">
+          <el-form-item prop="phone">
             <el-input
-              ref="username"
               v-model="loginForm.phone"
               name="username"
               type="text"
@@ -122,13 +123,12 @@
           <el-form-item prop="password">
             <el-input
               :key="passwordType"
-              ref="password"
               v-model="loginForm.password"
               :type="passwordType"
               placeholder="请重复密码"
               name="password"
               autocomplete="on"
-              @keyup.enter.native="handleLogin"
+              @keyup.enter="handleLogin"
             />
             <span
               class="show-pwd"
@@ -142,7 +142,7 @@
             :loading="loading"
             type="primary"
             style="width:100%; margin-bottom:30px;"
-            @click.native.prevent="changePassHandle"
+            @click.prevent="changePassHandle"
           >
             密码更改
           </el-button>
@@ -155,115 +155,97 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue, Watch } from 'vue-property-decorator';
-import { Route } from 'vue-router';
-import { Form as ElForm, Input } from 'element-ui';
-import { UserModule } from '@/store/modules/user';
-import { isValidUsername } from '@/utils/validate';
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
+import { useUserStore } from '@/store/modules/user'
+import { isValidUsername } from '@/utils/validate'
 
-@Component({
-    'name': 'Login'
+const router = useRouter()
+const userStore = useUserStore()
+
+const loginFormRef = ref<FormInstance>()
+
+const validateUsername = (rule: any, value: string, callback: Function) => {
+  if (!isValidUsername(value)) {
+    callback(new Error('请输入用户名'))
+  } else {
+    callback()
+  }
+}
+const validatePassword = (rule: any, value: string, callback: Function) => {
+  if (value.length < 6) {
+    callback(new Error('密码必须在6位以上'))
+  } else {
+    callback()
+  }
+}
+
+const loginForm = reactive({
+  shopId: 'f3deb',
+  phone: '18810701234',
+  password: 'admin',
+  type: 1
 })
-export default class extends Vue {
-  private validateUsername = (rule: any, value: string, callback: Function) => {
-      if (!isValidUsername(value)) {
-          callback(new Error('请输入用户名'));
-      } else {
-          callback();
-      }
-  }
-  private validatePassword = (rule: any, value: string, callback: Function) => {
-      if (value.length < 6) {
-          callback(new Error('密码必须在6位以上'));
-      } else {
-          callback();
-      }
-  }
-  private loginForm = {
-      'shopId': 'f3deb',
-      'phone': '18810701234',
-      'password': 'admin',
-      'type': 1
-  }
-  private loginRules = {
-      'shopId': [{ 'validator': this.validateUsername, 'trigger': 'blur' }],
-      'loginName': [{ 'validator': this.validateUsername, 'trigger': 'blur' }],
-      'loginPass': [{ 'validator': this.validatePassword, 'trigger': 'blur' }]
-  }
-  private passwordType = 'password'
-  private type = 1
-  private step = 1
-  private loading = false
-  private showDialog = false
-  private redirect?: string
+const loginRules = {
+  shopId: [{ validator: validateUsername, trigger: 'blur' }],
+  phone: [{ validator: validateUsername, trigger: 'blur' }],
+  password: [{ validator: validatePassword, trigger: 'blur' }]
+}
+const passwordType = ref('password')
+const type = ref(1)
+const step = ref(1)
+const loading = ref(false)
+const showDialog = ref(false)
 
-  @Watch('$route', { 'immediate': true })
-  private onRouteChange(route: Route) {
-
+// mounted 焦点逻辑引用旧 loginName 字段（原件不存在该字段），属历史死代码，迁移时移除
+const loginType = (t: number) => {
+  if (t !== 3) {
+    type.value = t
+    loginForm.type = t
   }
+}
 
-  mounted() {
-      if (this.loginForm.loginName === '') {
-          (this.$refs.loginName as Input).focus();
-      } else if (this.loginForm.loginPass === '') {
-          (this.$refs.loginPass as Input).focus();
-      }
+const changePass = (st: number) => {
+  step.value = st
+  if (st === 2) {
+    loginForm.phone = ''
+    loginForm.password = ''
   }
+}
 
-  private loginType(type:number) {
-      type !== 3 ? this.type = type : '';
-      type !== 3 ? this.loginForm.type = this.type : '';
+const showPwd = () => {
+  if (passwordType.value === 'password') {
+    passwordType.value = ''
+  } else {
+    passwordType.value = 'password'
   }
+}
 
-  private changePass(st:number) {
-      this.step = st;
-      if (st == 2) {
-          this.phone = '';
-          this.password = '';
-      }
-  }
+// 密码更改
+const changePassHandle = () => {}
 
-  private showPwd() {
-      if (this.passwordType === 'password') {
-          this.passwordType = '';
-      } else {
-          this.passwordType = 'password';
-      }
-      this.$nextTick(() => {
-          (this.$refs.loginPass as Input).focus();
-      });
-  }
-  // 密码更改
-  private changePassHandle(){
-
-
-  }
-
-  // 登录
-  private handleLogin() {
-      (this.$refs.loginForm as ElForm).validate(async(valid: boolean) => {
-          if (valid) {
-              this.loading = true;
-              await UserModule.Login(this.loginForm).then(res => {
-                  let path = '/';
-                  if (UserModule.roles[0] == 'shop') {
-                      path = '/shopAdmin/about';
-                  }
-                  this.$router.push({ 'path': this.redirect || path });
-              }).catch(err => {
-                  this.$message.error('用户名或密码错误！');
-                  this.loading = false;
-              });
-              // Just to simulate the time of the request
-              setTimeout(() => {
-                  this.loading = false;
-              }, 0.5 * 1000);
-          } else {
-              return false;
-          }
-      });
-  }
+// 登录
+const handleLogin = () => {
+  loginFormRef.value?.validate(async (valid: boolean) => {
+    if (valid) {
+      loading.value = true
+      await userStore.Login(loginForm).then(() => {
+        let path = '/'
+        if (userStore.roles[0] === 'shop') {
+          path = '/shopAdmin/about'
+        }
+        router.push({ path })
+      }).catch(() => {
+        ElMessage.error('用户名或密码错误！')
+        loading.value = false
+      })
+    } else {
+      return false
+    }
+  })
 }
 </script>
 

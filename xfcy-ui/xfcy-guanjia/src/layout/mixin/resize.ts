@@ -1,55 +1,56 @@
-import { Component, Vue, Watch } from 'vue-property-decorator';
-import { AppModule, DeviceType } from '@/store/modules/app';
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/xfcy
+ * 描述：设备自适应 composable（ResizeMixin class 迁 composable；引用方为 layout/index.vue）
+ */
+import { onBeforeMount, onBeforeUnmount, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { DeviceType, useAppStore } from '@/store/modules/app'
 
-const WIDTH = 992; // refer to Bootstrap's responsive design
+const WIDTH = 992 // refer to Bootstrap's responsive design
 
-@Component({
-    'name': 'ResizeMixin'
-})
-export default class extends Vue {
-    get device() {
-        return AppModule.device;
-    }
+export function useResize() {
+  const appStore = useAppStore()
+  const route = useRoute()
 
-    get sidebar() {
-        return AppModule.sidebar;
-    }
-
-  @Watch('$route')
-    private onRouteChange() {
-        if (this.device === DeviceType.Mobile && this.sidebar.opened) {
-            AppModule.CloseSideBar(false);
-        }
-    }
-
-  beforeMount() {
-      window.addEventListener('resize', this.resizeHandler);
+  const isMobile = () => {
+    const rect = document.body.getBoundingClientRect()
+    return rect.width - 1 < WIDTH
   }
 
-  mounted() {
-      const isMobile = this.isMobile();
-      if (isMobile) {
-          AppModule.ToggleDevice(DeviceType.Mobile);
-          AppModule.CloseSideBar(true);
+  const resizeHandler = () => {
+    if (!document.hidden) {
+      const mobile = isMobile()
+      appStore.toggleDevice(mobile ? DeviceType.Mobile : DeviceType.Desktop)
+      if (mobile) {
+        appStore.closeSideBar(true)
       }
+    }
   }
 
-  beforeDestroy() {
-      window.removeEventListener('resize', this.resizeHandler);
-  }
+  onBeforeMount(() => {
+    window.addEventListener('resize', resizeHandler)
+  })
 
-  private isMobile() {
-      const rect = document.body.getBoundingClientRect();
-      return rect.width - 1 < WIDTH;
-  }
+  onMounted(() => {
+    if (isMobile()) {
+      appStore.toggleDevice(DeviceType.Mobile)
+      appStore.closeSideBar(true)
+    }
+  })
 
-  private resizeHandler() {
-      if (!document.hidden) {
-          const isMobile = this.isMobile();
-          AppModule.ToggleDevice(isMobile ? DeviceType.Mobile : DeviceType.Desktop);
-          if (isMobile) {
-              AppModule.CloseSideBar(true);
-          }
+  onBeforeUnmount(() => {
+    window.removeEventListener('resize', resizeHandler)
+  })
+
+  // 路由切换时移动端自动收起侧栏
+  watch(
+    () => route.path,
+    () => {
+      if (appStore.device === DeviceType.Mobile && appStore.sidebar.opened) {
+        appStore.closeSideBar(false)
       }
-  }
+    }
+  )
 }

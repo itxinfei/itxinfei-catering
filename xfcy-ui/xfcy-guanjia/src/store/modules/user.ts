@@ -1,132 +1,128 @@
-import { VuexModule, Module, Action, Mutation, getModule } from 'vuex-module-decorators';
-import { login } from '@/api/users';
-import { getToken, setToken, removeToken,getStoreId, setStoreId, removeStoreId, setUserInfo, getUserInfo, removeUserInfo } from '@/utils/cookies';
-import store from '@/store';
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/xfcy
+ * 描述：登录态（token/用户信息），vuex-module-decorators class store 迁 Pinia setup 风格
+ */
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
+import { login } from '@/api/users'
+import {
+  getToken,
+  setToken,
+  removeToken,
+  getStoreId,
+  setStoreId,
+  removeStoreId,
+  setUserInfo,
+  getUserInfo,
+  removeUserInfo
+} from '@/utils/cookies'
 
-export interface IUserState {
-  token: string
-  name: string
-  avatar: string
-  storeId: string
-  introduction: string
-  userInfo: any
-  roles: string[]
-}
+export const useUserStore = defineStore('user', () => {
+  const token = ref<string>(getToken() || '')
+  const name = ref<string>('')
+  const avatar = ref<string>('')
+  const storeId = ref<string>(getStoreId() || '')
+  const introduction = ref<string>('')
+  const userInfo = ref<Record<string, any>>({})
+  const roles = ref<string[]>([])
 
-@Module({ 'dynamic': true, store, 'name': 'user' })
-class User extends VuexModule implements IUserState {
-  public token = getToken() || ''
-  public name = ''
-  public avatar = ''
-  public storeId = getStoreId() || ''
-  public introduction = ''
-  public userInfo = {}
-  public roles: string[] = []
-
-  @Mutation
-  private SET_TOKEN(token: string) {
-      this.token = token;
+  const setTokenState = (value: string) => {
+    token.value = value
+  }
+  const setNameState = (value: string) => {
+    name.value = value
+  }
+  const setUserInfoState = (value: any) => {
+    userInfo.value = value
+  }
+  const setAvatarState = (value: string) => {
+    avatar.value = value
+  }
+  const setIntroductionState = (value: string) => {
+    introduction.value = value
+  }
+  const setRolesState = (value: string[]) => {
+    roles.value = value
+  }
+  const setStoreIdState = (value: string) => {
+    storeId.value = value
   }
 
-  @Mutation
-  private SET_NAME(name: string) {
-      this.name = name;
+  const Login = async (userInfo: { shopId: string; phone: string; password: string; type: number }) => {
+    let { shopId, phone, password, type } = userInfo
+    phone = phone.trim()
+    const { data } = await login({ shopId, phone, password, type })
+    setToken(data.authorization)
+    setTokenState(data.authorization)
+    setNameState(data.data.applicant || data.data.storeManagerName)
+    if (type === 1) {
+      setRolesState(['admin'])
+    } else if (type === 2) {
+      setRolesState(['shop'])
+    } else {
+      setRolesState(['member'])
+    }
+    setStoreIdState('')
+    ;(data.data as any).roles = roles.value
+    setUserInfo(data.data)
   }
 
-  @Mutation
-  private SET_USERINFO(userInfo: string) {
-      this.userInfo = userInfo;
+  const ResetToken = () => {
+    removeToken()
+    setTokenState('')
+    setRolesState([])
   }
 
-  @Mutation
-  private SET_AVATAR(avatar: string) {
-      this.avatar = avatar;
+  const changeStore = async (data: any) => {
+    setStoreIdState(data.data)
+    setTokenState(data.authorization)
+    setStoreId(data.data)
   }
 
-  @Mutation
-  private SET_INTRODUCTION(introduction: string) {
-      this.introduction = introduction;
+  const GetUserInfo = async () => {
+    if (token.value === '') {
+      throw Error('GetUserInfo: token is undefined!')
+    }
+    const data = JSON.parse(<string>getUserInfo()) // { roles: ['admin'], name: 'zhangsan', avatar: '/login', introduction: '' }
+    if (!data) {
+      throw Error('Verification failed, please Login again.')
+    }
+    const { roles: r, name: n, avatar: a, introduction: i, applicant, storeManagerName, storeId = '' } = data // data.user
+    if (!r || r.length <= 0) {
+      throw Error('GetUserInfo: roles must be a non-null array!')
+    }
+    setRolesState(r)
+    setUserInfoState(data)
+    setNameState(n || applicant || storeManagerName)
+    setAvatarState(a)
+    setIntroductionState(i)
   }
 
-  @Mutation
-  private SET_ROLES(roles: string[]) {
-      this.roles = roles;
+  const LogOut = async () => {
+    if (token.value === '') {
+      throw Error('LogOut: token is undefined!')
+    }
+    removeToken()
+    removeStoreId()
+    removeUserInfo()
+    setTokenState('')
+    setRolesState([])
   }
 
-  @Mutation
-  private SET_STOREID(storeId: string[]) {
-      this.storeId = storeId;
+  return {
+    token,
+    name,
+    avatar,
+    storeId,
+    introduction,
+    userInfo,
+    roles,
+    Login,
+    ResetToken,
+    changeStore,
+    GetUserInfo,
+    LogOut
   }
-
-  @Action
-  public async Login(userInfo: { shopId: string, phone: string, password: string, type: number }) {
-      let { shopId, phone, password, type } = userInfo;
-      phone = phone.trim();
-      const { data } = await login({ shopId, phone, password, type });
-      setToken(data.authorization);
-      this.SET_TOKEN(data.authorization);
-      this.SET_NAME(data.data.applicant || data.data.storeManagerName);
-      if (type === 1) {
-          this.SET_ROLES(['admin']);
-      } else if (type === 2) {
-          this.SET_ROLES(['shop']);
-      } else {
-          this.SET_ROLES(['member']);
-      }
-      this.SET_STOREID('');
-      data.data.roles = this.roles;
-      setUserInfo(data.data);
-  }
-
-  @Action
-  public ResetToken() {
-      removeToken();
-      this.SET_TOKEN('');
-      this.SET_ROLES([]);
-  }
-
-  @Action
-  public async changeStore(data: any) {
-      this.SET_STOREID = data.data;
-      this.SET_TOKEN(data.authorization);
-      setStoreId(data.data);
-  }
-
-  @Action
-  public async GetUserInfo() {
-      if (this.token === '') {
-          throw Error('GetUserInfo: token is undefined!');
-      }
-
-      const data = JSON.parse(<string>getUserInfo()); //  { roles: ['admin'], name: 'zhangsan', avatar: '/login', introduction: '' }
-      if (!data) {
-          throw Error('Verification failed, please Login again.');
-      }
-
-      const { roles, name, avatar, introduction, applicant, storeManagerName, storeId='' } = data; // data.user
-      // roles must be a non-empty array
-      if (!roles || roles.length <= 0) {
-          throw Error('GetUserInfo: roles must be a non-null array!');
-      }
-
-      this.SET_ROLES(roles);
-      this.SET_USERINFO(data);
-      this.SET_NAME(name || applicant || storeManagerName);
-      this.SET_AVATAR(avatar);
-      this.SET_INTRODUCTION(introduction);
-  }
-
-  @Action
-  public async LogOut() {
-      if (this.token === '') {
-          throw Error('LogOut: token is undefined!');
-      }
-      removeToken();
-      removeStoreId();
-      removeUserInfo();
-      this.SET_TOKEN('');
-      this.SET_ROLES([]);
-  }
-}
-
-export const UserModule = getModule(User);
+})

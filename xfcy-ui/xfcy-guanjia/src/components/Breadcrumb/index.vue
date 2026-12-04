@@ -1,15 +1,18 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：面包屑（class component + @Watch 迁 script setup；$route 迁 useRoute）
+-->
 <template>
-  <el-breadcrumb
-    class="app-breadcrumb"
-    separator="/"
-  >
+  <el-breadcrumb class="app-breadcrumb" separator="/">
     <transition-group name="breadcrumb">
       <el-breadcrumb-item
         v-for="(item, index) in breadcrumbs"
         :key="item.path"
       >
         <span
-          v-if="item.redirect === 'noredirect' || index === breadcrumbs.length-1"
+          v-if="item.redirect === 'noredirect' || index === breadcrumbs.length - 1"
           class="no-redirect"
         >{{ item.meta.title }}</span>
         <a
@@ -21,66 +24,54 @@
   </el-breadcrumb>
 </template>
 
-<script lang="ts">
-import pathToRegexp from 'path-to-regexp';
-import { Component, Vue, Watch } from 'vue-property-decorator';
-import { RouteRecord, Route } from 'vue-router';
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
+import pathToRegexp from 'path-to-regexp'
 
-@Component({
-    'name': 'Breadcrumb'
-})
-export default class extends Vue {
-  private breadcrumbs: RouteRecord[] = [];
+const route = useRoute()
+const router = useRouter()
 
-  @Watch('$route')
-  private onRouteChange(route: Route) {
-      // if you go to the redirect page, do not update the breadcrumbs
-      if (route.path.startsWith('/redirect/')) {
-          return;
-      }
-      this.getBreadcrumb();
-  }
+const breadcrumbs = ref<RouteRecordRaw[]>([])
 
-  created() {
-      this.getBreadcrumb();
-  }
-
-  private getBreadcrumb() {
-      let matched = this.$route.matched.filter(
-          item => item.meta && item.meta.title
-      );
-      const first = matched[0];
-      // if (!this.isDashboard(first)) {
-      //   matched = [
-      //     { path: '/', meta: { title: '集团管理' } } as RouteRecord
-      //   ].concat(matched)
-      // }
-      this.breadcrumbs = matched.filter(item => {
-          return item.meta && item.meta.title && item.meta.breadcrumb !== false;
-      });
-  }
-
-  private isDashboard(route: RouteRecord) {
-      const name = route && route.meta && route.meta.title;
-      return name === '集团管理';
-  }
-
-  private pathCompile(path: string) {
-      // To solve this problem https://github.com/PanJiaChen/vue-element-admin/issues/561
-      const { params } = this.$route;
-      const toPath = pathToRegexp.compile(path);
-      return toPath(params);
-  }
-
-  private handleLink(item: any) {
-      const { redirect, path } = item;
-      if (redirect) {
-          this.$router.push(redirect);
-          return;
-      }
-      this.$router.push(this.pathCompile(path));
-  }
+const getBreadcrumb = () => {
+  const matched = route.matched.filter(
+    (item) => item.meta && item.meta.title
+  ) as RouteRecordRaw[]
+  breadcrumbs.value = matched.filter((item) => {
+    return item.meta && item.meta.title && item.meta.breadcrumb !== false
+  })
 }
+
+const pathCompile = (path: string) => {
+  // To solve this problem https://github.com/PanJiaChen/vue-element-admin/issues/561
+  const { params } = route
+  const toPath = pathToRegexp.compile(path)
+  return toPath(params)
+}
+
+const handleLink = (item: any) => {
+  const { redirect, path } = item
+  if (redirect) {
+    router.push(redirect)
+    return
+  }
+  router.push(pathCompile(path))
+}
+
+watch(
+  () => route.path,
+  (p) => {
+    // if you go to the redirect page, do not update the breadcrumbs
+    if (p.startsWith('/redirect/')) {
+      return
+    }
+    getBreadcrumb()
+  }
+)
+
+getBreadcrumb()
 </script>
 
 <style lang="scss" scoped>

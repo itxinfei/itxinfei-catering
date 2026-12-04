@@ -1,11 +1,13 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：侧边栏（class component 迁 script setup；$router.options.routes 在 vue-router 5 用 getRoutes()）
+-->
 <template>
   <div>
     <div class="logo">
-      <img
-        src="./../../../assets/logo.png"
-        width="122.5"
-        alt=""
-      >
+      <img src="./../../../assets/logo.png" width="122.5" alt="">
     </div>
     <el-scrollbar wrap-class="scrollbar-wrapper">
       <el-menu
@@ -31,69 +33,50 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator';
-import { AppModule } from '@/store/modules/app';
-import { UserModule } from '@/store/modules/user';
-import SidebarItem from './SidebarItem.vue';
-import variables from '@/styles/_variables.scss';
-import { getSidebarStatus, setSidebarStatus } from '@/utils/cookies';
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useAppStore } from '@/store/modules/app'
+import { useUserStore } from '@/store/modules/user'
+import SidebarItem from './SidebarItem.vue'
+import variables from '@/styles/_variables.scss'
 
-@Component({
-    'name': 'SideBar',
-    'components': {
-        SidebarItem
+const appStore = useAppStore()
+const userStore = useUserStore()
+const route = useRoute()
+const router = useRouter()
+
+const sidebar = computed(() => appStore.sidebar)
+const roles = computed(() => userStore.roles)
+
+// 按角色过滤顶级路由（vue-router 5 无 options.routes，用 getRoutes()）
+const routes = computed(() => {
+  const list = router.getRoutes().filter((n) => n.path !== '/:pathMatch(.*)*')
+  const out: any[] = []
+  list.forEach((n) => {
+    if (n.meta?.roles && n.meta.roles[0] !== roles.value[0]) {
+      return
     }
+    out.push(n as any)
+  })
+  return out
 })
-export default class extends Vue {
-    get defOpen() {
-    // console.log(this.$route.path.split('/'))
-    // const urlArr = this.$route.path.split('/')
-    // const openStr = urlArr.length > 2 ? `/${urlArr[1]}` : '/'
-        let path = ['/'];
-        this.routes.forEach((n, i) => {
-            if (n.meta.roles && n.meta.roles[0] === this.roles[0]){
-                path.splice(0,1,n.path);
-            }
-        });
-        return path;
-    }
 
-    get defAct() {
-        return this.$route.path || '/brand';
+const defOpen = computed(() => {
+  const path = ['/']
+  routes.value.forEach((n) => {
+    if (n.meta?.roles && n.meta.roles[0] === roles.value[0]) {
+      path.splice(0, 1, n.path)
     }
+  })
+  return path
+})
 
-    get sidebar() {
-        return AppModule.sidebar;
-    }
+const defAct = computed(() => route.path || '/brand')
 
-    get roles() {
-        return UserModule.roles;
-    }
+const variablesData = variables
 
-    get routes() {
-        let routes = JSON.parse(JSON.stringify([...(this.$router as any).options.routes]));
-        let num = [];
-        routes.forEach((n, i) => {
-            if (n.meta.roles && n.meta.roles[0] !== this.roles[0]){
-                num.push(i);
-                //
-            }
-        });
-        num.forEach((n, i) => {
-            routes.splice(n-i, 1);
-        });
-        return routes;
-    }
-
-    get variables() {
-        return variables;
-    }
-
-    get isCollapse() {
-        return !this.sidebar.opened;
-    }
-}
+const isCollapse = computed(() => !sidebar.value.opened)
 </script>
 
 <style lang="scss">
@@ -136,11 +119,5 @@ export default class extends Vue {
 
 .el-scrollbar {
   height: 100%
-}
-
-.el-menu {
-  border: none;
-  height: 100%;
-  width: 100% !important;
 }
 </style>

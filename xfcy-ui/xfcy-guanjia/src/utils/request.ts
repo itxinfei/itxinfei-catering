@@ -1,47 +1,51 @@
-import axios from 'axios';
-import { Message, MessageBox } from 'element-ui';
-import { UserModule } from '@/store/modules/user';
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/xfcy
+ * 描述：axios 实例（element-ui Message 迁 Element Plus ElMessage）
+ */
+import axios from 'axios'
+import { ElMessage } from 'element-plus'
+import { useUserStore } from '@/store'
 
 const service = axios.create({
-    'baseURL': 'http://canzg-wsl.itheima.net:8081/', // 'http://161.189.152.255:8081/',  // 'http://canzg-wsl.itheima.net/enterpise', // https://mock.boxuegu.com/mock/872/', // 'http://172.16.43.139:8081/', // 'http://39.98.133.55:8081/', // https://mock.boxuegu.com/mock/872/', // process.env.VUE_APP_BASE_API,
-    'timeout': 5000
-});
+  baseURL: 'http://canzg-wsl.itheima.net:8081/',
+  timeout: 5000
+})
 
 // Request interceptors
 service.interceptors.request.use(
-    (config) => {
-    // config.data = config.params
+  (config) => {
     // Add X-Access-Token header to every request, you can add other custom headers here
-        if (UserModule.token) {
-            config.headers['authorization'] = UserModule.token;
-        }
-        config.headers['Access-Control-Allow-Origin'] = '*';
-        config.headers['Content-Type'] = 'application/json;';
-        return config;
-    },
-    (error) => {
-        Promise.reject(error);
+    const userStore = useUserStore()
+    if (userStore.token) {
+      config.headers['authorization'] = userStore.token
     }
-);
+    config.headers['Content-Type'] = 'application/json;'
+    return config
+  },
+  (error) => {
+    Promise.reject(error)
+  }
+)
 
 // Response interceptors
 service.interceptors.response.use(
-    (response) => {
-        if (response.data.code === 200 || response.data.status === 200){
-            const res = response.data;
-            return response;
-        }
-        return Promise.reject(error);
-
-    },
-    (error) => {
-        Message({
-            'message': error.message,
-            'type': 'error',
-            'duration': 5 * 1000
-        });
-        return Promise.reject(error);
+  (response) => {
+    if (response.data.code === 200 || response.data.status === 200) {
+      return response
     }
-);
+    // 请求业务失败统一拒绝，携带后端信息（Vue 2 版此处误引未定义的 error，属历史 bug）
+    return Promise.reject(new Error(response.data.message || 'Request Error'))
+  },
+  (error) => {
+    ElMessage({
+      message: error.message,
+      type: 'error',
+      duration: 5 * 1000
+    })
+    return Promise.reject(error)
+  }
+)
 
-export default service;
+export default service

@@ -1,13 +1,16 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
-import { IAppState } from './modules/app';
-import { IUserState } from './modules/user';
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/xfcy
+ * 描述：Pinia 实例（Vuex 迁 Pinia 时 store/index.ts 唯一落点）
+ */
+import { createPinia } from 'pinia'
+import { createPersistedState } from 'pinia-plugin-persistedstate'
+import { useAppStore } from './modules/app'
+import { useUserStore } from './modules/user'
 
-Vue.use(Vuex);
+const store = createPinia()
+store.use(createPersistedState())
 
-export interface IRootState {
-  app: IAppState
-  user: IUserState
-}
-
-export default new Vuex.Store<IRootState>({});
+export { useAppStore, useUserStore }
+export default store

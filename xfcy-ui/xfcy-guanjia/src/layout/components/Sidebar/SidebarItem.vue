@@ -1,8 +1,14 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：侧边栏菜单项（class component 迁 script setup；element-ui slot= 迁 EP 插槽；node path 迁 path-browserify）
+-->
 <template>
   <div>
     <div
-      v-if=" !item.meta || !item.meta.hidden "
-      :class="['menu-wrapper', isCollapse ? 'simple-mode' : 'full-mode', {'first-level': isFirstLevel}]"
+      v-if="!item.meta || !item.meta.hidden"
+      :class="['menu-wrapper', isCollapse ? 'simple-mode' : 'full-mode', { 'first-level': isFirstLevel }]"
     >
       <template v-if="theOnlyOneChild && !theOnlyOneChild.children">
         <sidebar-item-link
@@ -11,33 +17,26 @@
         >
           <el-menu-item
             :index="resolvePath(theOnlyOneChild.path)"
-            :class="{'submenu-title-noDropdown': isFirstLevel}"
+            :class="{ 'submenu-title-noDropdown': isFirstLevel }"
           >
             <svg-icon
               v-if="theOnlyOneChild.meta.icon"
               :name="theOnlyOneChild.meta.icon"
             />
-            <span
-              v-if="theOnlyOneChild.meta.title"
-              slot="title"
-            >{{ theOnlyOneChild.meta.title }}</span>
+            <span>{{ theOnlyOneChild.meta.title }}</span>
           </el-menu-item>
         </sidebar-item-link>
       </template>
       <el-submenu
         v-else
         :index="resolvePath(item.path)"
-        popper-append-to-body
       >
-        <template slot="title">
+        <template #title>
           <svg-icon
             v-if="item.meta && item.meta.icon"
             :name="item.meta.icon"
           />
-          <span
-            v-if="item.meta && item.meta.title"
-            slot="title"
-          >{{ item.meta.title }}</span>
+          <span>{{ item.meta && item.meta.title }}</span>
         </template>
         <template v-if="item.children">
           <sidebar-item
@@ -55,71 +54,62 @@
   </div>
 </template>
 
-<script lang="ts">
-import path from 'path';
-import { Component, Prop, Vue } from 'vue-property-decorator';
-import { UserModule } from '@/store/modules/user';
-import { Route, RouteConfig } from 'vue-router';
-import { isExternal } from '@/utils/validate';
-import SidebarItemLink from './SidebarItemLink.vue';
+<script setup lang="ts">
+import { computed } from 'vue'
+import path from 'path-browserify'
+import { useUserStore } from '@/store/modules/user'
+import type { RouteRecordRaw } from 'vue-router'
+import { isExternal } from '@/utils/validate'
+import SidebarItemLink from './SidebarItemLink.vue'
 
-@Component({
-    'name': 'SidebarItem',
-    'components': {
-        SidebarItemLink
-    }
+const props = defineProps<{
+  item: RouteRecordRaw
+  isCollapse?: boolean
+  isFirstLevel?: boolean
+  basePath?: string
+}>()
+
+const userStore = useUserStore()
+
+const showingChildNumber = computed(() => {
+  if (props.item.children) {
+    const showingChildren = props.item.children.filter((c) => {
+      if (c.meta?.hidden) {
+        return false
+      }
+      return true
+    })
+    return showingChildren.length
+  }
+  return 0
 })
-export default class extends Vue {
-  @Prop({ 'required': true }) private item!: RouteConfig
-  @Prop({ 'default': false }) private isCollapse!: boolean
-  @Prop({ 'default': true }) private isFirstLevel!: boolean
-  @Prop({ 'default': '' }) private basePath!: string
 
-  get showingChildNumber() {
-      if (this.item.children) {
-          const showingChildren = this.item.children.filter((item) => {
-              if (item.meta && item.meta.hidden) {
-                  return false;
-              }
-              return true;
+const roles = computed(() => userStore.roles)
 
-          });
-          return showingChildren.length;
-      }
-      return 0;
+const theOnlyOneChild = computed(() => {
+  if (showingChildNumber.value > 0) {
+    return null
   }
-
-  get roles() {
-      return UserModule.roles;
+  if (props.item.children) {
+    for (let child of props.item.children) {
+      if (!child.meta || !child.meta.hidden) {
+        return child
+      }
+    }
   }
+  // If there is no children, return itself with path removed,
+  // because this.basePath already contains item's path information
+  return { ...props.item, path: '' }
+})
 
-  get theOnlyOneChild() {
-      if (this.showingChildNumber > 0) {
-          return null;
-      }
-      if (this.item.children) {
-          for (let child of this.item.children) {
-              if (!child.meta || !child.meta.hidden) {
-                  return child;
-              }
-          }
-      }
-      // If there is no children, return itself with path removed,
-      // because this.basePath already conatins item's path information
-      console.log();
-      console.log({ ...this.item, 'path': '' });
-      return { ...this.item, 'path': '' };
+const resolvePath = (routePath: string) => {
+  if (isExternal(routePath)) {
+    return routePath
   }
-
-  private resolvePath(routePath: string) {
-      if (isExternal(routePath)) {
-          return routePath;
-      }
-      if (isExternal(this.basePath)) {
-          return this.basePath;
-      }
-      return path.resolve(this.basePath, routePath);
+  if (isExternal(props.basePath || '')) {
+    return props.basePath
   }
+  return path.resolve(props.basePath || '', routePath)
 }
 </script>
 
