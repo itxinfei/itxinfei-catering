@@ -6,20 +6,13 @@
     />
     <div class="container">
       <el-form
-        ref="ruleForm"
+        ref="ruleFormRef"
         :model="ruleForm"
         :rules="rules"
         :inline="false"
         label-width="180px"
         class="demo-ruleForm"
       >
-        <!--          <el-form-item label="员工职级" prop="region">-->
-        <!--            <el-select v-model="ruleForm.region" placeholder="请选择品牌名称">-->
-        <!--              <el-option label="区域一" value="shanghai"></el-option>-->
-        <!--              <el-option label="区域二" value="beijing"></el-option>-->
-        <!--            </el-select>-->
-        <!--            <el-button @click="submitForm('ruleForm')" type="primary" class="continue" style="margin-left: 10px;" >+新增职级</el-button>-->
-        <!--          </el-form-item>-->
         <el-form-item
           label="员工姓名:"
           prop="staffName"
@@ -80,20 +73,20 @@
         </el-form-item>
         <div class="subBox address">
           <el-form-item>
-            <el-button @click="submitForm('ruleForm')">
+            <el-button @click="router.push('/shopAdmin/member')">
               取消
             </el-button>
             <el-button
               type="primary"
-              @click="submitForm('ruleForm')"
+              @click="submitForm(undefined)"
             >
               保存
             </el-button>
             <el-button
-              v-if="actionType == 'add'"
+              v-if="actionType === 'add'"
               type="primary"
               class="continue"
-              @click="submitForm('ruleForm', 'go')"
+              @click="submitForm('go')"
             >
               保存并继续添加
             </el-button>
@@ -104,91 +97,95 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import {getMemberDetile, addMember, editMember} from '@/api/member';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getMemberDetile, addMember, editMember } from '@/api/member'
 
-@Component({
-    'name': 'addShop',
-    'components': {
-        HeadLable
-    }
+const route = useRoute()
+const router = useRouter()
+
+const ruleFormRef = ref<FormInstance>()
+const actionType = ref('')
+const ruleForm = reactive({
+  staffName: '',
+  phone: '',
+  password: '',
+  rePassword: '',
+  sex: '男',
+  idNumber: ''
 })
-export default class extends Vue {
-  private actionType = ''
-  private ruleForm = {
-      'staffName': '',
-      'phone': '',
-      'password': '',
-      'rePassword': '',
-      'sex': '男',
-      'idNumber': ''
-  }
-  private validateRepassword(rule, value, callback) {
-      if (value === '') {
-          callback(new Error('请再次输入密码'));
-      } else if (value !== this.ruleForm.password) {
-          callback(new Error('两次输入密码不一致!'));
-      } else {
-          callback();
-      }
-  }
 
-  get rules() {
-      return {
-          'staffName': [{ 'required': true, 'message': '请输入员工姓名', 'trigger': 'blur' }],
-          'password': [
-              { 'required': true, 'message': '请输入密码', 'trigger': 'blur' }
-          ],
-          'rePassword': [
-              { 'required': true, 'message': '请确认密码', 'trigger': 'blur' },
-              { 'validator': this.validateRepassword, 'trigger': 'blur' }
-          ],
-          'phone': [{ 'required': true, 'message': '请输入手机号', 'trigger': 'blur' }],
-          'idNumber': [{ 'required': true, 'message': '请输输入身份证号', 'trigger': 'blur' }]
-      };
-  }
-  created() {
-      this.actionType = this.$route.query.id ? 'edit' : 'add';
-      if (this.$route.query.id) {
-          this.init();
-      }
-  }
-  private async init(){
-      getMemberDetile({'id': this.$route.query.id}).then(res => {
-          const { data } = res.data;
-          this.ruleForm = data;
-          this.ruleForm.rePassword = data.password;
-      });
-  }
-  private submitForm(formName:any, st:any) {
-      this.$refs[formName].validate((valid:any) => {
-          if (valid) {
-              if (this.actionType == 'add') {
-                  addMember(this.ruleForm).then(res => {
-                      this.$message.success('员工添加成功！');
-                      if (!st) {
-                          this.$router.push({'path': '/shopAdmin/member'});
-                      }
-                  }).catch(err => {
-                      this.$message.error('请求出错了：' + err);
-                  });
-              } else {
-                  editMember(this.ruleForm).then(res => {
-                      this.$message.success('员工信息修改成功！');
-                      this.$router.push({'path': '/shopAdmin/member'});
-                  }).catch(err => {
-                      this.$message.error('请求出错了：' + err);
-                  });
-              }
-          } else {
-              console.log('error submit!!');
-              return false;
-          }
-      });
+const validateRepassword = (_rule: any, value: string, callback: Function) => {
+  if (value === '') {
+    callback(new Error('请再次输入密码'))
+  } else if (value !== ruleForm.password) {
+    callback(new Error('两次输入密码不一致!'))
+  } else {
+    callback()
   }
 }
+
+const rules = {
+  staffName: [{ required: true, message: '请输入员工姓名', trigger: 'blur' }],
+  password: [
+    { required: true, message: '请输入密码', trigger: 'blur' }
+  ],
+  rePassword: [
+    { required: true, message: '请确认密码', trigger: 'blur' },
+    { validator: validateRepassword, trigger: 'blur' }
+  ],
+  phone: [{ required: true, message: '请输入手机号', trigger: 'blur' }],
+  idNumber: [{ required: true, message: '请输输入身份证号', trigger: 'blur' }]
+}
+
+const init = () => {
+  getMemberDetile({ id: route.query.id }).then((res) => {
+    const { data } = res.data
+    ruleForm.staffName = data.staffName || ''
+    ruleForm.phone = data.phone || ''
+    ruleForm.password = data.password || ''
+    ruleForm.rePassword = data.password || ''
+    ruleForm.sex = data.sex || '男'
+    ruleForm.idNumber = data.idNumber || ''
+  })
+}
+
+const submitForm = (st?: any) => {
+  ruleFormRef.value?.validate((valid) => {
+    if (valid) {
+      if (actionType.value === 'add') {
+        addMember(ruleForm).then(() => {
+          ElMessage.success('员工添加成功！')
+          if (!st) {
+            router.push({ path: '/shopAdmin/member' })
+          }
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      } else {
+        editMember(ruleForm).then(() => {
+          ElMessage.success('员工信息修改成功！')
+          router.push({ path: '/shopAdmin/member' })
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      }
+    } else {
+      console.log('error submit!!')
+          }
+  })
+}
+
+onMounted(() => {
+  actionType.value = route.query.id ? 'edit' : 'add'
+  if (route.query.id) {
+    init()
+  }
+})
 </script>
 <style lang="scss">
   .addBrand-container{

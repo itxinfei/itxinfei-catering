@@ -8,14 +8,14 @@ import router from './router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import { ElMessage } from 'element-plus'
-import type { Route } from 'vue-router'
+// vue-router 5 无 Route 导出，守卫参数用 any（存量代码宽松口径）
 import { useUserStore } from '@/store'
 
 NProgress.configure({ showSpinner: false })
 
 const whiteList = ['/login']
 
-router.beforeEach(async (to: Route, _: Route, next: any) => {
+router.beforeEach(async (to: any, _: any, next: any) => {
   // Start progress bar
   NProgress.start()
 
@@ -59,7 +59,7 @@ router.beforeEach(async (to: Route, _: Route, next: any) => {
   }
 })
 
-router.afterEach((to: Route) => {
+router.afterEach((to: any) => {
   // Finish progress bar
   NProgress.done()
 

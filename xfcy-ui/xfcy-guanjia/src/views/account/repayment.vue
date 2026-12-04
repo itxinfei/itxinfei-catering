@@ -6,7 +6,7 @@
     />
     <div class="container">
       <el-form
-        ref="ruleForm"
+        ref="ruleFormRef"
         :model="ruleForm"
         :inline="true"
         label-width="180px"
@@ -21,9 +21,9 @@
             <span>挂账人： </span>{{ ruleForm.userName }}
           </div>
           <div v-if="ruleForm.creditType == '1'">
-            <span>挂账公司：</span>{{ ruleForm.userName }}
+            <span>挂账公司：</span>{{ ruleForm.companyName }}
           </div>
-          <div><span>欠款金额：</span>{{ ruleForm.creditAmount/100 }}</div>
+          <div><span>欠款金额：</span>{{ Number(ruleForm.creditAmount) / 100 }}</div>
         </div>
         <div style="margin-bottom: 20px;">
           <el-form-item
@@ -64,12 +64,12 @@
         </div>
         <div class="subBox address">
           <el-form-item>
-            <el-button @click="submitForm('ruleForm')">
+            <el-button @click="router.push('/shopAdmin/accounts')">
               取消
             </el-button>
             <el-button
               type="primary"
-              @click="submitForm('ruleForm')"
+              @click="submitForm"
             >
               保存
             </el-button>
@@ -80,65 +80,68 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import { getAccountDet, repayment } from '@/api/account';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getAccountDet, repayment } from '@/api/account'
 
-    @Component({
-        'name': 'addShop',
-        'components': {
-            HeadLable
-        }
-    })
-export default class extends Vue {
-        private textarea:string = ''
-        private value:string = ''
-        private ruleForm = {
-            'creditType': '2',
-            'userName': '',
-            'creditAmount': '',
-            'payType': '1',
-            'repaymentAmount': 10000,
-            'memberList': [
-                {
-                    'name':'',
-                    'phone': ''
-                }
-            ]
-        }
+const route = useRoute()
+const router = useRouter()
 
-        created() {
-            this.init();
-        }
+const ruleFormRef = ref<FormInstance>()
+const textarea = ref('')
+const value = ref('')
+const ruleForm = reactive({
+  creditType: '2',
+  userName: '',
+  companyName: '',
+  creditAmount: '',
+  payType: '1',
+  repaymentAmount: 10000,
+  memberList: [
+    {
+      name: '',
+      phone: ''
+    }
+  ]
+})
 
-        private async init(){
-            getAccountDet({'id': this.$route.query.id}).then(res => {
-                const { data } = res.data;
-                const ruleForm = {...data,'repaymentAmount':data.creditAmount/100, 'payType':'1'};
-                this.ruleForm = ruleForm;
-            });
-        }
-
-        private submitForm(formName:any) {
-            this.$refs[formName].validate((valid:any) => {
-                if (valid) {
-                    const params = this.ruleForm;
-                    params.repaymentAmount = this.ruleForm.repaymentAmount * 100;
-                    console.log(params);
-                    repayment(params).then(res => {
-                        this.$message.success('还款成功！');
-                        this.$router.push({'path': '/shopAdmin/accounts'});
-                    }).catch(err => {
-                        this.$message.error('请求出错了：' + err);
-                    });
-                } else {
-                    console.log('error submit!!');
-                    return false;
-                }
-            });
-        }
+const init = () => {
+  getAccountDet({ id: route.query.id }).then((res) => {
+    const { data } = res.data
+    ruleForm.creditType = String(data.creditType)
+    ruleForm.userName = data.userName || ''
+    ruleForm.companyName = data.companyName || ''
+    ruleForm.creditAmount = data.creditAmount || ''
+    ruleForm.repaymentAmount = data.creditAmount ? data.creditAmount / 100 : 10000
+    ruleForm.payType = '1'
+  })
 }
+
+const submitForm = () => {
+  ruleFormRef.value?.validate((valid) => {
+    if (valid) {
+      const params = { ...ruleForm }
+      params.repaymentAmount = ruleForm.repaymentAmount * 100
+      console.log(params)
+      repayment(params).then(() => {
+        ElMessage.success('还款成功！')
+        router.push({ path: '/shopAdmin/accounts' })
+      }).catch((err) => {
+        ElMessage.error('请求出错了：' + err)
+      })
+    } else {
+      console.log('error submit!!')
+          }
+  })
+}
+
+onMounted(() => {
+  init()
+})
 </script>
 <style lang="scss">
   .addBrand-container{

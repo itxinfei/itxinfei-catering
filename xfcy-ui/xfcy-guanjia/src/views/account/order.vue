@@ -41,13 +41,13 @@
           prop="creditType"
           label="挂账类型"
         >
-          <template slot-scope="scope">
-            {{ scope.row.creditType == '1' ? '公司' : '个人' }}
+          <template #default="{ row }">
+            {{ row.creditType == '1' ? '公司' : '个人' }}
           </template>
         </el-table-column>
         <el-table-column label="挂账公司">
-          <template slot-scope="scope">
-            {{ scope.row.companyName || '--' }}
+          <template #default="{ row }">
+            {{ row.companyName || '--' }}
           </template>
         </el-table-column>
         <el-table-column
@@ -55,8 +55,8 @@
           label="订单金额"
           width="110"
         >
-          <template slot-scope="scope">
-            {{ scope.row.orderAmount/100 }}
+          <template #default="{ row }">
+            {{ row.orderAmount / 100 }}
           </template>
         </el-table-column>
         <el-table-column
@@ -64,8 +64,8 @@
           label="应收金额"
           width="110"
         >
-          <template slot-scope="scope">
-            {{ scope.row.creditAmount/100 }}
+          <template #default="{ row }">
+            {{ row.creditAmount / 100 }}
           </template>
         </el-table-column>
         <el-table-column
@@ -73,8 +73,8 @@
           label="挂账金额"
           width="110"
         >
-          <template slot-scope="scope">
-            {{ scope.row.creditAmount/100 }}
+          <template #default="{ row }">
+            {{ row.creditAmount / 100 }}
           </template>
         </el-table-column>
         <el-table-column
@@ -87,7 +87,7 @@
         v-if="counts >= 10"
         class="pageList"
         :page-sizes="[10, 20, 30, 40]"
-        :page-size="page"
+        :page-size="pageSize"
         layout="total, sizes, prev, pager, next, jumper"
         :total="counts"
         @size-change="handleSizeChange"
@@ -97,60 +97,53 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import { getOrderList, getList} from '@/api/account';
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getOrderList, getList } from '@/api/account'
 
-    @Component({
-        'name': 'foodType',
-        'components': {
-            HeadLable
-        }
-    })
+const route = useRoute()
 
-export default class extends Vue {
-        private input: any = ''
-        private counts: number = 0
-        private page: number = 1
-        private pageSize: number = 10
-        private tableData = []
-        private time = []
-        created() {
-            this.init();
-        }
+const input = ref('')
+const counts = ref(0)
+const page = ref(1)
+const pageSize = ref(10)
+const tableData = ref<any[]>([])
+const time = ref<any[]>([])
 
-        private async init() {
-            console.log(this.time);
-            await getOrderList({'page': this.page, 'pageSize': this.pageSize,'id':this.$route.query.id}).then(res => {
-                const {data} = res.data;
-                this.tableData = data.items;
-                this.counts = Number(data.counts);
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        }
-
-        private download(){
-
-            getList({'creditId':this.$route.query.id,'start':this.time[0],'end':this.time[1]}).then(res => {
-                console.log(res);
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        }
-
-        private handleSizeChange(val: any) {
-            this.pageSize = val;
-            this.init();
-        }
-
-        private handleCurrentChange(val: any) {
-            this.page = val;
-            this.init();
-        }
-
+const init = async () => {
+  await getOrderList({ page: page.value, pageSize: pageSize.value, id: route.query.id }).then((res) => {
+    const { data } = res.data
+    tableData.value = data.items
+    counts.value = Number(data.counts)
+  }).catch((err) => {
+    ElMessage.error('请求出错了：' + err)
+  })
 }
+
+const download = () => {
+  getList({ creditId: route.query.id, start: time.value[0], end: time.value[1] }).then((res) => {
+    console.log(res)
+  }).catch((err) => {
+    ElMessage.error('请求出错了：' + err)
+  })
+}
+
+const handleSizeChange = (val: number) => {
+  pageSize.value = val
+  init()
+}
+
+const handleCurrentChange = (val: number) => {
+  page.value = val
+  init()
+}
+
+onMounted(() => {
+  init()
+})
 </script>
 <style lang="scss">
   .el-table-column--selection .cell{

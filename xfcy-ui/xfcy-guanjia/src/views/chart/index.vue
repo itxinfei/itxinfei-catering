@@ -3,15 +3,15 @@
     <HeadLable :but-list="true">
       <div class="headBut">
         <span
-          :class="{act: act === 'day'}"
+          :class="{ act: act === 'day' }"
           @click="dateAct('day')"
         >日报</span>
         <span
-          :class="{act: act === 'week'}"
+          :class="{ act: act === 'week' }"
           @click="dateAct('week')"
         >周报</span>
         <span
-          :class="{act: act === 'mouth'}"
+          :class="{ act: act === 'mouth' }"
           @click="dateAct('mouth')"
         >月报</span>
       </div>
@@ -28,7 +28,7 @@
           <span>前一天</span>
           <el-date-picker
             v-model="dataTime"
-            size="mini"
+            size="small"
             type="date"
             placeholder="选择日期"
           />
@@ -44,9 +44,9 @@
           <span>前一周</span>
           <el-date-picker
             v-model="dataTime"
-            size="mini"
+            size="small"
             type="week"
-            format="yyyy 第 WW 周"
+            format="YYYY 第 WW 周"
             placeholder="选择周"
           />
           <span>后一周</span>
@@ -61,7 +61,7 @@
           <span>前一月</span>
           <el-date-picker
             v-model="dataTime"
-            size="mini"
+            size="small"
             type="month"
             placeholder="选择月"
           />
@@ -171,61 +171,49 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import Basic from '@/components/Charts/Basic.vue';
-import BarChart from '@/components/Charts/BarChart.vue';
-import MixedChart from '@/components/Charts/MixedChart.vue';
-import moment from 'moment';
-import { getDataes, getDayPayType,getDayDataes,getSalesRanking,getDayRanking,getTimeQuantumDataes,getTimeQuantumReceivables,getTimeQuantumType,getTimeQuantumDishes,getTimeQuantumDiscount } from '@/api/charts';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import dayjs from 'dayjs'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import Basic from '@/components/Charts/Basic.vue'
+import BarChart from '@/components/Charts/BarChart.vue'
+import MixedChart from '@/components/Charts/MixedChart.vue'
+import { getDayPayType } from '@/api/charts'
 
-@Component({
-    'name': 'chart',
-    'components': {
-        HeadLable,
-        Basic,
-        BarChart,
-        MixedChart
-    }
+const dataTime = ref('')
+const topData = ref<Record<string, any>>({})
+const act = ref('day')
+const chartDataA = reactive({
+  xData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  yData: [709, 1917, 2455, 2610, 1719, 1433, 1544, 3285, 5208, 3372, 2484, 4078]
+})
+const chartDataB = reactive({
+  legendData: ['凉菜', '热菜'],
+  seriesData: [{ name: '凉菜', value: 33755 }, { name: '热菜', value: 66286 }],
+  selected: { 凉菜: true, 热菜: true }
 })
 
-export default class extends Vue {
-    private dataTime: any = ''
-    private moment = moment
-    private Today = moment().format('YYYY-MM-DD')
-    private week = [moment().startOf('month').format('YYYY-MM-DD'), moment().endOf('month').format('YYYY-MM-DD')]
-    private month = [moment().startOf('week').add(1,'day').format('YYYY-MM-DD'),moment().endOf('week').add(1,'day').format('YYYY-MM-DD')]
-    private topData = {}
-    private act = 'day'
-    private chartDataA = {
-        'xData': ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
-        'yData': [709, 1917, 2455, 2610, 1719, 1433, 1544, 3285, 5208, 3372, 2484, 4078]
-    }
-    private chartDataB = {
-        'legendData': ['凉菜', '热菜'],
-        'seriesData': [{'name': '凉菜','value': 33755}, {'name': '热菜','value': 66286}],
-        'selected': {'凉菜': true, '热菜': true}
-    }
+const Today = dayjs().format('YYYY-MM-DD')
+const week = [dayjs().startOf('month').format('YYYY-MM-DD'), dayjs().endOf('month').format('YYYY-MM-DD')]
+const month = [dayjs().startOf('week').add(1, 'day').format('YYYY-MM-DD'), dayjs().endOf('week').add(1, 'day').format('YYYY-MM-DD')]
 
-    created() {
-        this.init();
-    }
-
-    private init(){
-        this.dataTime = this.Today;
-        getDayPayType({ 'date': this.Today }).then(res => {
-            this.topData = res.data;
-        }).catch(err => {
-            this.$message.error('请求出错了：' + err);
-        });
-    }
-
-    private dateAct (val:string) {
-        this.act = val;
-    }
+const init = () => {
+  dataTime.value = Today
+  getDayPayType({ date: Today }).then((res) => {
+    topData.value = res.data
+  }).catch((err) => {
+    ElMessage.error('请求出错了：' + err)
+  })
 }
 
+const dateAct = (val: string) => {
+  act.value = val
+}
+
+onMounted(() => {
+  init()
+})
 </script>
 <style lang="scss" scoped>
   .dashboard {
@@ -295,7 +283,6 @@ export default class extends Vue {
           .icon{
             width: 80px;
             height: 80px;
-            /*padding-top: 15px;*/
             border-radius: 100%;
             background: #fff;
             margin-right: 10px;
@@ -309,12 +296,12 @@ export default class extends Vue {
             display: flex;
             padding: 15px;
             flex:1;
-                border-radius: 4px;
-                color:#fff;
-                .item{
-                  div:nth-child(2){
-                    font-size: 18px;
-                    line-height: 36px;
+            border-radius: 4px;
+            color:#fff;
+            .item{
+              div:nth-child(2){
+                font-size: 18px;
+                line-height: 36px;
               }
             }
           }
@@ -335,28 +322,28 @@ export default class extends Vue {
             flex:1
           }
           .itemList{
-              .title{
-                font-size: 18px;
-                font-weight: bold;
-                margin-bottom: 20px;
+            .title{
+              font-size: 18px;
+              font-weight: bold;
+              margin-bottom: 20px;
+            }
+            .item{
+              display: flex;
+              line-height: 45px;
+              padding: 0 20px;
+              border-bottom: solid 1px #F0F1F4;
+              span{
+                flex: 1;
+                text-align: center;
               }
-              .item{
-                display: flex;
-                line-height: 45px;
-                padding: 0 20px;
-                border-bottom: solid 1px #F0F1F4;
-                span{
-                  flex: 1;
-                  text-align: center;
-                }
-                span:first-child{
-                  text-align: left;
-                }
+              span:first-child{
+                text-align: left;
               }
+            }
             .topLab{
-                background: #F0F1F4;
-                border-radius: 4px;
-              }
+              background: #F0F1F4;
+              border-radius: 4px;
+            }
           }
         }
       }

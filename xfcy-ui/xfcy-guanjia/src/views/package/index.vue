@@ -10,15 +10,16 @@
           size="small"
           clearable
         >
-          <i
-            slot="prefix"
-            class="el-input__icon el-icon-search"
-            style="cursor: pointer"
-            @click="init"
-          />
+          <template #prefix>
+            <i
+              class="el-input__icon el-icon-search"
+              style="cursor: pointer"
+              @click="init"
+            />
+          </template>
         </el-input>
         <div class="tableLab">
-          <span @click="deleteHandle()">批量删除</span>
+          <span @click="deleteHandle('')">批量删除</span>
           <span @click="statusHandle('1')">批量启售</span>
           <span
             style="border:none;"
@@ -56,13 +57,13 @@
           prop="price"
           label="套餐价"
         >
-          <template slot-scope="scope">
-            <span>￥{{ scope.row.price/100 }}</span>
+          <template #default="{ row }">
+            <span>￥{{ row.price / 100 }}</span>
           </template>
         </el-table-column>
         <el-table-column label="售卖状态">
-          <template slot-scope="scope">
-            <span>{{ scope.row.status == '0' ? '停售' : '启售' }}</span>
+          <template #default="{ row }">
+            <span>{{ row.status == '0' ? '停售' : '启售' }}</span>
           </template>
         </el-table-column>
         <el-table-column
@@ -74,25 +75,28 @@
           width="160"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="{ row }">
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="addSetMeal(scope.row.id)"
+              @click="addSetMeal(row.id)"
             >
               修改
             </el-button>
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="statusHandle(scope.row)"
+              @click="statusHandle(row)"
             >
-              {{ scope.row.status == '0' ? '启售' : '停售' }}
+              {{ row.status == '0' ? '启售' : '停售' }}
             </el-button>
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="deleteHandle(scope.row.id)"
+              @click="deleteHandle(row.id)"
             >
               删除
             </el-button>
@@ -113,115 +117,109 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import {getSetMealList, setMealStatus, delSetMeal} from '@/api/setMeal';
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getSetMealList, setMealStatus, delSetMeal } from '@/api/setMeal'
 
-@Component({
-    'name': 'package',
-    'components': {
-        HeadLable
-    }
-})
-export default class extends Vue {
-    private input: any = ''
-    private counts: number = 0
-    private page: number = 1
-    private pageSize: number = 10
-    private checkList:[] = []
-    private tableData:[] = []
+const router = useRouter()
 
-    created() {
-        this.init();
-    }
+const input = ref('')
+const counts = ref(0)
+const page = ref(1)
+const pageSize = ref(10)
+const checkList = ref<any[]>([])
+const tableData = ref<any[]>([])
 
-    private async init() {
-        await getSetMealList({'page': this.page, 'pageSize': this.pageSize, 'name': this.input || undefined}).then(res => {
-            const {data} = res.data;
-            this.tableData = data.items;
-            this.counts = Number(data.counts);
-        }).catch(err => {
-            this.$message.error('请求出错了：' + err);
-        });
-    }
-
-    // 添加更改
-    private addSetMeal(st:string) {
-        if (st == 'add'){
-            this.$router.push({ 'path': '/setmeal/add' });
-        } else {
-            this.$router.push({ 'path': '/setmeal/add', 'query': {'id': st}});
-        }
-    }
-
-    // 删除
-    private deleteHandle(id:any) {
-        id ? this.checkList = [id] : null;
-        this.$confirm('确定删除该套餐?', '提示', {
-            'confirmButtonText': '确定',
-            'cancelButtonText': '取消',
-            'type': 'warning'
-        }).then(() => {
-            delSetMeal([...this.checkList]).then(res => {
-                this.$message.success('删除成功！');
-                this.init();
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        });
-    }
-
-    //状态更改
-    private statusHandle(row:any) {
-        let params:any = {};
-        if (typeof row === 'string' ){
-            if (this.checkList.length == 0){
-                this.$message.error('批量操作，请先勾选操作菜品！');
-                return false;
-            }
-            params.ids = this.checkList;
-            params.status = row;
-        } else {
-            params.ids = [row.id];
-            params.status = row.status ? '0' : '1';
-        }
-
-        this.$confirm('确认更改该套餐状态?', '提示', {
-            'confirmButtonText': '确定',
-            'cancelButtonText': '取消',
-            'type': 'warning'
-        }).then(() => {
-            setMealStatus(params).then(res => {
-                this.$message.success('套餐状态已经更改成功！');
-                this.init();
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        });
-    }
-
-    // 全部操作
-    private handleSelectionChange(val:any){
-        let checkArr:[] = [];
-        val.forEach((n:any) => {
-            checkArr.push(n.id);
-        });
-        this.checkList = checkArr;
-        console.log(this.checkList);
-    }
-
-    private handleSizeChange(val: any) {
-        this.pageSize = val;
-        this.init();
-    }
-
-    private handleCurrentChange(val: any) {
-        this.page = val;
-        this.init();
-    }
-
+const init = async () => {
+  await getSetMealList({ page: page.value, pageSize: pageSize.value, name: input.value || undefined }).then((res) => {
+    const { data } = res.data
+    tableData.value = data.items
+    counts.value = Number(data.counts)
+  }).catch((err) => {
+    ElMessage.error('请求出错了：' + err)
+  })
 }
+
+// 添加更改
+const addSetMeal = (st: string) => {
+  if (st === 'add') {
+    router.push({ path: '/setmeal/add' })
+  } else {
+    router.push({ path: '/setmeal/add', query: { id: st } })
+  }
+}
+
+// 删除
+const deleteHandle = (id: any) => {
+  if (id) checkList.value = [id]
+  ElMessageBox.confirm('确定删除该套餐?', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    delSetMeal([...checkList.value]).then(() => {
+      ElMessage.success('删除成功！')
+      init()
+    }).catch((err) => {
+      ElMessage.error('请求出错了：' + err)
+    })
+  })
+}
+
+// 状态更改
+const statusHandle = (row: any) => {
+  const params: any = {}
+  if (typeof row === 'string') {
+    if (checkList.value.length === 0) {
+      ElMessage.error('批量操作，请先勾选操作菜品！')
+      return false
+    }
+    params.ids = checkList.value
+    params.status = row
+  } else {
+    params.ids = [row.id]
+    params.status = row.status ? '0' : '1'
+  }
+
+  ElMessageBox.confirm('确认更改该套餐状态?', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    setMealStatus(params).then(() => {
+      ElMessage.success('套餐状态已经更改成功！')
+      init()
+    }).catch((err) => {
+      ElMessage.error('请求出错了：' + err)
+    })
+  })
+}
+
+// 全部操作
+const handleSelectionChange = (val: any) => {
+  const checkArr: any[] = []
+  val.forEach((n: any) => {
+    checkArr.push(n.id)
+  })
+  checkList.value = checkArr
+}
+
+const handleSizeChange = (val: number) => {
+  pageSize.value = val
+  init()
+}
+
+const handleCurrentChange = (val: number) => {
+  page.value = val
+  init()
+}
+
+onMounted(() => {
+  init()
+})
 </script>
 <style lang="scss">
   .el-table-column--selection .cell{

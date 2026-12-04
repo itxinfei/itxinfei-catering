@@ -1,5 +1,5 @@
 <template>
-  <div class="wscn-http404-container">
+  <div class="page-404">
     <div class="wscn-http404">
       <div class="pic-404">
         <img
@@ -50,23 +50,18 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-
-@Component({
-    'name': 'Page404'
-})
-export default class extends Vue {
-  private message = '404 Page Not Found'
-}
+<script setup lang="ts">
+const message = '404 Page Not Found'
 </script>
 
 <style lang="scss" scoped>
-.wscn-http404-container {
-  transform: translate(-50%,-50%);
+// UI 约束 7.8：整屏页不用绝对坐标硬顶（top:40% 迁移为 flex 居中）
+.page-404 {
   position: absolute;
-  top: 40%;
-  left: 50%;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
 }
 
 .wscn-http404 {

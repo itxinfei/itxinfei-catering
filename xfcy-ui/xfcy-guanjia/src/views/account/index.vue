@@ -10,12 +10,13 @@
           size="small"
           clearable
         >
-          <i
-            slot="prefix"
-            class="el-input__icon el-icon-search"
-            style="cursor: pointer"
-            @click="init"
-          />
+          <template #prefix>
+            <i
+              class="el-input__icon el-icon-search"
+              style="cursor: pointer"
+              @click="init"
+            />
+          </template>
         </el-input>
         <el-button
           type="primary"
@@ -35,8 +36,8 @@
           label="挂账类型"
           width="110"
         >
-          <template slot-scope="scope">
-            {{ scope.row.creditType == '1' ? '公司' : '个人' }}
+          <template #default="{ row }">
+            {{ row.creditType == '1' ? '公司' : '个人' }}
           </template>
         </el-table-column>
         <el-table-column
@@ -44,31 +45,31 @@
           label="挂账公司"
           align="center"
         >
-          <template slot-scope="scope">
-            {{ scope.row.companyName || '--' }}
+          <template #default="{ row }">
+            {{ row.companyName || '--' }}
           </template>
         </el-table-column>
         <el-table-column label="挂账人">
-          <template slot-scope="scope">
-            <div v-if="scope.row.creditType == '1'">
-              <div v-for="(it, index) in scope.row.users">
+          <template #default="{ row }">
+            <div v-if="row.creditType == '1'">
+              <div v-for="(it, index) in row.users">
                 {{ it.userName || '--' }}
               </div>
             </div>
-            <div v-if="scope.row.creditType == '2'">
-              {{ scope.row.userName || '--' }}
+            <div v-if="row.creditType == '2'">
+              {{ row.userName || '--' }}
             </div>
           </template>
         </el-table-column>
         <el-table-column label="挂账电话">
-          <template slot-scope="scope">
-            <div v-if="scope.row.creditType == '1'">
-              <div v-for="(it, index) in scope.row.users">
+          <template #default="{ row }">
+            <div v-if="row.creditType == '1'">
+              <div v-for="(it, index) in row.users">
                 {{ it.phone || '--' }}
               </div>
             </div>
-            <div v-if="scope.row.creditType == '2'">
-              {{ scope.row.phone || '--' }}
+            <div v-if="row.creditType == '2'">
+              {{ row.phone || '--' }}
             </div>
           </template>
         </el-table-column>
@@ -76,16 +77,16 @@
           prop="creditAmount"
           label="欠款金额"
         >
-          <template slot-scope="scope">
-            {{ scope.row.creditAmount/100 }}
+          <template #default="{ row }">
+            {{ row.creditAmount / 100 }}
           </template>
         </el-table-column>
         <el-table-column
           prop="status"
           label="状态"
         >
-          <template slot-scope="scope">
-            {{ scope.row.status == '0' ? '停用' : '有效' }}
+          <template #default="{ row }">
+            {{ row.status == '0' ? '停用' : '有效' }}
           </template>
         </el-table-column>
         <el-table-column
@@ -94,32 +95,36 @@
           width="180"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="{ row }">
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="addAccount(scope.row.creditId)"
+              @click="addAccount(row.creditId)"
             >
               修改
             </el-button>
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="stopHandle(scope.row)"
+              @click="stopHandle(row)"
             >
-              {{ scope.row.status == '1' ? '停用' : '启用' }}
+              {{ row.status == '1' ? '停用' : '启用' }}
             </el-button>
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="() => $router.push({path: '/accounts/repayment', query: {id: scope.row.creditId}})"
+              @click="() => router.push({ path: '/accounts/repayment', query: { id: row.creditId } })"
             >
               还款
             </el-button>
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="() => $router.push({path: '/accounts/order', query: {id: scope.row.creditId}})"
+              @click="() => router.push({ path: '/accounts/order', query: { id: row.creditId } })"
             >
               订单明细
             </el-button>
@@ -130,7 +135,7 @@
         v-if="counts >= 10"
         class="pageList"
         :page-sizes="[10, 20, 30, 40]"
-        :page-size="page"
+        :page-size="pageSize"
         layout="total, sizes, prev, pager, next, jumper"
         :total="counts"
         @size-change="handleSizeChange"
@@ -140,94 +145,90 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import { getAccountList, accountStatus, delAccount } from '@/api/account';
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getAccountList, accountStatus, delAccount } from '@/api/account'
 
-@Component({
-    'name': 'foodType',
-    'components': {
-        HeadLable
-    }
-})
+const router = useRouter()
 
-export default class extends Vue {
-    private input: any = ''
-    private counts: number = 0
-    private page: number = 1
-    private pageSize: number = 10
-    private tableData = []
-    private creditId = ''
-    private status = ''
+const input = ref('')
+const counts = ref(0)
+const page = ref(1)
+const pageSize = ref(10)
+const tableData = ref<any[]>([])
+const creditId = ref('')
+const status = ref('')
 
-    created() {
-        this.init();
-    }
-
-    private async init() {
-        await getAccountList({'page': this.page, 'pageSize': this.pageSize,'name':this.input || undefined}).then(res => {
-            const {data} = res.data;
-            this.tableData = data.items;
-            this.counts = Number(data.counts);
-        }).catch(err => {
-            this.$message.error('请求出错了：' + err);
-        });
-    }
-    // 添加
-    private addAccount(st:string) {
-        if (st == 'add'){
-            this.$router.push({ 'path': '/accounts/add' });
-        } else {
-            this.creditId = st;
-            this.$router.push({ 'path': '/accounts/add', 'query': {'id': st}});
-        }
-    }
-
-    //删除
-    private deleteHandle(id:any) {
-        this.$confirm('此操作将永久删除该挂账, 是否继续?', '提示', {
-            'confirmButtonText': '确定',
-            'cancelButtonText': '取消',
-            'type': 'warning'
-        }).then(() => {
-            delAccount({'id':this.creditId}).then(res => {
-                this.$message.success('删除成功！');
-                this.init();
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        });
-    }
-    //停业
-    private stopHandle(row:object) {
-        this.creditId = row.creditId;
-        this.status = row.status;
-        this.$confirm('确认修改该挂账人账号?', '提示', {
-            'confirmButtonText': '确定',
-            'cancelButtonText': '取消',
-            'type': 'warning'
-        }).then(() => {
-            accountStatus({'id': this.creditId, 'status': this.status == 0 ? 1 : 0}).then(res => {
-                this.$message.success('该门店已停业！');
-                this.init();
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        });
-    }
-
-    private handleSizeChange(val: any) {
-        this.pageSize = val;
-        this.init();
-    }
-
-    private handleCurrentChange(val: any) {
-        this.page = val;
-        this.init();
-    }
-
+const init = async () => {
+  await getAccountList({ page: page.value, pageSize: pageSize.value, name: input.value || undefined }).then((res) => {
+    const { data } = res.data
+    tableData.value = data.items
+    counts.value = Number(data.counts)
+  }).catch((err) => {
+    ElMessage.error('请求出错了：' + err)
+  })
 }
+
+// 添加
+const addAccount = (st: string | any) => {
+  if (st === 'add') {
+    router.push({ path: '/accounts/add' })
+  } else {
+    creditId.value = st
+    router.push({ path: '/accounts/add', query: { id: st } })
+  }
+}
+
+// 删除
+const deleteHandle = (id: any) => {
+  ElMessageBox.confirm('此操作将永久删除该挂账, 是否继续?', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    delAccount({ id: creditId.value }).then(() => {
+      ElMessage.success('删除成功！')
+      init()
+    }).catch((err) => {
+      ElMessage.error('请求出错了：' + err)
+    })
+  })
+}
+
+// 停用
+const stopHandle = (row: any) => {
+  creditId.value = row.creditId
+  status.value = row.status
+  ElMessageBox.confirm('确认修改该挂账人账号?', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    accountStatus({ id: creditId.value, status: status.value == '0' ? 1 : 0 }).then(() => {
+      ElMessage.success('该门店已停业！')
+      init()
+    }).catch((err) => {
+      ElMessage.error('请求出错了：' + err)
+    })
+  })
+}
+
+const handleSizeChange = (val: number) => {
+  pageSize.value = val
+  init()
+}
+
+const handleCurrentChange = (val: number) => {
+  page.value = val
+  init()
+}
+
+onMounted(() => {
+  init()
+})
 </script>
 <style lang="scss">
   .el-table-column--selection .cell{

@@ -6,7 +6,7 @@
     />
     <div class="container">
       <el-form
-        ref="ruleForm"
+        ref="ruleFormRef"
         :model="ruleForm"
         :rules="rules"
         :inline="true"
@@ -33,6 +33,7 @@
             >
               <el-option
                 v-for="(item, index) in setMealList"
+                :key="index"
                 :label="item.name"
                 :value="item.category_id"
               />
@@ -55,12 +56,12 @@
             <el-form-item>
               <div class="addDish">
                 <span
-                  v-if="dishTable.length == 0"
+                  v-if="dishTable.length === 0"
                   class="addBut"
                   @click="openAddDish"
                 > + 添加菜品</span>
                 <div
-                  v-if="dishTable.length != 0"
+                  v-if="dishTable.length !== 0"
                   class="content"
                 >
                   <div
@@ -86,8 +87,8 @@
                         label="原价"
                         width="180"
                       >
-                        <template slot-scope="scope">
-                          {{ Number(scope.row.price) / 100 }}
+                        <template #default="{ row }">
+                          {{ Number(row.price) / 100 }}
                         </template>
                       </el-table-column>
                       <el-table-column
@@ -95,28 +96,28 @@
                         label="份数"
                         align="center"
                       >
-                        <template slot-scope="scope">
+                        <template #default="{ row }">
                           <el-input-number
-                            v-model="scope.row.copies"
+                            v-model="row.copies"
                             size="small"
                             :min="1"
                             :max="99"
                             label="描述文字"
-                            @change=""
                           />
                         </template>
                       </el-table-column>
                       <el-table-column
                         prop="address"
                         label="操作"
-                        width="180px;"
+                        width="180"
                         align="center"
                       >
-                        <template slot-scope="scope">
+                        <template #default="{ row, $index }">
                           <el-button
-                            type="text"
+                            type="primary"
+                            link
                             size="small"
-                            @click="delDishHandle(scope.$index)"
+                            @click="delDishHandle($index)"
                           >
                             删除
                           </el-button>
@@ -171,20 +172,20 @@
         </div>
         <div class="subBox address">
           <el-form-item>
-            <el-button @click="submitForm('ruleForm')">
+            <el-button @click="goCancel">
               取消
             </el-button>
             <el-button
               type="primary"
-              @click="submitForm('ruleForm')"
+              @click="submitForm(undefined)"
             >
               保存
             </el-button>
             <el-button
-              v-if="actionType == 'add'"
+              v-if="actionType === 'add'"
               type="primary"
               class="continue"
-              @click="submitForm('ruleForm')"
+              @click="submitForm(undefined)"
             >
               保存并继续添加门店
             </el-button>
@@ -195,7 +196,7 @@
     <el-dialog
       title="添加菜品"
       class="addDishList"
-      :visible.sync="dialogVisible"
+      v-model="dialogVisible"
       width="60%"
       :before-close="handleClose"
     >
@@ -207,190 +208,186 @@
         size="small"
         clearable
       >
-        <i
-          slot="prefix"
-          class="el-input__icon el-icon-search"
-          style="cursor: pointer"
-          @click="seachHandle"
-        />
+        <template #prefix>
+          <i
+            class="el-input__icon el-icon-search"
+            style="cursor: pointer"
+            @click="seachHandle"
+          />
+        </template>
       </el-input>
       <AddDish
-        ref="adddish"
         :check-list="checkList"
         :seach-key="seachKey"
         @checkList="getCheckList"
       />
-      <span
-        slot="footer"
-        class="dialog-footer"
-      >
+      <template #footer>
         <el-button @click="handleClose">取 消</el-button>
         <el-button
           type="primary"
           @click="addTableList"
         >确 定</el-button>
-      </span>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import AddDish from './components/AddDish.vue';
-import {getSetMealDel, addSetMeal, editSetMeal} from '@/api/setMeal';
-import {getDishTypeList, getDishListType} from '@/api/dish';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import type { FormInstance, UploadProps } from 'element-plus'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import AddDish from './components/AddDish.vue'
+import { getSetMealDel, addSetMeal, editSetMeal } from '@/api/setMeal'
+import { getDishTypeList, getDishListType } from '@/api/dish'
 
-@Component({
-    'name': 'addShop',
-    'components': {
-        HeadLable,
-        AddDish
-    }
+const route = useRoute()
+const router = useRouter()
+
+const ruleFormRef = ref<FormInstance>()
+const value = ref('')
+const setMealList = ref<any[]>([])
+const seachKey = ref('')
+const dishList = ref<any[]>([])
+const imageUrl = ref('')
+const actionType = ref('')
+const dishTable = ref<any[]>([])
+const dialogVisible = ref(false)
+const checkList = ref<any[]>([])
+const ruleForm = reactive({
+  name: '',
+  categoryId: '',
+  price: '',
+  code: '',
+  image: '',
+  description: '',
+  dishList: [] as any[],
+  status: true
 })
-export default class extends Vue {
-    private value:string = ''
-    private setMealList:[] = []
-    private seachKey: string= ''
-    private dishList:[] = []
-    private imageUrl:string = ''
-    private actionType:string = ''
-    private dishTable:[] = []
-    private dialogVisible:boolean = false
-    private checkList:[] = []
-    private ruleForm = {
-        'name': '',
-        'categoryId':'',
-        'price':'',
-        'code': '',
-        'image':'',
-        'description': '',
-        'dishList': [],
-        'status': true
-    }
 
-    get rules() {
-        return {
-            'name': { 'required': true, 'message': '请输入套餐名称', 'trigger': 'blur' },
-            'region':{ 'required': true, 'message': '请选择套餐分类', 'trigger': 'blur' },
-            'price':{ 'required': true, 'message': '请输入套餐价格', 'trigger': 'blur' },
-            'code':{ 'required': true, 'message': '请输入商品码', 'trigger': 'blur' }
-        };
-    }
-
-    created() {
-        this.getDishTypeList();
-        this.actionType = this.$route.query.id ? 'edit' : 'add';
-        if (this.actionType == 'edit') {
-            this.init();
-        }
-    }
-
-    private async init(){
-        getSetMealDel({'id': this.$route.query.id}).then(res => {
-            const { data } = res.data;
-            this.ruleForm = data;
-            this.ruleForm.status = data.status == '1';
-            this.ruleForm.price = data.price/100;
-            this.imageUrl = data.image;
-            this.checkList = data.dishList;
-            this.dishTable = data.dishList;
-        });
-    }
-    private seachHandle(){
-        this.seachKey = this.value;
-    }
-    // 获取套餐分类
-    private getDishTypeList(){
-        getDishTypeList({'type':2,'page':1,'pageSize':1000}).then(res => {
-            const { data } = res.data;
-            this.setMealList = data;
-        });
-    }
-
-    // 通过套餐ID获取菜品列表分类
-    private getDishList(id:number){
-        getDishListType({id}).then(res => {
-            const { data } = res.data;
-            this.dishList = data;
-        });
-    }
-
-    // 删除套餐菜品
-    delDishHandle(index:any){
-        this.dishTable.splice(index,1);
-        this.checkList.splice(index,1);
-    }
-
-    // 获取添加菜品数据
-    private getCheckList(value:any){
-        this.checkList = [...value];
-    }
-
-    openAddDish(){
-        this.seachKey = '';
-        this.dialogVisible = true;
-        //     this.$refs.adddish.open()
-    }
-    // 取消添加菜品
-    handleClose(done:any) {
-        // this.$refs.adddish.close()
-        this.dialogVisible = false;
-        // this.checkList = JSON.parse(JSON.stringify(this.dishTable))
-        // this.dialogVisible = false
-    }
-
-    // 保存添加菜品列表
-    private addTableList(){
-        this.dishTable = JSON.parse(JSON.stringify(this.checkList));
-        this.dishTable.forEach((n:any) => {
-            n.copies = 1;
-        });
-        this.dialogVisible = false;
-    }
-
-    private submitForm(formName:any) {
-        this.$refs[formName].validate((valid:any, st:any) => {
-            if (valid) {
-                let prams = {...this.ruleForm};
-                prams.price *= 100;
-                prams.dishList = this.dishTable;
-                prams.status = this.ruleForm ? 1 : 0;
-                if (this.actionType == 'add') {
-                    addSetMeal(prams).then(res => {
-                        this.$message.success('套餐添加成功！');
-                        if (!st) {
-                            this.$router.push({'path': '/setmeal'});
-                        }
-                    }).catch(err => {
-                        this.$message.error('请求出错了：' + err);
-                    });
-                } else {
-                    editSetMeal(prams).then(res => {
-                        this.$message.success('套餐修改成功！');
-                        if (!st) {
-                            this.$router.push({'path': '/setmeal'});
-                        }
-                    }).catch(err => {
-                        this.$message.error('请求出错了：' + err);
-                    });
-                }
-            } else {
-                console.log('error submit!!');
-                return false;
-            }
-        });
-    }
-
-    private handleAvatarSuccess(response:any, file:any, fileList:any) {
-        this.imageUrl = response.data;
-        this.ruleForm.image = response.data;
-    }
-
-    private beforeAvatarUpload(file:any) {
-        console.log(file);
-    }
+const rules = {
+  name: { required: true, message: '请输入套餐名称', trigger: 'blur' },
+  region: { required: true, message: '请选择套餐分类', trigger: 'blur' },
+  price: { required: true, message: '请输入套餐价格', trigger: 'blur' },
+  code: { required: true, message: '请输入商品码', trigger: 'blur' }
 }
+
+const init = () => {
+  getSetMealDel({ id: route.query.id }).then((res) => {
+    const { data } = res.data
+    ruleForm.name = data.name || ''
+    ruleForm.categoryId = data.categoryId || ''
+    ruleForm.price = (data.price ? data.price / 100 : '') as any
+    ruleForm.code = data.code || ''
+    ruleForm.image = data.image || ''
+    ruleForm.description = data.description || ''
+    ruleForm.status = data.status === '1'
+    checkList.value = data.dishList || []
+    dishTable.value = data.dishList || []
+    imageUrl.value = data.image || ''
+  })
+}
+
+const seachHandle = () => {
+  seachKey.value = value.value
+}
+
+// 获取套餐分类
+const fetchSetMealTypes = () => {
+  getDishTypeList({ type: 2, page: 1, pageSize: 1000 }).then((res) => {
+    const { data } = res.data
+    setMealList.value = data
+  })
+}
+
+// 通过套餐ID获取菜品列表分类
+const fetchDishList = (id: number) => {
+  getDishListType({ id }).then((res) => {
+    const { data } = res.data
+    dishList.value = data
+  })
+}
+
+// 删除套餐菜品
+const delDishHandle = (index: any) => {
+  dishTable.value.splice(index, 1)
+  checkList.value.splice(index, 1)
+}
+
+// 获取添加菜品数据
+const getCheckList = (val: any) => {
+  checkList.value = [...val]
+}
+
+const openAddDish = () => {
+  seachKey.value = ''
+  dialogVisible.value = true
+}
+
+// 取消添加菜品
+const handleClose = () => {
+  dialogVisible.value = false
+}
+
+// 保存添加菜品列表
+const addTableList = () => {
+  dishTable.value = JSON.parse(JSON.stringify(checkList.value))
+  dishTable.value.forEach((n: any) => {
+    n.copies = 1
+  })
+  dialogVisible.value = false
+}
+
+const goCancel = () => router.push('/setmeal')
+const submitForm = (st?: any) => {
+  ruleFormRef.value?.validate((valid) => {
+    if (valid) {
+      const prams = { ...ruleForm }
+      prams.price = Number(prams.price) * 100 as any
+      prams.dishList = dishTable.value
+      prams.status = (ruleForm.status ? 1 : 0) as any
+      if (actionType.value === 'add') {
+        addSetMeal(prams).then(() => {
+          ElMessage.success('套餐添加成功！')
+          if (!st) {
+            router.push({ path: '/setmeal' })
+          }
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      } else {
+        editSetMeal(prams).then(() => {
+          ElMessage.success('套餐修改成功！')
+          if (!st) {
+            router.push({ path: '/setmeal' })
+          }
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      }
+    } else {
+      console.log('error submit!!')
+          }
+  })
+}
+
+const handleAvatarSuccess: UploadProps['onSuccess'] = (response) => {
+  imageUrl.value = response.data
+  ruleForm.image = response.data
+}
+
+const beforeAvatarUpload: UploadProps['beforeUpload'] = (file) => {
+  console.log(file)
+}
+
+onMounted(() => {
+  fetchSetMealTypes()
+  actionType.value = route.query.id ? 'edit' : 'add'
+  if (actionType.value === 'edit') {
+    init()
+  }
+})
 </script>
 <style>
   .avatar-uploader .el-icon-plus:after{

@@ -22,5 +22,5 @@ export const removeToken = () => Cookies.remove(tokenKey);
 
 const userInfoKey = 'userInfo';
 export const getUserInfo = () => Cookies.get(userInfoKey);
-export const setUserInfo = (useInfor: Object) => Cookies.set(userInfoKey, useInfor);
+export const setUserInfo = (useInfor: any) => Cookies.set(userInfoKey, useInfor);
 export const removeUserInfo = () => Cookies.remove(userInfoKey);

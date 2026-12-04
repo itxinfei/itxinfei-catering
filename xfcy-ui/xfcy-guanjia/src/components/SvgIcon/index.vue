@@ -19,7 +19,7 @@ const props = defineProps<{
 const iconModules = import.meta.glob('/src/icons/svg/*.svg', {
   query: '?raw',
   import: 'default'
-}) as Record<string, string>
+}) as unknown as Record<string, string>
 
 const inner = computed(() => {
   const file = Object.keys(iconModules).find((f) => f.endsWith(`/${props.name}.svg`))

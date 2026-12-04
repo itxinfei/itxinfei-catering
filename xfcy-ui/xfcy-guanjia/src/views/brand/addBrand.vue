@@ -6,7 +6,7 @@
     />
     <div class="container">
       <el-form
-        ref="ruleForm"
+        ref="ruleFormRef"
         :model="ruleForm"
         :rules="rules"
         :inline="true"
@@ -157,12 +157,12 @@
         </div>
         <div class="subBox">
           <el-form-item>
-            <el-button @click="submitForm('ruleForm')">
+            <el-button @click="submitForm">
               取消
             </el-button>
             <el-button
               type="primary"
-              @click="submitForm('ruleForm')"
+              @click="submitForm"
             >
               保存
             </el-button>
@@ -173,68 +173,63 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import { addBrand } from '@/api/brand';
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import type { FormInstance, UploadProps } from 'element-plus'
+import { useRouter } from 'vue-router'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { addBrand } from '@/api/brand'
 
-@Component({
-    'name': 'brand',
-    'components': {
-        HeadLable
-    }
+const router = useRouter()
+
+const ruleFormRef = ref<FormInstance>()
+
+const imgData = { fileName: 'img.png' }
+const imageUrl = ref('')
+const ruleForm = reactive({
+  brandName: '',
+  category: '',
+  contact: '',
+  contactPhone: '',
+  logo: ''
 })
-export default class extends Vue {
-  private imgData = {'fileName': 'img.png'}
-  private imageUrl: string = ''
-  private ruleForm = {
-      'brandName': '',
-      'category': '',
-      'contact': '',
-      'contactPhone': '',
-      'logo': ''
-  }
 
-  get rules() {
-      return {
-          'brandName': [
-              { 'required': true, 'message': '请输入品牌名称', 'trigger': 'blur' }
-          ],
-          'contact': [
-              { 'required': true, 'message': '请输入负责人', 'trigger': 'blur' }
-          ],
-          'category': [
-              { 'required': true, 'message': '请选择所属业态', 'trigger': 'change' }
-          ],
-          'contactPhone': [
-              { 'required': true, 'message': '请输入联系方式', 'trigger': 'blur' }
-          ]
-      };
-  }
+const rules = {
+  brandName: [
+    { required: true, message: '请输入品牌名称', trigger: 'blur' }
+  ],
+  contact: [
+    { required: true, message: '请输入负责人', trigger: 'blur' }
+  ],
+  category: [
+    { required: true, message: '请选择所属业态', trigger: 'change' }
+  ],
+  contactPhone: [
+    { required: true, message: '请输入联系方式', trigger: 'blur' }
+  ]
+}
 
-  private submitForm(formName:any) {
-      this.$refs[formName].validate(async (valid:any) => {
-          if (valid) {
-              addBrand({ ...this.ruleForm }).then((res:any) => {
-                  if (res){
-                      this.$router.back();
-                  }
-              });
-          } else {
-              console.log('error submit!!');
-              return false;
+const submitForm = () => {
+  ruleFormRef.value?.validate(async (valid) => {
+    if (valid) {
+      await addBrand({ ...ruleForm }).then((res) => {
+        if (res) {
+          router.back()
+        }
+      })
+    } else {
+      console.log('error submit!!')
           }
-      });
-  }
+  })
+}
 
-  private handleAvatarSuccess(response: any, file: any, fileList: any) {
-      this.imageUrl = response.data;
-      this.ruleForm.logo = response.data;
-  }
+const handleAvatarSuccess: UploadProps['onSuccess'] = (response) => {
+  imageUrl.value = response.data
+  ruleForm.logo = response.data
+}
 
-  private beforeAvatarUpload(file:any) {
-      console.log(file);
-  }
+const beforeAvatarUpload: UploadProps['beforeUpload'] = (file) => {
+  console.log(file)
 }
 </script>
 <style>

@@ -9,7 +9,7 @@ import Layout from '@/layout/index.vue'
 
 export default createRouter({
   history: createWebHashHistory(),
-  scrollBehavior: (to, from, savedPosition) => {
+  scrollBehavior: (to: any, from: any, savedPosition: any) => {
     if (savedPosition) {
       return savedPosition
     }

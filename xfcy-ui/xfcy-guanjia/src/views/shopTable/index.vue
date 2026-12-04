@@ -7,7 +7,7 @@
           地区：
           <el-select
             v-model="seachId"
-            size="mini"
+            size="small"
             placeholder="请选择"
             @change="init"
           >
@@ -22,7 +22,7 @@
         <el-button
           type="primary"
           size="small"
-          @click="addTable"
+          @click="openAddTable"
         >
           +新建台桌
         </el-button>
@@ -49,18 +49,20 @@
           label="操作"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="{ row }">
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="editHandle(scope.row)"
+              @click="editHandle(row)"
             >
               修改
             </el-button>
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="deleteHandle(scope.row.tableId)"
+              @click="deleteHandle(row.tableId)"
             >
               删除
             </el-button>
@@ -71,7 +73,7 @@
         v-if="counts > 10"
         class="pageList"
         :page-sizes="[10, 20, 30, 40]"
-        :page-size="page"
+        :page-size="pageSize"
         layout="total, sizes, prev, pager, next, jumper"
         :total="counts"
         @size-change="handleSizeChange"
@@ -80,12 +82,12 @@
     </div>
     <el-dialog
       :title="tableDataes.title"
-      :visible.sync="tableDataes.dialogVisible"
+      v-model="tableDataes.dialogVisible"
       width="30%"
       :before-close="handleClose"
     >
       <el-form
-        ref="tableDataes"
+        ref="tableFormRef"
         :inline="true"
         :model="tableDataes"
         :rules="rules"
@@ -98,7 +100,7 @@
         >
           <el-select
             v-model="tableDataes.areaId"
-            size="mini"
+            size="small"
             placeholder="请选择"
             @change="init"
           >
@@ -131,10 +133,7 @@
           />
         </el-form-item>
       </el-form>
-      <span
-        slot="footer"
-        class="dialog-footer"
-      >
+      <template #footer>
         <el-button
           size="small"
           @click="tableDataes.dialogVisible = false"
@@ -142,162 +141,154 @@
         <el-button
           type="primary"
           size="small"
-          @click="submitForm('tableDataes')"
+          @click="submitForm"
         >确 定</el-button>
-      </span>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import {getTableList, getAreaList, addTable, editTable, delTable} from '@/api/table';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getTableList, getAreaList, addTable, editTable, delTable } from '@/api/table'
 
-
-@Component({
-    'name': 'foodType',
-    'components': {
-        HeadLable
-    }
+const seachId = ref('')
+const areaData = ref<any[]>([])
+const counts = ref(0)
+const page = ref(1)
+const pageSize = ref(10)
+const tableData = ref<any[]>([])
+const action = ref('')
+const tableFormRef = ref<FormInstance>()
+const tableDataes = reactive({
+  title: '添加桌台',
+  dialogVisible: false,
+  name: '',
+  areaId: '',
+  seatNumber: '',
+  id: ''
 })
-export default class extends Vue {
-    private seachId: any = ''
-    private areaData: [] = []
-    private counts: number = 0
-    private page: number = 1
-    private pageSize: number = 10
-    private tableData = []
-    private action = ''
-    private tableDataes: any = {
-        'title': '添加桌台',
-        'dialogVisible': false,
-        'name': '',
-        'areaId': '',
-        'seatNumber': ''
-    }
 
-    get rules() {
-        return {
-            'name': [
-                {'required': true, 'message': '请输入桌台名称', 'trigger': 'blur'}
-            ],
-            'seatNumber': [
-                {'required': true, 'message': '请输入座位数', 'trigger': 'blur'}
-            ],
-            'areaId': [
-                {'required': true, 'message': '请选择品牌区域', 'trigger': 'blur'}
-            ]
-        };
-    }
-
-    created() {
-        this.init();
-        this.getAreaData();
-    }
-
-    private async init() {
-        await getTableList({'areaId': this.seachId || 'all', 'page': this.page, 'pageSize': this.pageSize}).then(res => {
-            const { data } = res.data;
-            this.tableData = data.items;
-            this.counts = Number(data.counts);
-        }).catch(err => {
-            this.$message.error('请求桌台列表出错了：' + err);
-        });
-    }
-
-    // 获取区域列表
-    private getAreaData(){
-        getAreaList({'page': 1, 'pageSize': 1000}).then(res => {
-            const { data } = res.data;
-            this.areaData = data.items;
-        }).catch(err => {
-            this.$message.error('获取区域信息出错了：' + err);
-        });
-    }
-
-    // 关闭弹窗
-    private handleClose(st: string) {
-        this.tableDataes.dialogVisible = false;
-    }
-
-    // 添加
-    private addTable(){
-        this.tableDataes.title = '添加桌台';
-        this.action = 'add';
-        this.tableDataes.areaId = '';
-        this.tableDataes.name = '';
-        this.tableDataes.seatNumber = '';
-        this.tableDataes.dialogVisible = true;
-    }
-
-    // 修改
-    private editHandle(dat: any) {
-        this.tableDataes.title = '修改桌台';
-        this.action = 'edit';
-        this.tableDataes.areaId = dat.areaId;
-        this.tableDataes.name = dat.tableName;
-        this.tableDataes.seatNumber = dat.seatNumber;
-        this.tableDataes.dialogVisible = true;
-    }
-
-    //删除
-    private deleteHandle(tableId:any) {
-        this.$confirm('此操作将永久删除该桌台, 是否继续?', '提示', {
-            'confirmButtonText': '确定',
-            'cancelButtonText': '取消',
-            'type': 'warning'
-        }).then(() => {
-            delTable({tableId}).then(res => {
-                this.$message.success('删除成功！');
-                this.init();
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        });
-    }
-
-    //数据提交
-    submitForm(formName: any) {
-        this.$refs[formName].validate((valid: any) => {
-            if (valid) {
-                if (this.action == 'add') {
-                    const {areaId, name, seatNumber} = this.tableDataes;
-                    addTable({areaId, name, 'seatNumber':Number(seatNumber)}).then(res => {
-                        this.$message.success('桌台添加成功！');
-                        this.tableDataes.dialogVisible = false;
-                        this.init();
-                    }).catch(err => {
-                        this.$message.error('请求出错了：' + err);
-                    });
-                } else {
-                    const {areaId, id, name, seatNumber} = this.tableDataes;
-                    editTable({areaId, name, 'seatNumber':Number(seatNumber)}).then(res => {
-                        this.$message.success('桌台修改成功！');
-                        this.tableDataes.dialogVisible = false;
-                        this.init();
-                    }).catch(err => {
-                        this.$message.error('请求出错了：' + err);
-                    });
-                }
-            } else {
-                console.log('error submit!!');
-                return false;
-            }
-        });
-    }
-
-    private handleSizeChange(val: any) {
-        this.pageSize = val;
-        this.init();
-    }
-
-    private handleCurrentChange(val: any) {
-        this.page = val;
-        this.init();
-    }
-
+const rules = {
+  name: [
+    { required: true, message: '请输入桌台名称', trigger: 'blur' }
+  ],
+  seatNumber: [
+    { required: true, message: '请输入座位数', trigger: 'blur' }
+  ],
+  areaId: [
+    { required: true, message: '请选择品牌区域', trigger: 'blur' }
+  ]
 }
+
+const init = async () => {
+  await getTableList({ areaId: seachId.value || 'all', page: page.value, pageSize: pageSize.value }).then((res) => {
+    const { data } = res.data
+    tableData.value = data.items
+    counts.value = Number(data.counts)
+  }).catch((err) => {
+    ElMessage.error('请求桌台列表出错了：' + err)
+  })
+}
+
+// 获取区域列表
+const getAreaData = () => {
+  getAreaList({ page: 1, pageSize: 1000 }).then((res) => {
+    const { data } = res.data
+    areaData.value = data.items
+  }).catch((err) => {
+    ElMessage.error('获取区域信息出错了：' + err)
+  })
+}
+
+// 关闭弹窗
+const handleClose = (_st: string) => {
+  tableDataes.dialogVisible = false
+}
+
+// 添加
+const openAddTable = () => {
+  tableDataes.title = '添加桌台'
+  action.value = 'add'
+  tableDataes.areaId = ''
+  tableDataes.name = ''
+  tableDataes.seatNumber = ''
+  tableDataes.dialogVisible = true
+}
+
+// 修改
+const editHandle = (dat: any) => {
+  tableDataes.title = '修改桌台'
+  action.value = 'edit'
+  tableDataes.areaId = dat.areaId
+  tableDataes.name = dat.tableName
+  tableDataes.seatNumber = dat.seatNumber
+  tableDataes.id = dat.tableId
+  tableDataes.dialogVisible = true
+}
+
+// 删除
+const deleteHandle = (tableId: any) => {
+  ElMessageBox.confirm('此操作将永久删除该桌台, 是否继续?', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    delTable({ tableId }).then(() => {
+      ElMessage.success('删除成功！')
+      init()
+    }).catch((err) => {
+      ElMessage.error('请求出错了：' + err)
+    })
+  })
+}
+
+// 数据提交
+const submitForm = () => {
+  tableFormRef.value?.validate((valid) => {
+    if (valid) {
+      if (action.value === 'add') {
+        const { areaId, name, seatNumber } = tableDataes
+        addTable({ areaId, name, seatNumber: Number(seatNumber) }).then(() => {
+          ElMessage.success('桌台添加成功！')
+          tableDataes.dialogVisible = false
+          init()
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      } else {
+        const { areaId, id, name, seatNumber } = tableDataes
+        editTable({ areaId, name, seatNumber: Number(seatNumber) }).then(() => {
+          ElMessage.success('桌台修改成功！')
+          tableDataes.dialogVisible = false
+          init()
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      }
+    } else {
+      console.log('error submit!!')
+          }
+  })
+}
+
+const handleSizeChange = (val: number) => {
+  pageSize.value = val
+  init()
+}
+
+const handleCurrentChange = (val: number) => {
+  page.value = val
+  init()
+}
+
+onMounted(() => {
+  init()
+  getAreaData()
+})
 </script>
 <style lang="scss">
   .el-table-column--selection .cell{
@@ -314,7 +305,6 @@ export default class extends Vue {
         z-index: 1;
         padding: 30px 28px;
         border-radius: 4px;
-        min-height: 500px;
         .tableBar{
           display: flex;
           margin-bottom: 20px;

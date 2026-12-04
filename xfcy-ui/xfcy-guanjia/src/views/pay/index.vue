@@ -23,7 +23,7 @@
           align="center"
           width="100"
         >
-          <template slot-scope="scope">
+          <template #default>
             <el-switch v-model="value" />
           </template>
         </el-table-column>
@@ -33,7 +33,7 @@
           align="center"
           width="100"
         >
-          <template slot-scope="scope">
+          <template #default>
             配置
           </template>
         </el-table-column>
@@ -43,7 +43,7 @@
           width="160"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default>
             ...
           </template>
         </el-table-column>
@@ -52,64 +52,54 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import HeadLable from '@/components/HeadLable/index.vue'
 
-@Component({
-    'name': 'foodType',
-    'components': {
-        HeadLable
-    }
-})
-export default class extends Vue {
-    private multipleSelection = ''
-    private value = ''
-    get tableData() {
-        return [{
-            'date': '2016-05-02',
-            'name': '王小虎',
-            'info': '顾客使用现金买单时使用。（仅记账，不涉及与本平台结算）',
-            'address': '上海市普陀区'
-        }, {
-            'date': '2016-05-04',
-            'name': '王小虎',
-            'info': '顾客使用现金买单时使用。（仅记账，不涉及与本平台结算）',
-            'address': '上海市普陀区'
-        }, {
-            'date': '2016-05-01',
-            'name': '王小虎',
-            'info': '顾客使用现金买单时使用。（仅记账，不涉及与本平台结算）',
-            'address': '上海市普陀区'
-        }, {
-            'date': '2016-05-03',
-            'name': '王小虎',
-            'info': '顾客使用现金买单时使用。（仅记账，不涉及与本平台结算）',
-            'address': '上海市普陀区'
-        }];
-    }
+const router = useRouter()
 
-    get input() {
-        return '';
-    }
+const multipleSelection = ref('')
+const value = ref('')
 
-    private addPackage() {
-        this.$router.push({ 'path': '/setmeal/add' });
-    }
+const tableData = [
+  {
+    date: '2016-05-02',
+    name: '王小虎',
+    info: '顾客使用现金买单时使用。（仅记账，不涉及与本平台结算）',
+    address: '上海市普陀区'
+  },
+  {
+    date: '2016-05-04',
+    name: '王小虎',
+    info: '顾客使用现金买单时使用。（仅记账，不涉及与本平台结算）',
+    address: '上海市普陀区'
+  },
+  {
+    date: '2016-05-01',
+    name: '王小虎',
+    info: '顾客使用现金买单时使用。（仅记账，不涉及与本平台结算）',
+    address: '上海市普陀区'
+  },
+  {
+    date: '2016-05-03',
+    name: '王小虎',
+    info: '顾客使用现金买单时使用。（仅记账，不涉及与本平台结算）',
+    address: '上海市普陀区'
+  }
+]
 
-    private handleSelectionChange(val) {
-        this.multipleSelection = val;
-    }
-
-    private handleSizeChange() {
-
-    }
-
-    private handleCurrentChange() {
-
-    }
-
+const addPackage = () => {
+  router.push({ path: '/setmeal/add' })
 }
+
+const handleSelectionChange = (val: any) => {
+  multipleSelection.value = val
+}
+
+const handleSizeChange = () => {}
+
+const handleCurrentChange = () => {}
 </script>
 <style lang="scss">
   .el-table-column--selection .cell{

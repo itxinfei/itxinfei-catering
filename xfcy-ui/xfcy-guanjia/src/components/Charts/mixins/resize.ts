@@ -1,67 +1,66 @@
-import { ECharts } from 'echarts';
-import { Component, Vue } from 'vue-property-decorator';
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/xfcy
+ * 描述：ECharts 自适应 composable（ResizeMixin class 迁 composable；chart 实例由组件传入）
+ */
+import { onBeforeUnmount, onMounted, onActivated, onDeactivated } from 'vue'
+import type { ECharts } from 'echarts'
 
-@Component({
-    'name': 'ResizeMixin'
-})
-export default class extends Vue {
-  protected chart!: ECharts | null
-  private sidebarElm?: Element
+export function useChartResize(chart: () => ECharts | null) {
+  let sidebarElm: Element | undefined
 
-  mounted() {
-      this.initResizeEvent();
-      this.initSidebarResizeEvent();
+  const chartResizeHandler = () => {
+    const c = chart()
+    if (c) {
+      c.resize()
+    }
   }
 
-  beforeDestroy() {
-      this.destroyResizeEvent();
-      this.destroySidebarResizeEvent();
+  const sidebarResizeHandler = (e: TransitionEvent) => {
+    if (e.propertyName === 'width') {
+      chartResizeHandler()
+    }
   }
 
-  activated() {
-      this.initResizeEvent();
-      this.initSidebarResizeEvent();
+  const initResizeEvent = () => {
+    window.addEventListener('resize', chartResizeHandler)
   }
 
-  deactivated() {
-      this.destroyResizeEvent();
-      this.destroySidebarResizeEvent();
+  const destroyResizeEvent = () => {
+    window.removeEventListener('resize', chartResizeHandler)
   }
 
-  private chartResizeHandler() {
-      if (this.chart) {
-          this.chart.resize();
-      }
+  const initSidebarResizeEvent = () => {
+    sidebarElm = document.getElementsByClassName('sidebar-container')[0]
+    if (sidebarElm) {
+      sidebarElm.addEventListener('transitionend', sidebarResizeHandler as EventListener)
+    }
   }
 
-  private sidebarResizeHandler(e: TransitionEvent) {
-      if (e.propertyName === 'width') {
-          this.chartResizeHandler();
-      }
+  const destroySidebarResizeEvent = () => {
+    if (sidebarElm) {
+      sidebarElm.removeEventListener('transitionend', sidebarResizeHandler as EventListener)
+    }
   }
 
-  private initResizeEvent() {
-      if (this.chartResizeHandler) {
-          window.addEventListener('resize', this.chartResizeHandler);
-      }
-  }
+  onMounted(() => {
+    initResizeEvent()
+    initSidebarResizeEvent()
+  })
 
-  private destroyResizeEvent() {
-      if (this.chartResizeHandler) {
-          window.removeEventListener('resize', this.chartResizeHandler);
-      }
-  }
+  onBeforeUnmount(() => {
+    destroyResizeEvent()
+    destroySidebarResizeEvent()
+  })
 
-  private initSidebarResizeEvent() {
-      this.sidebarElm = document.getElementsByClassName('sidebar-container')[0];
-      if (this.sidebarElm) {
-          this.sidebarElm.addEventListener('transitionend', this.sidebarResizeHandler as EventListener);
-      }
-  }
+  onActivated(() => {
+    initResizeEvent()
+    initSidebarResizeEvent()
+  })
 
-  private destroySidebarResizeEvent() {
-      if (this.sidebarElm) {
-          this.sidebarElm.removeEventListener('transitionend', this.sidebarResizeHandler as EventListener);
-      }
-  }
+  onDeactivated(() => {
+    destroyResizeEvent()
+    destroySidebarResizeEvent()
+  })
 }

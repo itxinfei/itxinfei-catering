@@ -6,22 +6,8 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import { UserModule } from '@/store/modules/user';
-
-@Component({
-    'name': 'jobLevel'
-})
-export default class extends Vue {
-    get name() {
-        return UserModule.name;
-    }
-
-    get roles() {
-        return UserModule.roles;
-    }
-}
+<script setup lang="ts">
+// 说明：原件 name/roles getter 在模板中未被使用，属死代码，迁移时移除
 </script>
 
 <style lang="scss" scoped>

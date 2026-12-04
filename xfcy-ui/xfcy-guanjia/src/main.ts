@@ -15,6 +15,7 @@ import App from '@/App.vue'
 import store from '@/store'
 import router from '@/router'
 import SvgIcon from '@/components/SvgIcon/index.vue'
+import AreaCascader from '@/components/AreaCascader/index.vue'
 import '@/permission'
 
 const app = createApp(App)
@@ -23,5 +24,6 @@ app.use(store)
 app.use(router)
 app.use(ElementPlus)
 app.component('svg-icon', SvgIcon)
+app.component('area-cascader', AreaCascader)
 
 app.mount('#app')

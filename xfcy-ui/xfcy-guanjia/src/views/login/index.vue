@@ -229,10 +229,10 @@ const changePassHandle = () => {}
 
 // 登录
 const handleLogin = () => {
-  loginFormRef.value?.validate(async (valid: boolean) => {
+  loginFormRef.value?.validate((valid: boolean) => {
     if (valid) {
       loading.value = true
-      await userStore.Login(loginForm).then(() => {
+      userStore.Login(loginForm).then(() => {
         let path = '/'
         if (userStore.roles[0] === 'shop') {
           path = '/shopAdmin/about'

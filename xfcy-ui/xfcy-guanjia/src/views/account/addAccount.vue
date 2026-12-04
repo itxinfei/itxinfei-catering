@@ -6,7 +6,7 @@
     />
     <div class="container">
       <el-form
-        ref="ruleForm"
+        ref="ruleFormRef"
         :model="ruleForm"
         :rules="rules"
         :inline="true"
@@ -114,19 +114,19 @@
         </div>
         <div class="subBox address">
           <el-form-item>
-            <el-button @click="() => $router.push('/shopAdmin/accounts')">
+            <el-button @click="router.push('/shopAdmin/accounts')">
               取消
             </el-button>
             <el-button
               type="primary"
-              @click="submitForm('ruleForm')"
+              @click="submitForm(undefined)"
             >
               保存
             </el-button>
             <el-button
               type="primary"
               class="continue"
-              @click="submitForm('ruleForm', 'goAnd')"
+              @click="submitForm('goAnd')"
             >
               保存并继续添加
             </el-button>
@@ -137,97 +137,96 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import { getAccountDet, addAccount, putAccount } from '@/api/account';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getAccountDet, addAccount, putAccount } from '@/api/account'
 
-@Component({
-    'name': 'addShop',
-    'components': {
-        HeadLable
+const route = useRoute()
+const router = useRouter()
+
+const ruleFormRef = ref<FormInstance>()
+const actionType = ref('add')
+const value = ref('')
+const ruleForm = reactive({
+  creditType: '2',
+  companyName: '',
+  userName: '',
+  creditAmount: '',
+  phone: '',
+  users: [
+    {
+      userName: '',
+      phone: ''
     }
+  ]
 })
-export default class extends Vue {
-    private actionType = 'add'
-    private value:string = ''
-    private ruleForm = {
-        'creditType': '2',
-        'companyName': '',
-        'userName':'',
-        'creditAmount': '',
-        'phone': '',
-        'users': [
-            {
-                'userName':'',
-                'phone': ''
-            }
-        ]
-    }
 
-    get rules() {
-        return {
-            'creditType': [
-                { 'required': true, 'message': '请选择挂账类型', 'trigger': 'blur' }
-            ]
-        };
-    }
-    created() {
-        this.actionType = this.$route.query.id ? 'edit' : 'add';
-        if (this.actionType == 'edit') {
-            this.init();
-        }
-    }
-
-    private async init(){
-        getAccountDet({'id': this.$route.query.id}).then(res => {
-            const { data } = res.data;
-            this.ruleForm = data;
-            this.ruleForm.creditType = String(data.creditType);
-            console.log(this.ruleForm);
-        });
-    }
-
-    // 添加挂账人
-    private addAccountMember(){
-        this.ruleForm.users.push({'userName': '', 'phone': ''});
-    }
-
-    // 删除挂账人
-    private delAccountMember(ind:number){
-        this.ruleForm.users.splice(ind, 1);
-    }
-
-    private submitForm(formName:any,st:any) {
-        this.$refs[formName].validate((valid:any) => {
-            if (valid) {
-                if (this.actionType == 'add') {
-                    addAccount(this.ruleForm).then(res => {
-                        this.$message.success('挂账人添加成功！');
-                        if (!st) {
-                            this.$router.push({'path': '/shopAdmin/accounts'});
-                        }
-                    }).catch(err => {
-                        this.$message.error('请求出错了：' + err);
-                    });
-                } else {
-                    putAccount(this.ruleForm).then(res => {
-                        this.$message.success('挂账人修改成功！');
-                        if (!st) {
-                            this.$router.push({'path': '/shopAdmin/accounts'});
-                        }
-                    }).catch(err => {
-                        this.$message.error('请求出错了：' + err);
-                    });
-                }
-                console.log(this.ruleForm);
-            } else {
-                console.log('error submit!!');
-                return false;
-            }
-        });
-    }
+const rules = {
+  creditType: [
+    { required: true, message: '请选择挂账类型', trigger: 'blur' }
+  ]
 }
+
+const init = () => {
+  getAccountDet({ id: route.query.id }).then((res) => {
+    const { data } = res.data
+    ruleForm.creditType = String(data.creditType)
+    ruleForm.companyName = data.companyName || ''
+    ruleForm.userName = data.userName || ''
+    ruleForm.creditAmount = data.creditAmount || ''
+    ruleForm.phone = data.phone || ''
+    ruleForm.users = data.users || [{ userName: '', phone: '' }]
+  })
+}
+
+// 添加挂账人
+const addAccountMember = () => {
+  ruleForm.users.push({ userName: '', phone: '' })
+}
+
+// 删除挂账人
+const delAccountMember = (ind: number) => {
+  ruleForm.users.splice(ind, 1)
+}
+
+const submitForm = (st?: any) => {
+  ruleFormRef.value?.validate((valid) => {
+    if (valid) {
+      if (actionType.value === 'add') {
+        addAccount(ruleForm).then(() => {
+          ElMessage.success('挂账人添加成功！')
+          if (!st) {
+            router.push({ path: '/shopAdmin/accounts' })
+          }
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      } else {
+        putAccount(ruleForm).then(() => {
+          ElMessage.success('挂账人修改成功！')
+          if (!st) {
+            router.push({ path: '/shopAdmin/accounts' })
+          }
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      }
+    } else {
+      console.log('error submit!!')
+          }
+  })
+}
+
+onMounted(() => {
+  actionType.value = route.query.id ? 'edit' : 'add'
+  if (actionType.value === 'edit') {
+    init()
+  }
+})
 </script>
 <style lang="scss">
   .addBrand-container{

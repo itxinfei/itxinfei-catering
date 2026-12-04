@@ -40,38 +40,31 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import { getBrandList } from '@/api/brand';
-import { IbrandListData } from '@/api/types';
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getBrandList } from '@/api/brand'
 
-@Component({
-    'name': 'brand',
-    'components': {
-        HeadLable
-    }
+const router = useRouter()
+
+const brandList = ref<any>([])
+const counts = ref(0)
+const page = ref(1)
+const pageSize = ref(100)
+
+const getItemDataes = async () => {
+  const { data } = await getBrandList({ page: page.value, pageSize: pageSize.value })
+  brandList.value = data.data
+  counts.value = data.data.counts
+}
+
+onMounted(() => {
+  getItemDataes()
 })
 
-export default class extends Vue {
-  private brandList: IbrandListData[] = []
-  private counts: number = 0
-  private page: number = 1
-  private pageSize: number = 100
-
-  private async getItemDataes() {
-      const { data } = await getBrandList({ 'page': this.page, 'pageSize': this.pageSize });
-      this.brandList = data.data;
-      this.counts = data.data.counts;
-  }
-
-  created() {
-      this.getItemDataes();
-  }
-
-  private addBrand() {
-      this.$router.push({ 'path': '/brand/add' });
-  }
+const addBrand = () => {
+  router.push({ path: '/brand/add' })
 }
 </script>
 

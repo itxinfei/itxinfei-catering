@@ -6,7 +6,7 @@
     />
     <div class="container">
       <el-form
-        ref="ruleForm"
+        ref="ruleFormRef"
         :model="ruleForm"
         :rules="rules"
         :inline="true"
@@ -32,9 +32,10 @@
               placeholder="请选择菜品分类"
             >
               <el-option
-                v-for="(item,index) in dishList"
+                v-for="(item, index) in dishList"
+                :key="index"
                 :label="item.name"
-                :value="item.category_id"
+                :value="(item as any).category_id"
               />
             </el-select>
           </el-form-item>
@@ -63,12 +64,12 @@
           <el-form-item>
             <div class="flavorBox">
               <span
-                v-if="dishFlavors.length == 0"
+                v-if="dishFlavors.length === 0"
                 class="addBut"
                 @click="addFlavore"
               > + 添加口味</span>
               <div
-                v-if="dishFlavors.length != 0"
+                v-if="dishFlavors.length !== 0"
                 class="flavor"
               >
                 <div class="title">
@@ -170,20 +171,20 @@
         </div>
         <div class="subBox address">
           <el-form-item>
-            <el-button @click="submitForm('ruleForm')">
+            <el-button @click="goCancel">
               取消
             </el-button>
             <el-button
               type="primary"
-              @click="submitForm('ruleForm')"
+              @click="submitForm(undefined)"
             >
               保存
             </el-button>
             <el-button
-              v-if="actionType == 'add'"
+              v-if="actionType === 'add'"
               type="primary"
               class="continue"
-              @click="submitForm('ruleForm')"
+              @click="submitForm(undefined)"
             >
               保存并继续添加门店
             </el-button>
@@ -194,168 +195,166 @@
   </div>
 </template>
 
-<script lang="ts">
-import {Component, Vue} from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import SelectInput from './components/SelectInput.vue';
-import {getDishDetails, addDish, editDish, getFlavorList, getDishTypeList} from '@/api/dish';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import type { FormInstance, UploadProps } from 'element-plus'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import SelectInput from './components/SelectInput.vue'
+import { getDishDetails, addDish, editDish, getFlavorList, getDishTypeList } from '@/api/dish'
 
-    @Component({
-        'name': 'addShop',
-        'components': {
-            HeadLable,
-            SelectInput
-        }
-    })
-export default class extends Vue {
-        private textarea: string = ''
-        private value: string = ''
-        private imageUrl: string = ''
-        private actionType: string = ''
-        private dishList: [] = []
-        private dishFlavorsData: [] = []
-        private dishFlavors: [] = []
-        private index = 0
-        private inputStyle = {'flex':1}
-        private ruleForm = {
-            'name': '',
-            'categoryId': '',
-            'price': '',
-            'code': '',
-            'image': '',
-            'description': '',
-            'dishFlavors': [],
-            'status': true
-        }
+const route = useRoute()
+const router = useRouter()
 
-        get rules() {
-            return {
-                'name': [
-                    {'required': true, 'message': '请填写菜品名称', 'trigger': 'blur'}
-                ]
-            };
-        }
+const ruleFormRef = ref<FormInstance>()
+const textarea = ref('')
+const value = ref('')
+const imageUrl = ref('')
+const actionType = ref('')
+const dishList = ref<any[]>([])
+const dishFlavorsData = ref<any[]>([])
+const dishFlavors = ref<any[]>([])
+const flavorIndex = ref(0)
+const inputStyle = { flex: 1 }
+const ruleForm = reactive({
+  name: '',
+  categoryId: '',
+  price: '',
+  code: '',
+  image: '',
+  description: '',
+  dishFlavors: [] as any[],
+  status: true
+})
 
-        created() {
-            this.getDishList();
-            this.getFlavorListHand();
-            this.actionType = this.$route.query.id ? 'edit' : 'add';
-            if (this.$route.query.id) {
-                this.init();
-            }
-        }
-
-        private selectHandle(val:any, key:any, ind:any){
-            const arrDate = [...this.dishFlavors];
-            arrDate[key] = JSON.parse(JSON.stringify(this.dishFlavorsData[ind]));
-            this.dishFlavors = arrDate;
-        }
-
-        private async init() {
-            getDishDetails({'id': this.$route.query.id}).then(res => {
-                const {data} = res.data;
-                this.ruleForm = data;
-                this.ruleForm.price = data.price/100;
-                this.ruleForm.status = data.status == '1';
-                this.dishFlavors = data.dishFlavors;
-                this.imageUrl = data.image;
-            });
-        }
-
-        // 按钮 - 添加口味
-        private addFlavore() {
-            this.dishFlavors.push({'flavor': '', 'flavorData': []}); // JSON.parse(JSON.stringify(this.dishFlavorsData))
-        }
-
-        // 按钮 - 删除口味
-        private delFlavor(ind: number) {
-            this.dishFlavors.splice(ind, 1);
-        }
-
-        // 按钮 - 删除口味标签
-        private delFlavorLabel(index: number, ind: number) {
-            this.dishFlavors[index].flavorData.splice(ind, 1);
-        }
-
-        //口味位置记录
-        private flavorPosition(index: number) {
-            this.index = index;
-        }
-
-        // 添加口味标签
-        private keyDownHandle(val: any) {
-            if (event) {
-                event.cancelBubble=true;
-                event.preventDefault();
-                event.stopPropagation();
-            }
-
-            if (val.target.innerText.trim() != '') {
-                this.dishFlavors[this.index].flavorData.push(val.target.innerText);
-                val.target.innerText = '';
-            }
-        }
-
-        // 获取菜品分类
-        private getDishList() {
-            getDishTypeList({'type': 1}).then(res => {
-                const {data} = res.data;
-                this.dishList = data;
-            });
-        }
-
-        // 获取口味列表
-        private getFlavorListHand() {
-            getFlavorList('').then(res => {
-                const {data} = res.data;
-                this.dishFlavorsData = data;
-            });
-        }
-
-        private submitForm(formName: any, st: any) {
-
-            this.$refs[formName].validate((valid: any) => {
-                if (valid) {
-                    let params:any = {...this.ruleForm};
-                    params.dishFlavors = this.dishFlavors;
-                    params.status = this.ruleForm ? 1 : 0;
-                    params.price *= 100;
-                    console.log(params);
-                    if (this.actionType == 'add') {
-                        addDish(params).then(res => {
-                            this.$message.success('菜品添加成功！');
-                            if (!st) {
-                                this.$router.push({'path': '/shopAdmin/fond'});
-                            }
-                        }).catch(err => {
-                            this.$message.error('请求出错了：' + err);
-                        });
-                    } else {
-                        editDish(params).then(res => {
-                            if (!st) {
-                                this.$router.push({'path': '/shopAdmin/fond'});
-                            }
-                            this.$message.success('菜品修改成功！');
-                        }).catch(err => {
-                            this.$message.error('请求出错了：' + err);
-                        });
-                    }
-                } else {
-                    console.log('error submit!!');
-                    return false;
-                }
-            });
-        }
-
-        private handleAvatarSuccess(response: any, file: any, fileList: any) {
-            this.imageUrl = response.data;
-            this.ruleForm.image = response.data;
-        }
-
-        private beforeAvatarUpload(file: any) {
-            console.log(file);
-        }
+const rules = {
+  name: [
+    { required: true, message: '请填写菜品名称', trigger: 'blur' }
+  ]
 }
+
+const selectHandle = (val: any, key: any, ind: any) => {
+  const arrDate = [...dishFlavors.value]
+  arrDate[key] = JSON.parse(JSON.stringify(dishFlavorsData.value[ind]))
+  dishFlavors.value = arrDate
+}
+
+const init = () => {
+  getDishDetails({ id: route.query.id }).then((res) => {
+    const { data } = res.data
+    ruleForm.name = data.name || ''
+    ruleForm.categoryId = data.categoryId || ''
+    ruleForm.price = (data.price ? data.price / 100 : '') as any
+    ruleForm.code = data.code || ''
+    ruleForm.image = data.image || ''
+    ruleForm.description = data.description || ''
+    ruleForm.status = data.status === '1' || data.status === 1
+    dishFlavors.value = data.dishFlavors || []
+    imageUrl.value = data.image || ''
+  })
+}
+
+// 按钮 - 添加口味
+const addFlavore = () => {
+  dishFlavors.value.push({ flavor: '', flavorData: [] })
+}
+
+// 按钮 - 删除口味
+const delFlavor = (ind: number) => {
+  dishFlavors.value.splice(ind, 1)
+}
+
+// 按钮 - 删除口味标签
+const delFlavorLabel = (index: number, ind: number) => {
+  dishFlavors.value[index].flavorData.splice(ind, 1)
+}
+
+// 口味位置记录
+const flavorPosition = (index: number) => {
+  flavorIndex.value = index
+}
+
+// 添加口味标签（Vue 2 原件用全局 event，迁 $event 传参）
+const keyDownHandle = (e: KeyboardEvent) => {
+  e.cancelBubble = true
+  e.preventDefault()
+  e.stopPropagation()
+
+  const el = e.target as HTMLElement
+  if (el.innerText.trim() !== '') {
+    dishFlavors.value[flavorIndex.value].flavorData.push(el.innerText)
+    el.innerText = ''
+  }
+}
+
+// 获取菜品分类
+const getDishList = () => {
+  getDishTypeList({ type: 1 }).then((res) => {
+    const { data } = res.data
+    dishList.value = data
+  })
+}
+
+// 获取口味列表
+const getFlavorListHand = () => {
+  getFlavorList('').then((res) => {
+    const { data } = res.data
+    dishFlavorsData.value = data
+  })
+}
+
+const goCancel = () => router.push('/shopAdmin/fond')
+const submitForm = (st?: any) => {
+  ruleFormRef.value?.validate((valid) => {
+    if (valid) {
+      const params: any = { ...ruleForm }
+      params.dishFlavors = dishFlavors.value
+      params.status = ruleForm.status ? 1 : 0
+      params.price = Number(params.price) * 100
+      console.log(params)
+      if (actionType.value === 'add') {
+        addDish(params).then(() => {
+          ElMessage.success('菜品添加成功！')
+          if (!st) {
+            router.push({ path: '/shopAdmin/fond' })
+          }
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      } else {
+        editDish(params).then(() => {
+          if (!st) {
+            router.push({ path: '/shopAdmin/fond' })
+          }
+          ElMessage.success('菜品修改成功！')
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      }
+    } else {
+      console.log('error submit!!')
+          }
+  })
+}
+
+const handleAvatarSuccess: UploadProps['onSuccess'] = (response) => {
+  imageUrl.value = response.data
+  ruleForm.image = response.data
+}
+
+const beforeAvatarUpload: UploadProps['beforeUpload'] = (file) => {
+  console.log(file)
+}
+
+onMounted(() => {
+  getDishList()
+  getFlavorListHand()
+  actionType.value = route.query.id ? 'edit' : 'add'
+  if (route.query.id) {
+    init()
+  }
+})
 </script>
 <style>
   .avatar-uploader .el-icon-plus:after{

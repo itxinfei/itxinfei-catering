@@ -17,88 +17,84 @@
         v-for="(it, ind) in dishFlavorsData"
         :key="ind"
         class="items"
-        @click="checkOption(it,ind)"
+        @click="checkOption(it, ind)"
       >{{ it.flavor }}</span>
       <span
-        v-if="dishFlavorsData == []"
+        v-if="dishFlavorsData.length === 0"
         class="none"
       >无数据</span>
     </div>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator';
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
 
-    @Component({
-        'name': 'selectInput'
-    })
+const props = defineProps<{
+  dishFlavorsData?: any[]
+  value?: any
+  index?: number
+}>()
 
-export default class extends Vue {
-        @Prop({ 'default': []}) private dishFlavorsData !: []
-        @Prop({ 'default': ''}) private value !: number
-        @Prop({ 'default': 0}) private index !: number
-        private keyValue = ''
+const emit = defineEmits<{
+  (e: 'select', flavor: any, index: any, ind: any): void
+}>()
 
-        private mak: boolean = false
-        // private value: string = ''
+const keyValue = ref('')
+const mak = ref(false)
 
-        created(){
-            this.keyValue = this.value;
-            console.log(7878,this.dishFlavorsData, this.index);
-        }
+onMounted(() => {
+  keyValue.value = String(props.value)
+})
 
-        private selectFlavor(st:boolean){
-            this.mak = st;
-        }
+const selectFlavor = (st: boolean) => {
+  mak.value = st
+}
 
-        private outSelect(st:boolean){
-            const _this = this;
-            setTimeout(function () {
-                _this.mak = st;
-            }, 200);
-        }
+const outSelect = (st: boolean) => {
+  setTimeout(() => {
+    mak.value = st
+  }, 200)
+}
 
-        private inputHandle(val:any){
-            this.selectFlavor(false);
-        }
+const inputHandle = (_val: any) => {
+  selectFlavor(false)
+}
 
-        checkOption(val: any, ind: any){
-            this.$emit('select', val.flavor, this.index, ind);
-            this.keyValue = val.flavor;
-        }
-
+const checkOption = (val: any, _ind: any) => {
+  emit('select', val.flavor, props.index, _ind)
+  keyValue.value = val.flavor
 }
 </script>
 
 <style lang="scss" scoped>
-  .selectInput{
-    position: relative;
+.selectInput{
+  position: relative;
+  width: 100%;
+  min-width: 100px;
+  .flavorSelect{
+    position: absolute;
     width: 100%;
-    min-width: 100px;
-    .flavorSelect{
-      position: absolute;
+    padding: 0 10px;
+    border-radius: 3px;
+    border: solid 1px $mine;
+    line-height: 30px;
+    text-align: center;
+    background: #fff;
+    top:50px;
+    z-index: 99;
+    .items{
+      cursor: pointer;
+      display: inline-block;
       width: 100%;
-      padding: 0 10px;
-      border-radius: 3px;
-      border: solid 1px $mine;
-      line-height: 30px;
-      text-align: center;
-      background: #fff;
-      top:50px;
-      z-index: 99;
-      .items{
-        cursor: pointer;
-        display: inline-block;
-        width: 100%;
-        line-height: 35px;
-        border-bottom:solid 1px #f4f4f4;
-        color:#666;
-      }
-      .none{
-         font-size: 14px;
+      line-height: 35px;
+      border-bottom:solid 1px #f4f4f4;
+      color:#666;
+    }
+    .none{
+       font-size: 14px;
 
-      }
     }
   }
+}
 </style>

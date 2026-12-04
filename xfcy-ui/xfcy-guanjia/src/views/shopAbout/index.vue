@@ -107,48 +107,37 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import Basic from '@/components/Charts/Basic.vue';
-import BarChart from '@/components/Charts/BarChart.vue';
-import MixedChart from '@/components/Charts/MixedChart.vue';
-import { getDataes, getDayPayType,getDayDataes,getSalesRanking,getDayRanking,getTimeQuantumDataes,getTimeQuantumReceivables,getTimeQuantumType,getTimeQuantumDishes,getTimeQuantumDiscount } from '@/api/charts';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import Basic from '@/components/Charts/Basic.vue'
+import BarChart from '@/components/Charts/BarChart.vue'
+import MixedChart from '@/components/Charts/MixedChart.vue'
+import { getDayPayType } from '@/api/charts'
 
-    @Component({
-        'name': 'chart',
-        'components': {
-            HeadLable,
-            Basic,
-            BarChart,
-            MixedChart
-        }
-    })
+const dataTime = ref('')
+const chartDataA = reactive({
+  xData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  yData: [709, 1917, 2455, 2610, 1719, 1433, 1544, 3285, 5208, 3372, 2484, 4078]
+})
+const chartDataB = reactive({
+  legendData: ['凉菜', '热菜'],
+  seriesData: [{ name: '凉菜', value: 33755 }, { name: '热菜', value: 66286 }],
+  selected: { 凉菜: true, 热菜: true }
+})
 
-export default class extends Vue {
-        private dataTime: any = ''
-        private chartDataA = {
-            'xData': ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
-            'yData': [709, 1917, 2455, 2610, 1719, 1433, 1544, 3285, 5208, 3372, 2484, 4078]
-        }
-        private chartDataB = {
-            'legendData': ['凉菜', '热菜'],
-            'seriesData': [{'name': '凉菜','value': 33755}, {'name': '热菜','value': 66286}],
-            'selected': {'凉菜': true, '热菜': true}
-        }
-
-        created() {
-            this.init();
-        }
-
-        private init(){
-            getDayPayType({ 'date': '2020-02-28' }).then(res => {
-                console.log(888,res);
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        }
+const init = () => {
+  getDayPayType({ date: '2020-02-28' }).then((res) => {
+    console.log(888, res)
+  }).catch((err) => {
+    ElMessage.error('请求出错了：' + err)
+  })
 }
+
+onMounted(() => {
+  init()
+})
 </script>
         <style lang="scss" scoped>
         .dashboard {
@@ -195,7 +184,6 @@ export default class extends Vue {
           .icon{
             width: 80px;
             height: 80px;
-            /*padding-top: 15px;*/
             border-radius: 100%;
             background: #fff;
             margin-right: 10px;

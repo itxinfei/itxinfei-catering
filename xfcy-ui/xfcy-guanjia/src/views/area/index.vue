@@ -26,18 +26,20 @@
           label="操作"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="{ row }">
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="editHandle(scope.row)"
+              @click="editHandle(row)"
             >
               修改
             </el-button>
             <el-button
-              type="text"
+              type="primary"
+              link
               size="small"
-              @click="deleteHandle(scope.row.areaId)"
+              @click="deleteHandle(row.areaId)"
             >
               删除
             </el-button>
@@ -45,10 +47,10 @@
         </el-table-column>
       </el-table>
       <el-pagination
-        v-if="counts > 10 "
+        v-if="counts > 10"
         class="pageList"
         :page-sizes="[10, 20, 30, 40]"
-        :page-size="page"
+        :page-size="pageSize"
         layout="total, sizes, prev, pager, next, jumper"
         :total="counts"
         @size-change="handleSizeChange"
@@ -57,7 +59,7 @@
     </div>
     <el-dialog
       :title="areaData.title"
-      :visible.sync="areaData.dialogVisible"
+      v-model="areaData.dialogVisible"
       width="30%"
       :before-close="handleClose"
     >
@@ -73,10 +75,7 @@
           />
         </el-form-item>
       </el-form>
-      <span
-        slot="footer"
-        class="dialog-footer"
-      >
+      <template #footer>
         <el-button
           size="small"
           @click="areaData.dialogVisible = false"
@@ -86,154 +85,148 @@
           size="small"
           @click="submitForm()"
         >确 定</el-button>
-      </span>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import HeadLable from '@/components/HeadLable/index.vue';
-import {getAreaList, addArea, editArea, delArea} from '@/api/table';
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getAreaList, addArea, editArea, delArea } from '@/api/table'
 
-@Component({
-    'name': 'member',
-    'components': {
-        HeadLable
-    }
+const input = ref('')
+const counts = ref(0)
+const page = ref(1)
+const pageSize = ref(10)
+const tableData = ref<any[]>([])
+const action = ref('')
+const delAreaId = ref('')
+const areaData = reactive({
+  title: '添加区域',
+  dialogVisible: false,
+  areaName: '',
+  areaId: ''
 })
-export default class extends Vue {
-    private input: any = ''
-    private counts: number = 0
-    private page: number = 1
-    private pageSize: number = 10
-    private tableData = []
-    private action = ''
-    private delAreaId = ''
-    private areaData: any = {
-        'title': '添加区域',
-        'dialogVisible': false,
-        'areaName': ''
-    }
-    created() {
-        this.init();
-    }
 
-    private async init() {
-        await getAreaList({'page': this.page, 'pageSize': this.pageSize, 'name':this.input || undefined}).then(res => {
-            const { data } = res.data;
-            this.tableData = data.items;
-            this.counts = Number(data.counts);
-        }).catch(err => {
-            this.$message.error('请求出错了：' + err);
-        });
-    }
-
-    // 关闭弹窗
-    private handleClose(st: string) {
-        this.areaData.dialogVisible = false;
-    }
-
-    // 添加
-    private addHandle(){
-        this.action = 'add';
-        this.areaData.dialogVisible = true;
-    }
-
-    // 修改
-    private editHandle(dat: object) {
-        this.areaData.title = '修改分类';
-        this.action = 'edit';
-        this.areaData.areaName = dat.areaName;
-        this.areaData.areaId = dat.areaId;
-        this.areaData.dialogVisible = true;
-    }
-
-    //删除
-    private deleteHandle(areaId:any) {
-        this.delAreaId = areaId;
-        this.$confirm('此操作将永久删除该桌台, 是否继续?', '提示', {
-            'confirmButtonText': '确定',
-            'cancelButtonText': '取消',
-            'type': 'warning'
-        }).then(() => {
-            delArea({'id':this.delAreaId}).then(res => {
-                this.$message.success('删除成功！');
-                this.init();
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        });
-    }
-
-    //数据提交
-    submitForm(st: any) {
-        if (this.action == 'add') {
-            if (this.areaData.areaName) {
-                addArea({'name': this.areaData.areaName}).then(res => {
-                    this.$message.success('区域添加成功！');
-                    if (!st) {
-                        this.areaData.dialogVisible = false;
-                    }
-                    this.init();
-                }).catch(err => {
-                    this.$message.error('请求出错了：' + err);
-                });
-            } else {
-                this.$message.error('请输入区域名称');
-            }
-        } else if (this.areaData.areaName) {
-            editArea({'id':this.areaData.areaId,'name': this.areaData.areaName}).then(res => {
-                this.$message.success('区域修改成功！');
-                this.areaData.dialogVisible = false;
-                this.init();
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err);
-            });
-        } else {
-            this.$message.error('请输入分类名称');
-        }
-    }
-
-    private handleSizeChange(val: any) {
-        this.pageSize = val;
-        this.init();
-    }
-
-    private handleCurrentChange(val: any) {
-        this.page = val;
-        this.init();
-    }
-
+const init = async () => {
+  await getAreaList({ page: page.value, pageSize: pageSize.value, name: input.value || undefined }).then((res) => {
+    const { data } = res.data
+    tableData.value = data.items
+    counts.value = Number(data.counts)
+  }).catch((err) => {
+    ElMessage.error('请求出错了：' + err)
+  })
 }
+
+// 关闭弹窗
+const handleClose = (_st: string) => {
+  areaData.dialogVisible = false
+}
+
+// 添加
+const addHandle = () => {
+  action.value = 'add'
+  areaData.dialogVisible = true
+}
+
+// 修改
+const editHandle = (dat: any) => {
+  areaData.title = '修改分类'
+  action.value = 'edit'
+  areaData.areaName = dat.areaName
+  areaData.areaId = dat.areaId
+  areaData.dialogVisible = true
+}
+
+// 删除
+const deleteHandle = (areaId: any) => {
+  delAreaId.value = areaId
+  ElMessageBox.confirm('此操作将永久删除该桌台, 是否继续?', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    delArea({ id: delAreaId.value }).then(() => {
+      ElMessage.success('删除成功！')
+      init()
+    }).catch((err) => {
+      ElMessage.error('请求出错了：' + err)
+    })
+  })
+}
+
+// 数据提交
+const submitForm = (st?: any) => {
+  if (action.value === 'add') {
+    if (areaData.areaName) {
+      addArea({ name: areaData.areaName }).then(() => {
+        ElMessage.success('区域添加成功！')
+        if (!st) {
+          areaData.dialogVisible = false
+        }
+        init()
+      }).catch((err) => {
+        ElMessage.error('请求出错了：' + err)
+      })
+    } else {
+      ElMessage.error('请输入区域名称')
+    }
+  } else if (areaData.areaName) {
+    editArea({ id: areaData.areaId, name: areaData.areaName }).then(() => {
+      ElMessage.success('区域修改成功！')
+      areaData.dialogVisible = false
+      init()
+    }).catch((err) => {
+      ElMessage.error('请求出错了：' + err)
+    })
+  } else {
+    ElMessage.error('请输入分类名称')
+  }
+}
+
+const handleSizeChange = (val: number) => {
+  pageSize.value = val
+  init()
+}
+
+const handleCurrentChange = (val: number) => {
+  page.value = val
+  init()
+}
+
+onMounted(() => {
+  init()
+})
 </script>
 
 <style lang="scss" scoped>
-  .dashboard {
-    &-container {
-      margin: 30px;
-      .container{
-        background: #fff;
-        position: relative;
-        z-index: 1;
-        padding: 30px 28px;
-        border-radius: 4px;
-        min-height: 500px;
-        .tableBar{
-          display: flex;
-          margin-bottom: 20px;
-          justify-content: space-between;
-        }
-        .tableBox{
-          width: 100%;
-          border: solid 2px $gray-5;
-          border-radius: 2px;
-        }
-        .pageList{
-          text-align: center;
-          margin-top: 30px;
-        }
+.dashboard {
+  &-container {
+    margin: 30px;
+    .container{
+      background: #fff;
+      position: relative;
+      z-index: 1;
+      padding: 30px 28px;
+      border-radius: 4px;
+      min-height: 500px;
+      .tableBar{
+        display: flex;
+        margin-bottom: 20px;
+        justify-content: space-between;
+      }
+      .tableBox{
+        width: 100%;
+        border: solid 2px $gray-5;
+        border-radius: 2px;
+      }
+      .pageList{
+        text-align: center;
+        margin-top: 30px;
       }
     }
   }
+}
 </style>
