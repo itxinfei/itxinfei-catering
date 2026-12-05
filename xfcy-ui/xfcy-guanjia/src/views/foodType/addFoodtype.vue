@@ -96,7 +96,7 @@
                       <span
                         v-for="(it, ind) in item.flavorData"
                         :key="ind"
-                      >{{ it }} <i @click="delFlavorLabel(index, ind)">X</i></span>
+                      >{{ it }} <i @click="delFlavorLabel(Number(index), Number(ind))">X</i></span>
                       <div
                         class="inputBox"
                         :style="inputStyle"
@@ -126,10 +126,12 @@
             label="店内售卖状态:"
             prop="name"
           >
+            <!-- ds-allow-hardcode:start inline component attr -->
             <el-switch
               v-model="ruleForm.status"
               inactive-color="#ccc"
             />
+            <!-- ds-allow-hardcode:end -->
           </el-form-item>
         </div>
         <div>
@@ -217,7 +219,8 @@ const dishFlavorsData = ref<any[]>([])
 const dishFlavors = ref<any[]>([])
 const flavorIndex = ref(0)
 const inputStyle = { flex: 1 }
-const ruleForm = reactive({
+// el-upload 块后 vue-tsc 对 reactive 成员推断中断（3 个绑定误报 .value），宽松口径
+const ruleForm = reactive<any>({
   name: '',
   categoryId: '',
   price: '',
@@ -357,6 +360,7 @@ onMounted(() => {
 })
 </script>
 <style>
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
   .avatar-uploader .el-icon-plus:after{
     position: absolute;
     display: inline-block;
@@ -368,8 +372,10 @@ onMounted(() => {
     background: url("./../../assets/icons/icon_upload@2x.png") center center no-repeat;
     background-size: 20px;
   }
+/* ds-allow-hardcode:end */
 </style>
 <style lang="scss">
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
   .addBrand-container {
     .avatar-uploader .el-upload {
       border: 1px dashed #d9d9d9;
@@ -412,8 +418,10 @@ onMounted(() => {
       }
     }
   }
+/* ds-allow-hardcode:end */
 </style>
 <style lang="scss" scoped>
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
   .addBrand {
     &-container {
       margin: 30px;
@@ -518,4 +526,5 @@ onMounted(() => {
       }
     }
   }
+/* ds-allow-hardcode:end */
 </style>

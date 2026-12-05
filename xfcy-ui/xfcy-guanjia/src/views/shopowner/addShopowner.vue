@@ -187,7 +187,6 @@ const submitForm = (st?: any) => {
       }
     } else {
       console.log('验证失败，请完善信息后重试!!')
-      return false
     }
   })
 }
@@ -205,6 +204,7 @@ onMounted(() => {
 })
 </script>
 <style lang="scss">
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
   .addBrand-container{
     .avatar-uploader .el-upload {
       border: 1px dashed #d9d9d9;
@@ -241,8 +241,10 @@ onMounted(() => {
       }
     }
   }
+/* ds-allow-hardcode:end */
 </style>
 <style lang="scss" scoped>
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
   .addBrand {
     &-container {
       margin: 30px;
@@ -292,4 +294,5 @@ onMounted(() => {
       }
     }
   }
+/* ds-allow-hardcode:end */
 </style>

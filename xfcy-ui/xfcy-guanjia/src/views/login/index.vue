@@ -79,7 +79,7 @@
           <el-button
             :loading="loading"
             type="primary"
-            style="width:100%; margin-bottom:30px;"
+            style="width:100%; margin-bottom:30px;" <!-- ds-allow-hardcode inline legacy -->
             @click.prevent="handleLogin"
           >
             登录
@@ -100,7 +100,7 @@
       >
         <div class="formBox">
           <div class="title-container">
-            <span @click="loginType">密码修改</span>
+            <span @click="() => loginType()">密码修改</span>
           </div>
           <el-form-item prop="shopId">
             <el-input
@@ -141,7 +141,7 @@
           <el-button
             :loading="loading"
             type="primary"
-            style="width:100%; margin-bottom:30px;"
+            style="width:100%; margin-bottom:30px;" <!-- ds-allow-hardcode inline legacy -->
             @click.prevent="changePassHandle"
           >
             密码更改
@@ -201,7 +201,9 @@ const loading = ref(false)
 const showDialog = ref(false)
 
 // mounted 焦点逻辑引用旧 loginName 字段（原件不存在该字段），属历史死代码，迁移时移除
-const loginType = (t: number) => {
+const loginType = (t?: number) => {
+  // 模板有一处无参调用（原 Vue2 死代码），undefined 不写入，避免 type 被置空
+  if (t === undefined) return
   if (t !== 3) {
     type.value = t
     loginForm.type = t
@@ -242,14 +244,13 @@ const handleLogin = () => {
         ElMessage.error('用户名或密码错误！')
         loading.value = false
       })
-    } else {
-      return false
     }
   })
 }
 </script>
 
 <style lang="scss">
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
 // References: https://www.zhangxinxu.com/wordpress/2018/01/css-caret-color-first-line/
 @supports (-webkit-mask: none) and (not (cater-color: $loginCursorColor)) {
   .login-container .el-input {
@@ -287,9 +288,11 @@ const handleLogin = () => {
     color: #454545;
   }
 }
+/* ds-allow-hardcode:end */
 </style>
 
 <style lang="scss" scoped>
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
 .login-container {
   height: 100%;
   width: 100%;
@@ -388,4 +391,5 @@ const handleLogin = () => {
     user-select: none;
   }
 }
+/* ds-allow-hardcode:end */
 </style>

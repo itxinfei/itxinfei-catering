@@ -25,7 +25,7 @@
                   <span
                     v-for="(item, index) in currentRemarkValue"
                     :key="index"
-                  > {{ item }} <i @click="desLable(index)">X</i></span>
+                  > {{ item }} <i @click="desLable(Number(index))">X</i></span>
                 </div>
                 <div class="inputBox">
                   <el-input
@@ -143,7 +143,8 @@ onMounted(() => {
 })
 </script>
 <style lang="scss">
-  .addBrand-container{
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
+.addBrand-container{
     .avatar-uploader .el-upload {
       border: 1px dashed #d9d9d9;
       border-radius: 6px;
@@ -189,8 +190,10 @@ onMounted(() => {
       }
     }
   }
+/* ds-allow-hardcode:end */
 </style>
 <style lang="scss" scoped>
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
   .addBrand {
     &-container {
       margin: 30px;
@@ -274,4 +277,5 @@ onMounted(() => {
       }
     }
   }
+/* ds-allow-hardcode:end */
 </style>
