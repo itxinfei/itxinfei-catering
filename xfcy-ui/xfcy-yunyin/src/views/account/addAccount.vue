@@ -1,55 +1,135 @@
 <template>
   <div class="addBrand-container">
-    <HeadLable :title="'添加挂账'" :goback="true" />
+    <HeadLable
+      :title="'添加挂账'"
+      :goback="true"
+    />
     <div class="container">
-      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" :inline="true" label-width="180px" class="demo-ruleForm">
+      <el-form
+        ref="ruleFormRef"
+        :model="ruleForm"
+        :rules="rules"
+        :inline="true"
+        label-width="180px"
+        class="demo-ruleForm"
+      >
         <div>
-          <el-form-item label="挂账类型" prop="creditType">
-            <el-select v-model="ruleForm.creditType" placeholder="请选择挂账类型">
-              <el-option label="公司" value="1"></el-option>
-              <el-option label="个人" value="2"></el-option>
+          <el-form-item
+            label="挂账类型"
+            prop="creditType"
+          >
+            <el-select
+              v-model="ruleForm.creditType"
+              placeholder="请选择挂账类型"
+            >
+              <el-option
+                label="公司"
+                value="1"
+              />
+              <el-option
+                label="个人"
+                value="2"
+              />
             </el-select>
           </el-form-item>
         </div>
         <div v-if="ruleForm.creditType == '1'">
-          <el-form-item label="挂账公司:" prop="companyName">
-            <el-input v-model="ruleForm.companyName" placeholder="请填写公司名称"></el-input>
+          <el-form-item
+            label="挂账公司:"
+            prop="companyName"
+          >
+            <el-input
+              v-model="ruleForm.companyName"
+              placeholder="请选择公司名称"
+            />
           </el-form-item>
         </div>
         <div v-if="ruleForm.creditType == '2'">
-          <el-form-item label="挂账人:" prop="companyName">
-            <el-input v-model="ruleForm.userName" placeholder="请填写公司名称"></el-input>
+          <el-form-item
+            label="挂账人:"
+            prop="companyName"
+          >
+            <el-input
+              v-model="ruleForm.userName"
+              placeholder="请填写挂载人"
+            />
           </el-form-item>
         </div>
         <div v-if="ruleForm.creditType == '1'">
-          <el-form-item label="挂账人:" prop="name">
+          <el-form-item
+            label="挂账人:"
+            prop="name"
+          >
             <div class="accountBox">
               <div class="account">
-                <div class="title"><span class="name">姓名</span><span>联系电话</span></div>
+                <div class="title">
+                  <span class="name">姓名</span><span>联系电话</span>
+                </div>
                 <div class="cont">
-                  <div class="items" v-for="(item, index) in ruleForm.users" :key="index">
-                    <div class="itTit"><el-input type="text" style="width: 140px;" v-model="item.userName" placeholder="请输入姓名"/></div>
-                    <div class="labItems">
-                      <el-input type="text" v-model="item.phone" style="width: 100%" placeholder="请输入联系电话"/>
+                  <div
+                    v-for="(item, index) in ruleForm.users"
+                    :key="index"
+                    class="items"
+                  >
+                    <div class="itTit">
+                      <el-input
+                        v-model="item.userName"
+                        type="text"
+                        style="width: 140px;"
+                        placeholder="请输入姓名"
+                      />
                     </div>
-                    <span class="delFlavor" @click="delAccountMember(index)">删除</span>
+                    <div class="labItems">
+                      <el-input
+                        v-model="item.phone"
+                        type="text"
+                        style="width: 100%"
+                        placeholder="请输入联系电话"
+                      />
+                    </div>
+                    <span
+                      class="delFlavor"
+                      @click="delAccountMember(index)"
+                    >删除</span>
                   </div>
                 </div>
-                <span class="addBut" @click="addAccountMember"> + 添加</span>
+                <span
+                  class="addBut"
+                  @click="addAccountMember"
+                > + 添加</span>
               </div>
             </div>
           </el-form-item>
         </div>
         <div v-if="ruleForm.creditType == '2'">
-          <el-form-item label="联系电话:" prop="name">
-            <el-input v-model="ruleForm.phone" placeholder="请填写联系电话"></el-input>
+          <el-form-item
+            label="联系电话:"
+            prop="name"
+          >
+            <el-input
+              v-model="ruleForm.phone"
+              placeholder="请填写联系电话"
+            />
           </el-form-item>
         </div>
         <div class="subBox address">
           <el-form-item>
-            <el-button @click="() => $router.push('/shopAdmin/accounts')">取消</el-button>
-            <el-button type="primary" @click="submitForm('ruleForm')">保存</el-button>
-            <el-button type="primary" @click="submitForm('ruleForm', 'goAnd')" class="continue">保存并继续添加门店</el-button>
+            <el-button @click="router.push('/shopAdmin/accounts')">
+              取消
+            </el-button>
+            <el-button
+              type="primary"
+              @click="submitForm(undefined)"
+            >
+              保存
+            </el-button>
+            <el-button
+              type="primary"
+              class="continue"
+              @click="submitForm('goAnd')"
+            >
+              保存并继续添加
+            </el-button>
           </el-form-item>
         </div>
       </el-form>
@@ -57,95 +137,96 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-import HeadLable from '@/components/HeadLable'
+<script setup lang="ts">
+import { reactive, ref, onMounted } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
 import { getAccountDet, addAccount, putAccount } from '@/api/account'
 
-@Component({
-  name: 'addShop',
-  components: {
-    HeadLable
+const route = useRoute()
+const router = useRouter()
+
+const ruleFormRef = ref<FormInstance>()
+const actionType = ref('add')
+const value = ref('')
+const ruleForm = reactive({
+  creditType: '2',
+  companyName: '',
+  userName: '',
+  creditAmount: '',
+  phone: '',
+  users: [
+    {
+      userName: '',
+      phone: ''
+    }
+  ]
+})
+
+const rules = {
+  creditType: [
+    { required: true, message: '请选择挂账类型', trigger: 'blur' }
+  ]
+}
+
+const init = () => {
+  getAccountDet({ id: route.query.id }).then((res) => {
+    const { data } = res.data
+    ruleForm.creditType = String(data.creditType)
+    ruleForm.companyName = data.companyName || ''
+    ruleForm.userName = data.userName || ''
+    ruleForm.creditAmount = data.creditAmount || ''
+    ruleForm.phone = data.phone || ''
+    ruleForm.users = data.users || [{ userName: '', phone: '' }]
+  })
+}
+
+// 添加挂账人
+const addAccountMember = () => {
+  ruleForm.users.push({ userName: '', phone: '' })
+}
+
+// 删除挂账人
+const delAccountMember = (ind: number) => {
+  ruleForm.users.splice(ind, 1)
+}
+
+const submitForm = (st?: any) => {
+  ruleFormRef.value?.validate((valid) => {
+    if (valid) {
+      if (actionType.value === 'add') {
+        addAccount(ruleForm).then(() => {
+          ElMessage.success('挂账人添加成功！')
+          if (!st) {
+            router.push({ path: '/shopAdmin/accounts' })
+          }
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      } else {
+        putAccount(ruleForm).then(() => {
+          ElMessage.success('挂账人修改成功！')
+          if (!st) {
+            router.push({ path: '/shopAdmin/accounts' })
+          }
+        }).catch((err) => {
+          ElMessage.error('请求出错了：' + err)
+        })
+      }
+    } else {
+      console.log('error submit!!')
+          }
+  })
+}
+
+onMounted(() => {
+  actionType.value = route.query.id ? 'edit' : 'add'
+  if (actionType.value === 'edit') {
+    init()
   }
 })
-export default class extends Vue {
-    private actionType = 'add'
-    private value:string = ''
-    private ruleForm = {
-        creditType: '2',
-        companyName: '',
-        userName:"",
-        creditAmount: '',
-        phone: '',
-        users: [
-            {
-                userName:'',
-                phone: '',
-            }
-        ]
-    }
-
-    get rules() {
-      return {
-       creditType: [
-          { required: true, message: '请选择挂账类型', trigger: 'blur' }
-        ]
-      }
-    }
-    created() {
-        this.actionType = this.$route.query.id ? 'edit' : 'add'
-        if (this.actionType == 'edit') {
-            this.init()
-        }
-    }
-
-    private async init(){
-        getAccountDet({id: this.$route.query.id}).then(res => {
-            const { data } = res.data
-            this.ruleForm = data
-        })
-    }
-
-    // 添加挂账人
-    private addAccountMember(){
-      this.ruleForm.users.push({userName: '', phone: ''})
-    }
-
-    // 删除挂账人
-    private delAccountMember(ind:number){
-        this.ruleForm.users.splice(ind, 1)
-    }
-
-    private submitForm(formName:any,st:any) {
-      this.$refs[formName].validate((valid:any) => {
-        if (valid) {
-            if (this.actionType == 'add') {
-                addAccount(this.ruleForm).then(res => {
-                    this.$message.success('挂账人添加成功！')
-                    if (!st) {
-                        this.$router.push({path: '/shopAdmin/accounts'})
-                    }
-                }).catch(err => {
-                    this.$message.error('请求出错了：' + err)
-                })
-            } else {
-                putAccount(this.ruleForm).then(res => {
-                    this.$message.success('挂账人添加成功！')
-                    if (!st) {
-                        this.$router.push({path: '/shopAdmin/accounts'})
-                    }
-                }).catch(err => {
-                    this.$message.error('请求出错了：' + err)
-                })
-            }
-          console.log(this.ruleForm)
-        } else {
-          console.log('error submit!!')
-          return false
-        }
-      })
-    }
-}
 </script>
 <style lang="scss">
   .addBrand-container{

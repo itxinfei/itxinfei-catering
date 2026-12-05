@@ -1,3 +1,9 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：菜单链接（外链或路由链接，class component 迁 script setup）
+-->
 <template>
   <a
     v-if="isExternal(to)"
@@ -7,24 +13,15 @@
   >
     <slot />
   </a>
-  <router-link
-    v-else
-    :to="to"
-  >
+  <router-link v-else :to="to">
     <slot />
   </router-link>
 </template>
 
-<script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
 import { isExternal } from '@/utils/validate'
 
-@Component({
-  name: 'SidebarItemLink'
-})
-export default class extends Vue {
-  @Prop({ required: true }) private to!: string
-
-  private isExternal = isExternal
-}
+defineProps<{
+  to: string
+}>()
 </script>

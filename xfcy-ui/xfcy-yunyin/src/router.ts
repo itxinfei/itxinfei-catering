@@ -1,28 +1,29 @@
-import Vue from 'vue'
-import Router from 'vue-router'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/xfcy
+ * 描述：路由表（vue-router 3 迁 5；路由结构沿用 Vue 2 原文，仅去掉 Vue.use 与 webpackChunkName 注释）
+ */
+import { createRouter, createWebHashHistory } from 'vue-router'
 import Layout from '@/layout/index.vue'
 
-Vue.use(Router)
-
-export default new Router({
-  // mode: 'history',  // Enable this if you need.
-  scrollBehavior: (to, from, savedPosition) => {
+export default createRouter({
+  history: createWebHashHistory(),
+  scrollBehavior: (to: any, from: any, savedPosition: any) => {
     if (savedPosition) {
       return savedPosition
-    } else {
-      return { x: 0, y: 0 }
     }
+    return { x: 0, y: 0 }
   },
-  base: process.env.BASE_URL,
   routes: [
     {
       path: '/login',
-      component: () => import(/* webpackChunkName: "login" */ '@/views/login/index.vue'),
+      component: () => import('@/views/login/index.vue'),
       meta: { title: '心飞餐饮', hidden: true }
     },
     {
       path: '/404',
-      component: () => import(/* webpackChunkName: "404" */ '@/views/404.vue'),
+      component: () => import('@/views/404.vue'),
       meta: { title: '心飞餐饮', hidden: true }
     },
     {
@@ -37,14 +38,14 @@ export default new Router({
       children: [
         {
           path: '/member',
-          component: () => import(/* webpackChunkName: "shopTable" */ '@/views/member/index.vue'),
+          component: () => import('@/views/member/index.vue'),
           meta: {
             title: '账号管理'
           }
         },
         {
           path: '/member/add',
-          component: () => import(/* webpackChunkName: "dashboard" */ '@/views/member/addMember.vue'),
+          component: () => import('@/views/member/addMember.vue'),
           meta: {
             title: '新增账号'
           }
@@ -59,19 +60,19 @@ export default new Router({
         title: '账号管理',
         icon: 'shop',
         roles: ['shop'],
-        hidden:true
+        hidden: true
       },
       children: [
         {
           path: '/member',
-          component: () => import(/* webpackChunkName: "shopTable" */ '@/views/member/index.vue'),
+          component: () => import('@/views/member/index.vue'),
           meta: {
             title: '账号管理'
           }
         },
         {
           path: '/member/add',
-          component: () => import(/* webpackChunkName: "dashboard" */ '@/views/member/addMember.vue'),
+          component: () => import('@/views/member/addMember.vue'),
           meta: {
             title: '新增账号'
           }
@@ -86,12 +87,12 @@ export default new Router({
         title: '订单中心',
         icon: 'shop',
         roles: ['shop'],
-        hidden:true
+        hidden: true
       },
       children: [
         {
           path: 'about',
-          component: () => import(/* webpackChunkName: "tree" */ '@/views/shopAbout/index.vue'),
+          component: () => import('@/views/shopAbout/index.vue'),
           meta: {
             title: '订单中心',
             hidden: true,
@@ -107,25 +108,25 @@ export default new Router({
         title: '平台配置',
         icon: 'shop',
         roles: ['shop'],
-        hidden:true
+        hidden: true
       },
       children: [{
           path: 'member',
-          component: () => import(/* webpackChunkName: "shopTable" */ '@/views/member/index.vue'),
+          component: () => import('@/views/member/index.vue'),
           meta: {
             title: '支付配置'
           }
         },
         {
           path: 'class',
-          component: () => import(/* webpackChunkName: "shopTable" */ '@/views/class/index.vue'),
+          component: () => import('@/views/class/index.vue'),
           meta: {
             title: '新增支付'
           }
         },
         {
           path: 'fond',
-          component: () => import(/* webpackChunkName: "shopTable" */ '@/views/foodType/index.vue'),
+          component: () => import('@/views/foodType/index.vue'),
           meta: {
             title: '备注配置'
           }

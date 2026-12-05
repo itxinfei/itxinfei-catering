@@ -1,13 +1,19 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：登录页（class component 迁 script setup；element-ui Form/Input 迁 Element Plus；.native 事件修饰符移除）
+-->
 <template>
   <div class="login-container">
     <div class="header">
       <div class="container">
-        <img src="./../../assets/logo.png" width="153.6" alt=""> <span>|</span> 管家系统
+        <img src="./../../assets/logo.png" width="153.6" alt="" /> <span>|</span> 运营系统
       </div>
     </div>
     <div class="content">
       <el-form
-        ref="loginForm"
+        ref="loginFormRef"
         :model="loginForm"
         :rules="loginRules"
         class="login-form"
@@ -15,115 +21,104 @@
         label-position="left"
       >
         <div class="formBox">
-          <div class="title-container"><img src="./../../assets/logo.png" width="153.6" alt=""></div>
+          <div class="title-container"><img src="./../../assets/logo.png" width="153.6" alt="" /></div>
           <el-form-item prop="loginName">
-            <el-input ref="loginName" v-model="loginForm.loginName" name="username" type="text" autocomplete="on" placeholder="请输入用户名" />
+            <el-input ref="loginNameRef" v-model="loginForm.loginName" name="username" type="text" autocomplete="on" placeholder="请输入用户名" />
           </el-form-item>
           <el-form-item prop="loginPass">
-            <el-input :key="passwordType" ref="loginPass" v-model="loginForm.loginPass" :type="passwordType" placeholder="请输入密码" name="password" autocomplete="on" @keyup.enter.native="handleLogin" />
-            <span class="show-pwd" @click="showPwd" >
-          <svg-icon :name="passwordType === 'password' ? 'eye-off' : 'eye-on'" />
-        </span>
+            <el-input :key="passwordType" ref="loginPassRef" v-model="loginForm.loginPass" :type="passwordType" placeholder="请输入密码" name="password" autocomplete="on" @keyup.enter="handleLogin" />
+            <span class="show-pwd" @click="showPwd">
+              <svg-icon :name="passwordType === 'password' ? 'eye-off' : 'eye-on'" />
+            </span>
           </el-form-item>
 
+          <!-- ds-allow-hardcode:start inline style legacy -->
           <el-button
             :loading="loading"
             type="primary"
             style="width:100%; margin-bottom:30px;"
-            @click.native.prevent="handleLogin"
+            @click.prevent="handleLogin"
           >
             登录
           </el-button>
+          <!-- ds-allow-hardcode:end -->
         </div>
       </el-form>
     </div>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue, Watch } from 'vue-property-decorator'
-import { Route } from 'vue-router'
-import { Form as ElForm, Input } from 'element-ui'
-import { UserModule } from '@/store/modules/user'
+<script setup lang="ts">
+import { reactive, ref, onMounted, nextTick } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
+import { useUserStore } from '@/store/modules/user'
 import { isValidUsername } from '@/utils/validate'
 
-@Component({
-  name: 'Login'
+const router = useRouter()
+const userStore = useUserStore()
+
+const validateUsername = (rule: any, value: string, callback: Function) => {
+  if (!isValidUsername(value)) {
+    callback(new Error('请输入用户名'))
+  } else {
+    callback()
+  }
+}
+const validatePassword = (rule: any, value: string, callback: Function) => {
+  if (value.length < 5) {
+    callback(new Error('密码必须在6位以上'))
+  } else {
+    callback()
+  }
+}
+const loginFormRef = ref<FormInstance>()
+const loginNameRef = ref()
+const loginPassRef = ref()
+const loginForm = reactive({
+  loginName: 'admin',
+  loginPass: 'admin'
 })
-export default class extends Vue {
-  private validateUsername = (rule: any, value: string, callback: Function) => {
-    if (!isValidUsername(value)) {
-      callback(new Error('请输入用户名'))
-    } else {
-      callback()
-    }
-  }
-  private validatePassword = (rule: any, value: string, callback: Function) => {
-    if (value.length < 5) {
-      callback(new Error('密码必须在6位以上'))
-    } else {
-      callback()
-    }
-  }
-  private loginForm = {
-      loginName: 'admin',
-      loginPass: 'admin',
+const loginRules = {
+  loginName: [{ validator: validateUsername, trigger: 'blur' }],
+  loginPass: [{ validator: validatePassword, trigger: 'blur' }]
 }
-private loginRules = {
-    loginName: [{ validator: this.validateUsername, trigger: 'blur' }],
-    loginPass: [{ validator: this.validatePassword, trigger: 'blur' }]
+const passwordType = ref('password')
+const loading = ref(false)
+const showDialog = ref(false)
+
+onMounted(() => {
+  if (loginForm.loginName === '') {
+    loginNameRef.value?.focus()
+  } else if (loginForm.loginPass === '') {
+    loginPassRef.value?.focus()
+  }
+})
+
+const showPwd = () => {
+  if (passwordType.value === 'password') {
+    passwordType.value = ''
+  } else {
+    passwordType.value = 'password'
+  }
+  nextTick(() => {
+    loginPassRef.value?.focus()
+  })
 }
-private passwordType = 'password'
-private loading = false
-private showDialog = false
-private redirect?: string
-
-  @Watch('$route', { immediate: true })
-  private onRouteChange(route: Route) {
-
-  }
-
-  mounted() {
-    if (this.loginForm.loginName === '') {
-      (this.$refs.loginName as Input).focus()
-    } else if (this.loginForm.loginPass === '') {
-      (this.$refs.loginPass as Input).focus()
+// 登录
+const handleLogin = () => {
+  loginFormRef.value?.validate(async (valid: boolean) => {
+    if (valid) {
+      loading.value = true
+      await userStore.Login(loginForm).then(() => {
+        router.push({ path: '/' })
+      }).catch(() => {
+        ElMessage.error('用户名或密码错误！')
+        loading.value = false
+      })
     }
-  }
-
-  private showPwd() {
-    if (this.passwordType === 'password') {
-      this.passwordType = ''
-    } else {
-      this.passwordType = 'password'
-    }
-    this.$nextTick(() => {
-      (this.$refs.loginPass as Input).focus()
-    })
-  }
-  // 登录
-  private handleLogin() {
-    (this.$refs.loginForm as ElForm).validate(async(valid: boolean) => {
-      if (valid) {
-        this.loading = true
-        await UserModule.Login(this.loginForm).then(res => {
-            this.$router.push({ path: '/' })
-            // this.$router.push({ path: this.redirect || '/' })
-        }).catch(err => {
-            this.$message.error('用户名或密码错误！')
-            this.loading = false
-        })
-
-        // Just to simulate the time of the request
-        setTimeout(() => {
-          this.loading = false
-        }, 0.5 * 1000)
-      } else {
-          console.log(999999)
-        return false
-      }
-    })
-  }
+  })
 }
 </script>
 

@@ -1,34 +1,29 @@
-import Vue from 'vue'
-
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/xfcy
+ * 描述：应用入口（Vue 3 迁移版：createApp + Pinia + vue-router 5 + Element Plus）
+ */
+import { createApp } from 'vue'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
 import 'normalize.css'
-import ElementUI from 'element-ui'
-import SvgIcon from 'vue-svgicon'
-import VueAreaLinkage from 'vue-area-linkage'
-
-import '@/styles/element-variables.scss'
 import '@/styles/index.scss'
-import 'vue-area-linkage/dist/index.css'
-
+// 主题变量覆盖（Element Plus CSS 变量口径，替代旧 $--* SCSS 变量）
+import '@/styles/element-variables.scss'
 import App from '@/App.vue'
 import store from '@/store'
 import router from '@/router'
-import '@/icons/components'
+import SvgIcon from '@/components/SvgIcon/index.vue'
+import AreaCascader from '@/components/AreaCascader/index.vue'
 import '@/permission'
 
+const app = createApp(App)
 
+app.use(store)
+app.use(router)
+app.use(ElementPlus)
+app.component('svg-icon', SvgIcon)
+app.component('area-cascader', AreaCascader)
 
-Vue.use(ElementUI)
-Vue.use(VueAreaLinkage)
-Vue.use(SvgIcon, {
-  tagName: 'svg-icon',
-  defaultWidth: '1em',
-  defaultHeight: '1em'
-})
-
-Vue.config.productionTip = false
-
-new Vue({
-  router,
-  store,
-  render: (h) => h(App)
-}).$mount('#app')
+app.mount('#app')

@@ -1,10 +1,13 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：布局壳（class component 迁 script setup + useResize composable）
+-->
 <template>
-  <div
-    :class="classObj"
-    class="app-wrapper"
-  >
+  <div :class="classObj" class="app-wrapper">
     <div
-      v-if="classObj.mobile && sidebar.opened"
+      v-if="isMobile && sidebar.opened"
       class="drawer-bg"
       @click="handleClickOutside"
     />
@@ -16,34 +19,29 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component } from 'vue-property-decorator'
-import { mixins } from 'vue-class-component'
-import { DeviceType, AppModule } from '@/store/modules/app'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { DeviceType, useAppStore } from '@/store/modules/app'
 import { AppMain, Navbar, Sidebar } from './components'
-import ResizeMixin from './mixin/resize'
+import { useResize } from './mixin/resize'
 
-@Component({
-  name: 'Layout',
-  components: {
-    AppMain,
-    Navbar,
-    Sidebar
-  }
-})
-export default class extends mixins(ResizeMixin) {
-  get classObj() {
-    return {
-      hideSidebar: false,
-      openSidebar: this.sidebar.opened,
-      withoutAnimation: this.sidebar.withoutAnimation,
-      mobile: this.device === DeviceType.Mobile
-    }
-  }
+const appStore = useAppStore()
+const { sidebar, device } = storeToRefs(appStore)
 
-  private handleClickOutside() {
-    AppModule.CloseSideBar(false)
-  }
+useResize()
+
+const isMobile = computed(() => device.value === DeviceType.Mobile)
+
+const classObj = computed(() => ({
+  hideSidebar: !sidebar.value.opened,
+  openSidebar: sidebar.value.opened,
+  withoutAnimation: sidebar.value.withoutAnimation,
+  mobile: isMobile.value
+}))
+
+const handleClickOutside = () => {
+  appStore.closeSideBar(false)
 }
 </script>
 

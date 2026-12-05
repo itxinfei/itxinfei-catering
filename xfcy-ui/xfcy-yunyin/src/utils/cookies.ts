@@ -15,5 +15,11 @@ export const removeToken = () => Cookies.remove(tokenKey)
 
 const userInfoKey = 'userInfo'
 export const getUserInfo = () => Cookies.get(userInfoKey)
-export const setUserInfo = (useInfor: Object) => Cookies.set(userInfoKey, useInfor)
+export const setUserInfo = (useInfor: Object) => Cookies.set(userInfoKey, useInfor as string)
 export const removeUserInfo = () => Cookies.remove(userInfoKey)
+
+// Store
+const storeIdKey = 'storeId'
+export const getStoreId = () => Cookies.get(storeIdKey)
+export const setStoreId = (storeId: string) => Cookies.set(storeIdKey, storeId)
+export const removeStoreId = () => Cookies.remove(storeIdKey)

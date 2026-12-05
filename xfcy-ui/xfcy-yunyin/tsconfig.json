@@ -2,40 +2,26 @@
   "compilerOptions": {
     "target": "esnext",
     "module": "esnext",
-    "strict": true,
+    "moduleResolution": "bundler",
+    // 2021 存量代码迁 TS 6 strict 会撞大量机械类型错，按 xfjz-admin 同批口径拍板显式宽松
+    "strict": false,
+    "noImplicitAny": false,
+    "noImplicitThis": false,
+    "ignoreDeprecations": "6.0",
     "jsx": "preserve",
     "importHelpers": true,
-    "moduleResolution": "node",
-    "experimentalDecorators": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    // element-plus/@vueuse 自带 .d.ts 在 TS 6 下报 GlobalComponents/BluetoothLEScanFilter 等 lib 级错误，
+    // 库声明文件不属本项目代码，skipLibCheck 跳过，避免升级基线后 vue-tsc 被第三方声明污染
+    "skipLibCheck": true,
     "sourceMap": true,
     "baseUrl": ".",
-    "types": [
-      "node",
-      "jest",
-      "webpack-env"
-    ],
+    "types": ["node", "vite/client"],
     "paths": {
-      "@/*": [
-        "src/*"
-      ]
-    },
-    "lib": [
-      "esnext",
-      "dom",
-      "dom.iterable",
-      "scripthost"
-    ]
+      "@/*": ["src/*"]
+    }
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "src/**/*.vue",
-    "tests/**/*.ts",
-    "tests/**/*.tsx"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "vite.config.ts"],
+  "exclude": ["node_modules", "dist"]
 }

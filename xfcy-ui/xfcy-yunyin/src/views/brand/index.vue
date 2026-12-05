@@ -2,50 +2,69 @@
   <div class="dashboard-container">
     <HeadLable :title="'品牌管理'" />
     <div class="container">
-      <div class="items" v-for="item in brandList.items">
-        <img src="../../assets/img_brand01@2x.png" width="100%" alt="">
-        <div class="tit">{{item.brandName}}</div>
-        <div class="des">{{item.info}}</div>
+      <div
+        v-for="item in brandList.items"
+        class="items"
+      >
+        <img
+          v-if="!item.logo"
+          src="../../assets/img_brand01@2x.png"
+          width="100%"
+          alt=""
+        >
+        <img
+          v-if="item.logo"
+          :src="item.logo"
+          width="100%"
+          alt=""
+        >
+        <div class="tit">
+          {{ item.brandName }}
+        </div>
+        <div class="des">
+          {{ item.info }}
+        </div>
       </div>
       <div class="items items-add">
-        <div class="add" @click="addBrand"> + </div>
-        <div class="tit">添加品牌</div>
+        <div
+          class="add"
+          @click="addBrand"
+        >
+          +
+        </div>
+        <div class="tit">
+          添加品牌
+        </div>
       </div>
     </div>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-import HeadLable from '@/components/HeadLable'
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import HeadLable from '@/components/HeadLable/index.vue'
 import { getBrandList } from '@/api/brand'
-import { IbrandListData } from '@/api/types'
 
-@Component({
-  name: 'brand',
-  components: {
-    HeadLable
-  }
+const router = useRouter()
+
+const brandList = ref<any>([])
+const counts = ref(0)
+const page = ref(1)
+const pageSize = ref(100)
+
+const getItemDataes = async () => {
+  const { data } = await getBrandList({ page: page.value, pageSize: pageSize.value })
+  brandList.value = data.data
+  counts.value = data.data.counts
+}
+
+onMounted(() => {
+  getItemDataes()
 })
 
-export default class extends Vue {
-  private brandList: IbrandListData[] = []
-  private counts: number = 0
-  private page: number = 1
-  private pageSize: number = 10
-  private async getItemDataes() {
-    const { data } = await getBrandList({ page: this.page, pageSize: this.pageSize })
-    this.brandList = data.data
-    this.counts = data.data.counts
-  }
-
-  created() {
-    this.getItemDataes()
-  }
-
-  private addBrand() {
-    this.$router.push({ path: '/brand/add' })
-  }
+const addBrand = () => {
+  router.push({ path: '/brand/add' })
 }
 </script>
 

@@ -1,3 +1,9 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：顶部导航栏（class component 迁 script setup + Pinia store；门店切换为 guanjia 独有功能，yunyin 原版无）
+-->
 <template>
   <div class="navbar">
 <!--    <breadcrumb-->
@@ -13,42 +19,29 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-import { AppModule } from '@/store/modules/app'
-import { UserModule } from '@/store/modules/user'
-import Breadcrumb from '@/components/Breadcrumb/index.vue'
-import Hamburger from '@/components/Hamburger/index.vue'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { useAppStore } from '@/store/modules/app'
+import { DeviceType } from '@/store/modules/app'
+import { useUserStore } from '@/store/modules/user'
 
-@Component({
-  name: 'Navbar',
-  components: {
-    Breadcrumb,
-    Hamburger
-  }
-})
+const router = useRouter()
+const route = useRoute()
+const appStore = useAppStore()
+const userStore = useUserStore()
 
-export default class extends Vue {
-  get sidebar() {
-    return AppModule.sidebar
-  }
+const sidebar = computed(() => appStore.sidebar)
+const device = computed(() => appStore.device.toString())
+const name = computed(() => userStore.name)
 
-  get device() {
-    return AppModule.device.toString()
-  }
+const toggleSideBar = () => {
+  appStore.toggleSideBar(false)
+}
 
-  get name() {
-    return UserModule.name
-  }
-
-  private toggleSideBar() {
-    AppModule.ToggleSideBar(false)
-  }
-
-  private async logout() {
-    await UserModule.LogOut()
-    this.$router.push(`/login?redirect=${this.$route.fullPath}`)
-  }
+const logout = async () => {
+  await userStore.LogOut()
+  router.push(`/login?redirect=${route.fullPath}`)
 }
 </script>
 

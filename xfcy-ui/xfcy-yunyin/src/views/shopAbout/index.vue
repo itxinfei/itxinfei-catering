@@ -1,3 +1,9 @@
+<!--
+  作者：心飞为你飞
+  主页：https://gitee.com/itxinfei
+  仓库：https://gitee.com/itxinfei/xfcy
+  描述：店铺概况页（class component 迁 script setup + Pinia store）
+-->
 <template>
   <div class="dashboard-container">
     <div class="container">
@@ -6,22 +12,14 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-import { UserModule } from '@/store/modules/user'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useUserStore } from '@/store/modules/user'
 
-@Component({
-  name: 'shopAbout'
-})
-export default class extends Vue {
-  get name() {
-    return UserModule.name
-  }
+const userStore = useUserStore()
 
-  get roles() {
-    return UserModule.roles
-  }
-}
+const name = computed(() => userStore.name)
+const roles = computed(() => userStore.roles)
 </script>
 
 <style lang="scss" scoped>

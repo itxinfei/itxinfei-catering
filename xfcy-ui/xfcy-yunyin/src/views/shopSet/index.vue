@@ -2,53 +2,58 @@
   <div class="addBrand-container">
     <HeadLable :title="'门店设置'" />
     <div class="container">
-      <el-form :model="ruleForm" ref="ruleForm" :inline="true" label-width="180px" class="demo-ruleForm">
-<!--        <div>-->
-<!--          <el-form-item label="结算模式:" prop="name">-->
-<!--            <el-radio-group v-model="ruleForm.resource">-->
-<!--              <el-radio label="先就餐后结账"></el-radio>-->
-<!--              <el-radio label="先结账后就餐"></el-radio>-->
-<!--            </el-radio-group>-->
-<!--          </el-form-item>-->
-<!--          <el-form-item label="结账后自动清台:" prop="name">-->
-<!--            <el-radio-group v-model="ruleForm.resource">-->
-<!--              <el-radio label="是"></el-radio>-->
-<!--              <el-radio label="否"></el-radio>-->
-<!--            </el-radio-group>-->
-<!--          </el-form-item>-->
-<!--        </div>-->
-<!--        <div>-->
-<!--          <el-form-item label="结算时间:" prop="time">-->
-<!--            <el-time-select v-model="ruleForm.time" size="mini" style="width: 120px" :picker-options="{start: '08:30', step: '00:15', end: '18:30'}" placeholder="选择时间" />-->
-<!--          </el-form-item>-->
-<!--          <el-form-item label="零头处理:" prop="name">-->
-<!--          <el-radio-group v-model="ruleForm.resource">-->
-<!--            <el-radio label="不处理"></el-radio>-->
-<!--            <el-radio label="抹零"></el-radio>-->
-<!--          </el-radio-group>-->
-<!--        </el-form-item>-->
-<!--        </div>-->
+      <el-form
+        ref="ruleFormRef"
+        :model="ruleForm"
+        :inline="true"
+        label-width="180px"
+        class="demo-ruleForm"
+      >
         <div class="describeBox">
           <el-form-item label="备注:">
-              <div class="describe">
-                  <div class="lab">
-                    <span v-for="(item, index) in ruleForm.remarks" :key="index" :class="{act:index == mak}" @click="actionHandle(index)">{{item.remarkName}}</span>
-                  </div>
-                  <div class="desBox">
-                    <div class="labCont">
-                      <span v-for="(item, index) in ruleForm.remarks[mak].remarkValue" :key="index"> {{item}} <i @click="desLable(index)">X</i></span>
-                    </div>
-                    <div class="inputBox">
-                      <el-input class="inputBut" v-model="desValue" width="100%" placeholder="请输入备注内容，不超过20字"></el-input>
-                      <div><span class="continue" @click="addDesLable">添加备注</span></div>
-                    </div>
-                  </div>
+            <div class="describe">
+              <div class="lab">
+                <span
+                  v-for="(item, index) in ruleForm.remarks"
+                  :key="index"
+                  :class="{ act: index == mak }"
+                  @click="actionHandle(index)"
+                >{{ item.remarkName }}</span>
               </div>
+              <div class="desBox">
+                <div class="labCont">
+                  <span
+                    v-for="(item, index) in currentRemarkValue"
+                    :key="index"
+                  > {{ item }} <i @click="desLable(Number(index))">X</i></span>
+                </div>
+                <div class="inputBox">
+                  <el-input
+                    v-model="desValue"
+                    class="inputBut"
+                    width="100%"
+                    placeholder="请输入备注内容，不超过20字"
+                  />
+                  <div>
+                    <span
+                      style="cursor: pointer"
+                      class="continue"
+                      @click="addDesLable"
+                    >添加备注</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </el-form-item>
         </div>
         <div class="subBox address">
           <el-form-item>
-            <el-button type="primary" @click="submitForm('ruleForm')">保存</el-button>
+            <el-button
+              type="primary"
+              @click="submitForm"
+            >
+              保存
+            </el-button>
           </el-form-item>
         </div>
       </el-form>
@@ -56,86 +61,90 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-import HeadLable from '@/components/HeadLable'
-import {getShopSetData, editShopSet} from '@/api/shopSet'
+<script setup lang="ts">
+import { reactive, ref, computed, onMounted } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { ElMessage } from 'element-plus'
+import HeadLable from '@/components/HeadLable/index.vue'
+import { getShopSetData, editShopSet } from '@/api/shopSet'
 
-
-@Component({
-  name: 'addShop',
-  components: {
-    HeadLable
-  }
+const ruleFormRef = ref<FormInstance>()
+const mak = ref(0)
+const desValue = ref('')
+const ruleForm = reactive({
+  remarks: [
+    {
+      remarkName: '退菜原因',
+      remarkValue: ['太难吃']
+    }
+  ] as any[]
 })
-export default class extends Vue {
-    private mak:number = 0
-    private desValue:string = ''
-    private ruleForm = {
-        // time: '8:00',
-        remarks: [{
-            remarkName: '退菜原因',
-            remarkValue: ['太难吃']
-        }]
-    }
 
-    // get rules() {
-    //     return {
-    //         time: [
-    //             { required: true, message: '请选择结算时间！', trigger: 'blur' }
-    //         ]
-    //     }
-    // }
+// 当前选中备注的值（原件直接下标访问，空数组时会崩，这里兜底）
+const currentRemarkValue = computed(() => {
+  const cur = ruleForm.remarks[mak.value]
+  return cur && cur.remarkValue ? cur.remarkValue : []
+})
 
-    created(){
-        this.init()
+const init = () => {
+  getShopSetData({}).then((res) => {
+    const { data } = res.data
+    if (data && data.remarks) {
+      ruleForm.remarks = data.remarks
+      if (mak.value >= ruleForm.remarks.length) {
+        mak.value = 0
+      }
     }
-
-    private init(){
-        getShopSetData().then( (res:any) => {
-            const { data } = res.data
-            this.ruleForm = data
-        }).catch( (err:any) => {
-            this.$message.error('获取初始化门店信息失败：' + err)
-        })
-    }
-    // 点击标签
-    actionHandle(ind:number){
-        this.mak = ind
-    }
-
-    // 添加备注标签
-    addDesLable(){
-        if (this.desValue) {
-            this.ruleForm.remarks[this.mak].desLable.push(this.desValue)
-            this.desValue = ''
-        }
-    }
-
-    //删除标签
-    desLable(ind:number){
-        console.log(ind,this.ruleForm.remarks[this.mak].desLable)
-        this.ruleForm.remarks[this.mak].desLable.splice(ind, 1)
-    }
-
-    private submitForm(formName:any) {
-      this.$refs[formName].validate((valid:any) => {
-        if (valid) {
-            editShopSet(this.ruleForm).then(res => {
-                this.$message.success('门店设置成功！')
-            }).catch(err => {
-                this.$message.error('请求出错了：' + err)
-            })
-        } else {
-          console.log('error submit!!')
-          return false
-        }
-      })
-    }
+  }).catch((err) => {
+    ElMessage.error('获取初始化门店信息失败：' + err)
+  })
 }
+
+// 点击标签
+const actionHandle = (ind: number) => {
+  mak.value = ind
+}
+
+// 添加备注标签
+const addDesLable = () => {
+  if (desValue.value) {
+    const cur = ruleForm.remarks[mak.value]
+    if (cur) {
+      cur.remarkValue.push(desValue.value)
+      desValue.value = ''
+    }
+  }
+}
+
+// 删除标签
+const desLable = (ind: number) => {
+  const cur = ruleForm.remarks[mak.value]
+  if (cur) {
+    cur.remarkValue.splice(ind, 1)
+  }
+}
+
+const submitForm = () => {
+  ruleFormRef.value?.validate((valid) => {
+    if (valid) {
+      editShopSet(ruleForm).then(() => {
+        ElMessage.success('门店设置成功！')
+      }).catch((err) => {
+        ElMessage.error('请求出错了：' + err)
+      })
+    } else {
+      console.log('error submit!!')
+          }
+  })
+}
+
+onMounted(() => {
+  init()
+})
 </script>
 <style lang="scss">
-  .addBrand-container{
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
+.addBrand-container{
     .avatar-uploader .el-upload {
       border: 1px dashed #d9d9d9;
       border-radius: 6px;
@@ -181,8 +190,10 @@ export default class extends Vue {
       }
     }
   }
+/* ds-allow-hardcode:end */
 </style>
 <style lang="scss" scoped>
+/* ds-allow-hardcode:start 2021 存量样式债（原 Vue2 迁移带入，非本页新增），token 化专项另清 */
   .addBrand {
     &-container {
       margin: 30px;
@@ -205,6 +216,7 @@ export default class extends Vue {
           padding-top: 50px;
           .lab{
             width: 120px;
+            min-height: 250px;
             span{
               display: inline-block;
               cursor: pointer;
@@ -265,4 +277,5 @@ export default class extends Vue {
       }
     }
   }
+/* ds-allow-hardcode:end */
 </style>
