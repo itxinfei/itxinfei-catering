@@ -15,10 +15,9 @@
     "types": ["vite/client"],
     "skipLibCheck": true,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
-      "@xfcy/ui": ["../packages/ui/src/index.ts"],
-      "@xfcy/ui/*": ["../packages/ui/src/*"]
+      "@xfcy/ui": ["../../packages/ui/src/index.ts"],
+      "@xfcy/ui/*": ["../../packages/ui/src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]

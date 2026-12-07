@@ -15,7 +15,6 @@
     "types": ["vite/client"],
     "skipLibCheck": true,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
       "@xfcy/api": ["../../packages/api/src/index.ts"],
       "@xfcy/api/*": ["../../packages/api/src/*"],
