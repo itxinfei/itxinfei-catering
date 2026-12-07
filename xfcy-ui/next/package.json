@@ -7,14 +7,10 @@
     "node": ">=24.16.0",
     "npm": ">=11.0.0"
   },
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
     "dev": "pnpm -r dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
   }
 }
