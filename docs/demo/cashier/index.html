@@ -7,82 +7,10 @@
 <meta name="description" content="心飞餐饮收银点餐台演示：开台点单、挂账、交班结算，数据为演示虚构。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../assets/demo.css">
-<style id="demo-login-gate-style">
-  .demo-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.14);-webkit-backdrop-filter:blur(2px) saturate(104%);backdrop-filter:blur(2px) saturate(104%);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .demo-gate.is-boot{background:#f5f7fb;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .demo-gate-card{width:100%;max-width:368px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 24px;box-shadow:0 24px 60px rgba(8,14,24,.30),0 2px 6px rgba(8,14,24,.10);box-sizing:border-box}
-  .demo-gate-brand{display:flex;align-items:center;gap:10px;color:var(--demo-brand);font-weight:700;font-size:15px}
-  .demo-gate-brand i{display:inline-flex;width:32px;height:32px;border-radius:9px;background:var(--demo-brand);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:11px;letter-spacing:.02em}
-  .demo-gate h1{margin:18px 0 6px;font-size:21px;line-height:1.32;color:#0f172a}
-  .demo-gate p{margin:0;color:#64748b;font-size:13px;line-height:1.7}
-  .demo-gate .field{display:block;margin-top:14px}
-  .demo-gate .field span{display:block;font-size:12px;color:#475569;margin-bottom:6px}
-  .demo-gate input{width:100%;box-sizing:border-box;height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:0 12px;font-size:15px;color:#0f172a;background:#fff}
-  .demo-gate input:focus{outline:2px solid var(--demo-brand);outline-offset:1px;border-color:var(--demo-brand)}
-  .demo-gate button{width:100%;height:44px;margin-top:18px;border:0;border-radius:9px;background:var(--demo-brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
-  .demo-gate button:active{transform:scale(.985)}
-  .demo-gate .err{min-height:18px;margin-top:8px;color:#dc2626;font-size:12px}
-  .demo-gate .note{margin-top:12px;color:#94a3b8;font-size:12px;line-height:1.7}
-
-  @media (max-width:480px){.demo-gate{padding:12px 12px 0;align-items:flex-end}.demo-gate-card{margin:0;max-height:calc(100vh - 24px);overflow-y:auto;padding:20px 18px 16px}}
-</style>
+<script src="../assets/gate/demo-gate.js" data-demo-project="xfcy" data-demo-title="心飞餐饮" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞"></script>
 </head>
 <body>
 <div id="app"></div>
 <script id="demo-data" type="application/json">{"mode":"admin","project":"xfcy","name":"心飞餐饮 · 收银台","glyph":"PAY","brand":"#E4572E","subtitle":"收银点餐 · 演示","module":"收银台","updated":"数据截至 12-02 13:20","menu":["收银台","桌台管理","交班结算"],"views":[{"title":"收银台","sub":"A1 号机 · 收银员 陈美玲 · 中班","kpis":[{"label":"本班次收款","value":"8,642","unit":"元","delta":"中班 11:00 起","tone":"up"},{"label":"本班次订单","value":"62","unit":"单"},{"label":"客单价","value":"139.4","unit":"元"},{"label":"挂单","value":"3","unit":"桌","delta":"待结账","tone":"warn"}],"chart":{"title":"近 7 日门店营业额","note":"单位：元","bars":[{"l":"周一","v":14260},{"l":"周二","v":15180},{"l":"周三","v":16350},{"l":"周四","v":14860},{"l":"周五","v":19420},{"l":"周六","v":21680},{"l":"周日","v":18640}]},"lines":{"title":"待结账桌台","note":"3 桌","items":[{"title":"A12 · 4 人 · 已上齐","meta":"5 道菜 · ¥186.00 · 开台 11:28","time":"52 分钟前"},{"title":"B06 · 6 人 · 待上 1 道","meta":"7 道菜 · ¥248.00 · 开台 11:12","time":"1 小时前"},{"title":"C02 · 2 人 · 已上齐","meta":"3 道菜 · ¥92.00 · 开台 11:46","time":"34 分钟前"}]},"table":{"title":"本班次流水","note":"最近 6 笔","cols":["单号","桌台/方式","金额","支付方式","时间","状态"],"rows":[["SK20261202062","A03 · 堂食","¥132.00","微信","13:18",{"t":"已结账","tone":"ok"}],["SK20261202061","自提","¥68.00","支付宝","13:12",{"t":"已结账","tone":"ok"}],["SK20261202060","B02 · 堂食","¥216.00","现金","13:06",{"t":"已结账","tone":"ok"}],["SK20261202059","外卖","¥92.00","微信","12:58",{"t":"已结账","tone":"ok"}],["SK20261202058","A12 · 堂食","¥186.00","—","12:46",{"t":"挂单中","tone":"warn"}],["SK20261202057","C02 · 堂食","¥92.00","—","12:40",{"t":"挂单中","tone":"warn"}]]}},{"title":"桌台管理","sub":"32 张桌台 · 用餐中 12 · 空闲 8","kpis":[{"label":"空闲","value":"8","unit":"桌"},{"label":"用餐中","value":"12","unit":"桌","delta":"翻台率 2.1","tone":"up"},{"label":"待清台","value":"4","unit":"桌"},{"label":"已预订","value":"6","unit":"桌","delta":"今晚 18:00 起","tone":"warn"}],"table":{"title":"桌台状态","note":"按区域分组","cols":["桌台","区域","人数","开台时间","消费金额","状态"],"rows":[["A12","A 区","4","11:28","¥186.00",{"t":"待结账","tone":"warn"}],["B06","B 区","6","11:12","¥248.00",{"t":"待结账","tone":"warn"}],["C02","C 区","2","11:46","¥92.00",{"t":"待结账","tone":"warn"}],["A03","A 区","2","—","—",{"t":"空闲","tone":"mute"}],["B02","B 区","4","12:10","¥216.00",{"t":"用餐中","tone":"ok"}],["C05","C 区","8","—","—",{"t":"已预订 18:00","tone":"brand"}]]}},{"title":"交班结算","sub":"中班 11:00–14:00 · 3 人值班","kpis":[{"label":"现金","value":"1,280","unit":"元","delta":"12 笔","tone":"up"},{"label":"扫码收款","value":"6,920","unit":"元","delta":"46 笔","tone":"up"},{"label":"优惠合计","value":"442","unit":"元","delta":"会员券 18 张"},{"label":"应缴现金","value":"1,280","unit":"元","delta":"已对账一致","tone":"ok"}],"table":{"title":"支付方式汇总","note":"本班次","cols":["支付方式","笔数","金额","占比","备注"],"rows":[["微信支付","31","¥4,760","55.1%","含小程序自提"],["支付宝","15","¥2,160","25.0%","—"],["现金","12","¥1,280","14.8%","需缴款"],["会员储值","4","¥442","5.1%","扣券后"],["挂账","3","¥526","—","待次日结"]]}}]}</script>
-<div class="demo-gate is-boot" id="demo-login-gate" style="--demo-brand:#E4572E">
-  <div class="demo-gate-card">
-    <div class="demo-gate-brand"><i>PAY</i>心飞餐饮 · 收银台 · 收银点餐台</div>
-    <h1>登录演示环境</h1>
-    <p>演示站需要先登录，账号密码已预填，直接点「立即登录」进入。</p>
-    <label class="field"><span>账号</span><input id="demo-gate-user" value="admin" autocomplete="username"></label>
-    <label class="field"><span>密码</span><input id="demo-gate-pass" type="password" value="123456" autocomplete="current-password"></label>
-    <button id="demo-gate-btn" type="button">立即登录</button>
-    <div class="err" id="demo-gate-err"></div>
-    <p class="note">演示环境 · 心飞软件；数据全部本地虚构，不写入任何后端。</p>
-  </div>
-</div>
-<script>
-(function () {
-  var KEY = 'xfcy:cashier:authed';
-  var gate = document.getElementById('demo-login-gate');
-  function load() {
-    if (document.getElementById('demo-app-js')) return;
-    var s = document.createElement('script');
-    s.id = 'demo-app-js';
-    s.src = '../assets/demo.js';
-    document.body.appendChild(s);
-  }
-  function login() {
-    var u = document.getElementById('demo-gate-user').value.trim();
-    var p = document.getElementById('demo-gate-pass').value;
-    if (u === 'admin' && p === '123456') {
-      sessionStorage.setItem(KEY, '1');
-      gate.style.display = 'none';
-      load();
-      return;
-    }
-    document.getElementById('demo-gate-err').textContent = '账号或密码不对，演示账号 admin / 123456';
-  }
-  document.getElementById('demo-gate-btn').addEventListener('click', login);
-  gate.addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
-  load();
-  if (sessionStorage.getItem(KEY) === '1') { gate.style.display = 'none'; }
-})();
-</script>
-<script>
-(function () {
-  var gate = document.getElementById('demo-login-gate');
-  if (!gate) return;
-  var start = Date.now();
-  var timer = setInterval(function () {
-    var app = document.getElementById('app');
-    if ((app && app.childElementCount > 0) || Date.now() - start > 4000) {
-      clearInterval(timer);
-      gate.classList.remove('is-boot');
-    }
-  }, 60);
-})();
-</script>
-
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
 </body></html>

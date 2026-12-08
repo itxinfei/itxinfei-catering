@@ -7,82 +7,10 @@
 <meta name="description" content="心飞餐饮运营中心演示：企业准入、门店管理、服务监控，数据为演示虚构。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../assets/demo.css">
-<style id="demo-login-gate-style">
-  .demo-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.14);-webkit-backdrop-filter:blur(2px) saturate(104%);backdrop-filter:blur(2px) saturate(104%);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .demo-gate.is-boot{background:#f5f7fb;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .demo-gate-card{width:100%;max-width:368px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 24px;box-shadow:0 24px 60px rgba(8,14,24,.30),0 2px 6px rgba(8,14,24,.10);box-sizing:border-box}
-  .demo-gate-brand{display:flex;align-items:center;gap:10px;color:var(--demo-brand);font-weight:700;font-size:15px}
-  .demo-gate-brand i{display:inline-flex;width:32px;height:32px;border-radius:9px;background:var(--demo-brand);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:11px;letter-spacing:.02em}
-  .demo-gate h1{margin:18px 0 6px;font-size:21px;line-height:1.32;color:#0f172a}
-  .demo-gate p{margin:0;color:#64748b;font-size:13px;line-height:1.7}
-  .demo-gate .field{display:block;margin-top:14px}
-  .demo-gate .field span{display:block;font-size:12px;color:#475569;margin-bottom:6px}
-  .demo-gate input{width:100%;box-sizing:border-box;height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:0 12px;font-size:15px;color:#0f172a;background:#fff}
-  .demo-gate input:focus{outline:2px solid var(--demo-brand);outline-offset:1px;border-color:var(--demo-brand)}
-  .demo-gate button{width:100%;height:44px;margin-top:18px;border:0;border-radius:9px;background:var(--demo-brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
-  .demo-gate button:active{transform:scale(.985)}
-  .demo-gate .err{min-height:18px;margin-top:8px;color:#dc2626;font-size:12px}
-  .demo-gate .note{margin-top:12px;color:#94a3b8;font-size:12px;line-height:1.7}
-
-  @media (max-width:480px){.demo-gate{padding:12px 12px 0;align-items:flex-end}.demo-gate-card{margin:0;max-height:calc(100vh - 24px);overflow-y:auto;padding:20px 18px 16px}}
-</style>
+<script src="../assets/gate/demo-gate.js" data-demo-project="xfcy" data-demo-title="心飞餐饮" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞"></script>
 </head>
 <body>
 <div id="app"></div>
 <script id="demo-data" type="application/json">{"mode":"admin","project":"xfcy","name":"心飞餐饮","glyph":"CY","brand":"#E4572E","subtitle":"平台运营 · 演示","module":"运营中心","updated":"数据截至 12-02 12:00","menu":["工作台","企业账号","门店管理","服务监控"],"views":[{"title":"工作台","sub":"平台侧总览 · 12 个在服租户","kpis":[{"label":"入驻企业","value":"128","unit":"家","delta":"本月 +12 家","tone":"up"},{"label":"在营门店","value":"356","unit":"家","delta":"本月 +8 家","tone":"up"},{"label":"今日订单","value":"4,286","unit":"单","delta":"较昨日 +6.2%","tone":"up"},{"label":"平台 GMV","value":"38.6","unit":"万元","delta":"较昨日 +9.4%","tone":"up"}],"chart":{"title":"近 7 日平台订单量","note":"单位：单","bars":[{"l":"周一","v":3412},{"l":"周二","v":3685},{"l":"周三","v":3920},{"l":"周四","v":3744},{"l":"周五","v":4128},{"l":"周六","v":4560},{"l":"周日","v":4286}]},"lines":{"title":"待处理事项","note":"4 类","items":[{"title":"新企业入驻待审核","meta":"杭州「小满食堂」· 证照 3 份已传","time":"6 分钟前"},{"title":"套餐到期提醒","meta":"望京店 · 试用到期 2026-11-29","time":"22 分钟前"},{"title":"商户投诉工单","meta":"出餐超时投诉 · 工单 #8842","time":"48 分钟前"},{"title":"服务告警","meta":"订单服务 P99 升至 68ms（阈值 80ms）","time":"1 小时前"}]},"table":{"title":"今日新增企业 / 门店","note":"最近 6 条","cols":["企业编码","企业名称","联系人","门店数","套餐","状态"],"rows":[["88010031","小满食堂（滨江店）","徐一鸣","1","标准版",{"t":"待审核","tone":"warn"}],["88010030","青禾轻食","陈楚","2","基础版",{"t":"已开通","tone":"ok"}],["88010029","老城根火锅（二店）","孙浩","1","旗舰版",{"t":"已开通","tone":"ok"}],["88010028","晨光包子铺","李庚","1","基础版",{"t":"已开通","tone":"ok"}],["88010027","蓝湾咖啡（国贸）","吴斌","1","标准版",{"t":"已开通","tone":"ok"}],["88010026","川香居","周婷","1","基础版",{"t":"已停用","tone":"mute"}]]}},{"title":"企业账号","sub":"共 128 家 · 正式 96 · 试用 21 · 禁用 11","kpis":[{"label":"正式企业","value":"96","unit":"家","delta":"占 75%"},{"label":"试用企业","value":"21","unit":"家","delta":"7 家 7 天内到期","tone":"down"},{"label":"禁用企业","value":"11","unit":"家"},{"label":"本月新增","value":"12","unit":"家","delta":"环比 +20%","tone":"up"}],"table":{"title":"企业账号列表","note":"按创建时间倒序","cols":["企业编码","企业名称","联系人","门店数","状态","有效期"],"rows":[["88010023","心飞餐饮（国贸店）","李国栋","3",{"t":"正式","tone":"ok"},"2027-06-30"],["88010024","心飞餐饮（望京店）","赵敏","1",{"t":"试用","tone":"warn"},"2026-11-29"],["88010025","老城根火锅","孙浩","2",{"t":"正式","tone":"ok"},"2027-01-15"],["88010026","川香居","周婷","1",{"t":"禁用","tone":"mute"},"2026-05-20"],["88010027","蓝湾咖啡","吴斌","4",{"t":"正式","tone":"ok"},"2027-03-01"],["88010028","晨光包子铺","李庚","1",{"t":"正式","tone":"ok"},"2027-05-12"],["88010029","青禾轻食","陈楚","2",{"t":"试用","tone":"warn"},"2026-12-18"]]}},{"title":"门店管理","sub":"共 356 家门店 · 覆盖 23 个城市","kpis":[{"label":"营业中","value":"312","unit":"家"},{"label":"暂停营业","value":"24","unit":"家","delta":"装修 12 / 歇业 12"},{"label":"待上线","value":"20","unit":"家"},{"label":"今日新开","value":"3","unit":"家","delta":"杭州 2 · 武汉 1","tone":"up"}],"table":{"title":"门店列表","note":"按营收排序","cols":["门店","所属企业","城市","今日订单","今日营收","状态"],"rows":[["国贸店","心飞餐饮","北京","186","¥18,640",{"t":"营业中","tone":"ok"}],["万达店","心飞餐饮","北京","128","¥12,860",{"t":"营业中","tone":"ok"}],["望京店","心飞餐饮","北京","96","¥9,280",{"t":"营业中","tone":"ok"}],["老城根（钟楼店）","老城根火锅","西安","142","¥16,200",{"t":"营业中","tone":"ok"}],["蓝湾咖啡（国贸）","蓝湾咖啡","北京","58","¥4,120",{"t":"营业中","tone":"ok"}],["川香居（春熙路）","川香居","成都","—","—",{"t":"装修中","tone":"warn"}]]}},{"title":"服务监控","sub":"8 个服务节点 · 今日 1 条告警","kpis":[{"label":"网关 P99","value":"42","unit":"ms","delta":"阈值 80ms","tone":"up"},{"label":"订单服务可用率","value":"99.98","unit":"%","delta":"近 30 天"},{"label":"消息积压","value":"0","unit":"条"},{"label":"今日告警","value":"1","unit":"条","delta":"已恢复","tone":"down"}],"table":{"title":"服务节点状态","note":"采集间隔 30s","cols":["服务","实例","QPS","P99","错误率","状态"],"rows":[["网关","2","1,860","42ms","0.02%",{"t":"正常","tone":"ok"}],["订单服务","3","620","31ms","0.00%",{"t":"正常","tone":"ok"}],["菜品服务","2","480","26ms","0.00%",{"t":"正常","tone":"ok"}],["收银服务","2","512","35ms","0.01%",{"t":"正常","tone":"ok"}],["消息队列","3","2,140","8ms","0.00%",{"t":"正常","tone":"ok"}],["报表服务","1","96","124ms","0.04%",{"t":"降级","tone":"warn"}]]}}]}</script>
-<div class="demo-gate is-boot" id="demo-login-gate" style="--demo-brand:#E4572E">
-  <div class="demo-gate-card">
-    <div class="demo-gate-brand"><i>CY</i>心飞餐饮 · 运营中心</div>
-    <h1>登录演示环境</h1>
-    <p>演示站需要先登录，账号密码已预填，直接点「立即登录」进入。</p>
-    <label class="field"><span>账号</span><input id="demo-gate-user" value="admin" autocomplete="username"></label>
-    <label class="field"><span>密码</span><input id="demo-gate-pass" type="password" value="123456" autocomplete="current-password"></label>
-    <button id="demo-gate-btn" type="button">立即登录</button>
-    <div class="err" id="demo-gate-err"></div>
-    <p class="note">演示环境 · 心飞软件；数据全部本地虚构，不写入任何后端。</p>
-  </div>
-</div>
-<script>
-(function () {
-  var KEY = 'xfcy:admin:authed';
-  var gate = document.getElementById('demo-login-gate');
-  function load() {
-    if (document.getElementById('demo-app-js')) return;
-    var s = document.createElement('script');
-    s.id = 'demo-app-js';
-    s.src = '../assets/demo.js';
-    document.body.appendChild(s);
-  }
-  function login() {
-    var u = document.getElementById('demo-gate-user').value.trim();
-    var p = document.getElementById('demo-gate-pass').value;
-    if (u === 'admin' && p === '123456') {
-      sessionStorage.setItem(KEY, '1');
-      gate.style.display = 'none';
-      load();
-      return;
-    }
-    document.getElementById('demo-gate-err').textContent = '账号或密码不对，演示账号 admin / 123456';
-  }
-  document.getElementById('demo-gate-btn').addEventListener('click', login);
-  gate.addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
-  load();
-  if (sessionStorage.getItem(KEY) === '1') { gate.style.display = 'none'; }
-})();
-</script>
-<script>
-(function () {
-  var gate = document.getElementById('demo-login-gate');
-  if (!gate) return;
-  var start = Date.now();
-  var timer = setInterval(function () {
-    var app = document.getElementById('app');
-    if ((app && app.childElementCount > 0) || Date.now() - start > 4000) {
-      clearInterval(timer);
-      gate.classList.remove('is-boot');
-    }
-  }, 60);
-})();
-</script>
-
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
 </body></html>
