@@ -8,8 +8,9 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../assets/demo.css">
 <style id="demo-login-gate-style">
-  .demo-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:#f5f7fb;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .demo-gate-card{width:100%;max-width:368px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 24px;box-shadow:0 18px 44px -30px rgba(15,23,42,.35);box-sizing:border-box}
+  .demo-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.14);-webkit-backdrop-filter:blur(2px) saturate(104%);backdrop-filter:blur(2px) saturate(104%);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .demo-gate.is-boot{background:#f5f7fb;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .demo-gate-card{width:100%;max-width:368px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 24px;box-shadow:0 24px 60px rgba(8,14,24,.30),0 2px 6px rgba(8,14,24,.10);box-sizing:border-box}
   .demo-gate-brand{display:flex;align-items:center;gap:10px;color:var(--demo-brand);font-weight:700;font-size:15px}
   .demo-gate-brand i{display:inline-flex;width:32px;height:32px;border-radius:9px;background:var(--demo-brand);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:11px;letter-spacing:.02em}
   .demo-gate h1{margin:18px 0 6px;font-size:21px;line-height:1.32;color:#0f172a}
@@ -22,12 +23,14 @@
   .demo-gate button:active{transform:scale(.985)}
   .demo-gate .err{min-height:18px;margin-top:8px;color:#dc2626;font-size:12px}
   .demo-gate .note{margin-top:12px;color:#94a3b8;font-size:12px;line-height:1.7}
+
+  @media (max-width:480px){.demo-gate{padding:12px 12px 0;align-items:flex-end}.demo-gate-card{margin:0;max-height:calc(100vh - 24px);overflow-y:auto;padding:20px 18px 16px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script id="demo-data" type="application/json">{"mode":"admin","project":"xfcy","name":"心飞餐饮 · 门店管家","glyph":"SHOP","brand":"#E4572E","subtitle":"门店管理 · 演示","module":"门店管家","updated":"数据截至 12-02 11:40","menu":["营业概览","菜品管理","订单核销","员工排班"],"views":[{"title":"营业概览","sub":"国贸店 · 营业中 · 早班 09:00–17:00","kpis":[{"label":"今日营业额","value":"18,640","unit":"元","delta":"较昨日 +12.4%","tone":"up"},{"label":"今日订单","value":"186","unit":"单","delta":"较昨日 +8 单","tone":"up"},{"label":"客单价","value":"100.2","unit":"元","delta":"较上周 -2.1%","tone":"down"},{"label":"库存预警","value":"5","unit":"个","delta":"需补货","tone":"down"}],"chart":{"title":"近 7 日营业额","note":"单位：元","bars":[{"l":"周一","v":14260},{"l":"周二","v":15180},{"l":"周三","v":16350},{"l":"周四","v":14860},{"l":"周五","v":19420},{"l":"周六","v":21680},{"l":"周日","v":18640}]},"lines":{"title":"待处理事项","note":"4 类","items":[{"title":"新订单待接单","meta":"堂食 · A12 / 自提 · 2 单","time":"2 分钟前"},{"title":"退款申请待审核","meta":"订单 WX20261202008 · ¥68.00","time":"8 分钟前"},{"title":"菜品库存预警","meta":"毛血旺、酸菜鱼 低于安全库存","time":"26 分钟前"},{"title":"评价待回复","meta":"3 条差评 · 1 条投诉","time":"1 小时前"}]},"table":{"title":"实时订单","note":"最近 6 笔","cols":["订单号","下单时间","客户","就餐方式","金额","状态"],"rows":[["WX20261202016","11:42","王女士","堂食 · A12","¥186.00",{"t":"制作中","tone":"warn"}],["WX20261202015","11:38","李先生","自提","¥68.00",{"t":"待取餐","tone":"brand"}],["WX20261202014","11:31","张先生","外卖 · 配送中","¥92.00",{"t":"已出餐","tone":"ok"}],["WX20261202013","11:26","陈女士","堂食 · B06","¥248.00",{"t":"已结账","tone":"ok"}],["WX20261202012","11:20","刘先生","外卖 · 待接单","¥56.00",{"t":"待接单","tone":"warn"}],["WX20261202011","11:12","赵女士","堂食 · A03","¥132.00",{"t":"已结账","tone":"ok"}]]}},{"title":"菜品管理","sub":"共 96 个在售菜品 · 8 个分类","kpis":[{"label":"在售菜品","value":"96","unit":"个"},{"label":"库存预警","value":"5","unit":"个","delta":"需补货","tone":"down"},{"label":"今日沽清","value":"2","unit":"个"},{"label":"分类","value":"8","unit":"个"}],"table":{"title":"菜品列表","note":"按今日销量排序","cols":["菜品","分类","价格","库存","今日销量","状态"],"rows":[["宫保鸡丁","热菜","¥38.00","26 份","42",{"t":"在售","tone":"ok"}],["水煮鱼","热菜","¥68.00","12 份","36",{"t":"在售","tone":"ok"}],["毛血旺","热菜","¥58.00","4 份","31",{"t":"库存预警","tone":"warn"}],["酸菜鱼","热菜","¥62.00","3 份","28",{"t":"库存预警","tone":"warn"}],["蛋炒饭","主食","¥24.00","40 份","26",{"t":"在售","tone":"ok"}],["手工水饺","主食","¥26.00","—","18",{"t":"今日沽清","tone":"mute"}]]}},{"title":"订单核销","sub":"今日券核销 112 张 · 待核销 7 张","kpis":[{"label":"待核销","value":"7","unit":"张"},{"label":"已核销","value":"112","unit":"张","delta":"核销率 93.3%","tone":"up"},{"label":"退款处理","value":"2","unit":"张"},{"label":"超时未核","value":"1","unit":"张","delta":"超 24h","tone":"down"}],"table":{"title":"核销记录","note":"最近 6 条","cols":["券码","套餐","客户","核销时间","门店","状态"],"rows":[["Q4321 8890","双人套餐 · ¥168","王女士","今天 11:26","国贸店",{"t":"已核销","tone":"ok"}],["Q4321 8877","四人套餐 · ¥298","李先生","今天 10:58","国贸店",{"t":"已核销","tone":"ok"}],["Q4321 8862","代金券 · ¥50","张先生","今天 10:41","国贸店",{"t":"已核销","tone":"ok"}],["Q4321 8851","双人套餐 · ¥168","陈女士","今天 10:12","国贸店",{"t":"已核销","tone":"ok"}],["Q4321 8840","生日免单券","刘先生","—","国贸店",{"t":"待核销","tone":"warn"}],["Q4321 8832","代金券 · ¥30","赵女士","昨天 19:20","国贸店",{"t":"已退款","tone":"mute"}]]}},{"title":"员工排班","sub":"在岗 18 人 · 今日 24 个班次","kpis":[{"label":"在岗人数","value":"18","unit":"人"},{"label":"今日排班","value":"24","unit":"班"},{"label":"请假","value":"2","unit":"人","delta":"已替班 2","tone":"down"},{"label":"缺岗","value":"1","unit":"人","delta":"晚班 · 后厨","tone":"down"}],"table":{"title":"班次表","note":"今日 · 按班次时间","cols":["员工","岗位","班次","时段","状态","备注"],"rows":[["李国栋","店长","早班","09:00–17:00",{"t":"在岗","tone":"ok"},"—"],["王秀英","服务员","早班","09:30–17:30",{"t":"在岗","tone":"ok"},"A 区"],["刘建国","厨师","早班","09:00–17:00",{"t":"在岗","tone":"ok"},"热菜"],["陈美玲","收银","中班","11:00–19:00",{"t":"在岗","tone":"ok"},"前台"],["周桂芳","服务员","晚班","16:00–24:00",{"t":"待上岗","tone":"warn"},"B 区"],["孙小燕","洗碗","晚班","16:00–24:00",{"t":"缺岗","tone":"down"},"已通知替班"]]}}]}</script>
-<div class="demo-gate" id="demo-login-gate" style="--demo-brand:#E4572E">
+<div class="demo-gate is-boot" id="demo-login-gate" style="--demo-brand:#E4572E">
   <div class="demo-gate-card">
     <div class="demo-gate-brand"><i>SHOP</i>心飞餐饮 · 门店管家 · 门店管家</div>
     <h1>登录演示环境</h1>
@@ -63,8 +66,23 @@
   }
   document.getElementById('demo-gate-btn').addEventListener('click', login);
   gate.addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
-  if (sessionStorage.getItem(KEY) === '1') { gate.style.display = 'none'; load(); }
+  load();
+  if (sessionStorage.getItem(KEY) === '1') { gate.style.display = 'none'; }
 })();
 </script>
-</body>
-</html>
+<script>
+(function () {
+  var gate = document.getElementById('demo-login-gate');
+  if (!gate) return;
+  var start = Date.now();
+  var timer = setInterval(function () {
+    var app = document.getElementById('app');
+    if ((app && app.childElementCount > 0) || Date.now() - start > 4000) {
+      clearInterval(timer);
+      gate.classList.remove('is-boot');
+    }
+  }, 60);
+})();
+</script>
+
+</body></html>
