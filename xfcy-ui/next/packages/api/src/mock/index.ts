@@ -150,12 +150,14 @@ const bEndRoutes: MockRoute[] = [
   {
     method: 'POST',
     pattern: /^\/staff\/login$/,
-    handler: ({ params }) => {
-      if (!params.loginName || !params.password) {
+    // 真实后端走 body 传参（见 api/modules/auth.ts loginStaff），mock 需合并 body 与 query
+    handler: ({ params, body }) => {
+      const p = { ...((body as Record<string, unknown> | null) ?? {}), ...params }
+      if (!p.loginName || !p.password) {
         return { status: 500, desc: '登录参数不完整' }
       }
       return ok(
-        { staffId: 'staff-demo', staffName: String(params.loginName), status: 1 },
+        { staffId: 'staff-demo', staffName: String(p.loginName), status: 1 },
         MOCK_TOKEN,
       )
     },

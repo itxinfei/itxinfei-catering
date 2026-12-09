@@ -11,6 +11,8 @@ export default defineConfig(({ mode }) => {
   const proxyTarget = env.VITE_API_PROXY_TARGET ?? 'http://127.0.0.1:8080'
 
   return {
+    // 演示构建走子路径（.env.demo 的 VITE_BASE）；常规构建回落 '/'，真实部署不受影响
+    base: env.VITE_BASE || '/',
     plugins: [vue()],
     resolve: {
       alias: [

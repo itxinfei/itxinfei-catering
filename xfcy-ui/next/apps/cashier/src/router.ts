@@ -1,10 +1,11 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
 import { createAuthGuard } from '@xfcy/auth'
 import PosLayout from './layouts/PosLayout.vue'
 import { useUserStore } from './stores/user'
 
 export const router = createRouter({
-  history: createWebHistory(),
+  // 演示构建（.env.demo）走 hash，避免静态托管没有 SPA fallback 时刷新 404
+  history: import.meta.env.VITE_HASH_ROUTER === 'true' ? createWebHashHistory() : createWebHistory(),
   routes: [
     {
       path: '/login',
