@@ -18,7 +18,8 @@ export interface MockMicroappStore {
 }
 
 export interface MockMicroappCategory {
-  id: string
+  /** 与契约 MicroappCategoryRow 对齐（MenuController 返回 categoryId） */
+  categoryId: string
   name: string
   type?: number
 }
@@ -54,12 +55,12 @@ export const mockMicroappStore: MockMicroappStore = {
 
 /* ---------------- 分类（示意） ---------------- */
 export const mockMicroappCategories: MockMicroappCategory[] = [
-  { id: 'c1', name: '招牌推荐', type: 1 },
-  { id: 'c2', name: '热菜', type: 1 },
-  { id: 'c3', name: '凉菜', type: 1 },
-  { id: 'c4', name: '主食', type: 1 },
-  { id: 'c5', name: '饮品', type: 1 },
-  { id: 'c6', name: '套餐', type: 2 },
+  { categoryId: 'c1', name: '招牌推荐', type: 1 },
+  { categoryId: 'c2', name: '热菜', type: 1 },
+  { categoryId: 'c3', name: '凉菜', type: 1 },
+  { categoryId: 'c4', name: '主食', type: 1 },
+  { categoryId: 'c5', name: '饮品', type: 1 },
+  { categoryId: 'c6', name: '套餐', type: 2 },
 ]
 
 /* ---------------- 菜品（示意，价格单位：分） ---------------- */

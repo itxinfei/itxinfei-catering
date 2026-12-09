@@ -15,11 +15,11 @@ import './index.scss'
 export default function Menu() {
   const mockMode = useMockData()
   const [keyword, setKeyword] = useState('')
-  const [activeCat, setActiveCat] = useState(mockMicroappCategories[0].id)
+  const [activeCat, setActiveCat] = useState(mockMicroappCategories[0].categoryId)
   const [anchor, setAnchor] = useState('')
   const [store, setStore] = useState<StoreInfo>(mockMicroappStore)
   const [categories, setCategories] = useState<Category[]>(() =>
-    mockMode ? mockMicroappCategories.map((c) => ({ id: c.id, name: c.name })) : [],
+    mockMode ? mockMicroappCategories.map((c) => ({ id: c.categoryId, name: c.name })) : [],
   )
   const [dishes, setDishes] = useState<Dish[]>(mockMode ? mockMicroappDishes : [])
   const [searchResults, setSearchResults] = useState<Dish[] | null>(null)

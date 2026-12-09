@@ -57,7 +57,8 @@ export default defineConfig(async (merge, { command, mode }) => {
       compile: {
         include: [apiSrcDir],
       },
-      publicPath: '/',
+      // 演示站部署在子路径：demo 模式固定 /xfcy/demo/miniapp/，可用 DEMO_BASE 覆盖
+      publicPath: process.env.DEMO_BASE || (mode === 'demo' ? '/xfcy/demo/miniapp/' : '/'),
       staticDirectory: 'static',
       esnextModules: [],
       devServer: {
