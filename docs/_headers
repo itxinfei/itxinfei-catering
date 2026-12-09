@@ -97,3 +97,12 @@
 /demo/assets/gate/*.jpg
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
+
+# 扫码点餐端（Taro）产物文件名不带内容哈希（app.js / app.css / js/689.js），禁止长缓存，
+# 否则发版后浏览器一年内读旧包
+/xfcy/demo/miniapp/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/demo/miniapp/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
