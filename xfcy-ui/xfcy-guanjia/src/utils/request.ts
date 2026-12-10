@@ -9,7 +9,7 @@ import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/store'
 
 const service = axios.create({
-  baseURL: 'http://canzg-wsl.itheima.net:8081/',
+  baseURL: '',
   timeout: 5000
 })
 

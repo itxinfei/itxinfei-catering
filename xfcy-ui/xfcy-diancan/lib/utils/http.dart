@@ -13,9 +13,9 @@ import 'package:chanzhanggui_syd/utils/authentication.dart';
  import 'package:chanzhanggui_syd/widgets/loading_dialog.dart' show Loading;
 
 //'https://mock.boxuegu.com/mock/875';
-//'http://canzg-wsl.itheima.net:8082';
+//'';
 
-const String SERVICE_API_BASEURL = 'http://canzg-wsl.itheima.net:8082';
+const String SERVICE_API_BASEURL = '';
 
 /// storage api 地址
 const String STORAGE_KEY_APIURL = 'ApiUrl';
