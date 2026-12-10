@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/status-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E4%B8%AD-brightgreen.svg" alt="status">
   <img src="https://img.shields.io/badge/type-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91-lightgrey.svg" alt="type">
   <img src="https://img.shields.io/badge/release-v3.0.0-C2410C.svg" alt="release">
-  <a href="https://github.com/itxinfei/xfcy"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fxfcy-181717.svg?logo=github&logoColor=white" alt="github"></a>
+  <a href="https://github.com/itxinfei/itxinfei-catering"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fxfcy-181717.svg?logo=github&logoColor=white" alt="github"></a>
   <a href="https://itxinfei.github.io/xfcy/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E5%AE%98%E7%BD%91-itxinfei.github.io%2Fxfcy-C2410C.svg" alt="site"></a>
   <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
   <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
@@ -184,7 +184,7 @@ QQ 群 661543188 ｜ 邮箱 747011882@qq.com
 
 ---
 
-仓库：[gitee.com/itxinfei/xfcy](https://gitee.com/itxinfei/xfcy)　·　[github.com/itxinfei/xfcy](https://github.com/itxinfei/xfcy)<br>
+仓库：[gitee.com/itxinfei/xfcy](https://gitee.com/itxinfei/xfcy)　·　[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)<br>
 官网：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)　·　[itxinfei-xfcy.pages.dev/xfcy](https://itxinfei-xfcy.pages.dev/xfcy/)
 
 ## 联系
