@@ -1,5 +1,5 @@
 {
-  "name": "microapp",
+  "name": "@itxinfei/microapp",
   "version": "0.1.0",
   "private": true,
   "description": "心飞餐饮 C 端点餐（Taro 4 + React 18 + TypeScript，微信小程序 / H5）",
