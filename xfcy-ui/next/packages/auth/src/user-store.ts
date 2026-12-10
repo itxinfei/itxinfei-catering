@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { auth, getToken, isMockMode } from '@xfcy/api'
+import { auth, getToken, isMockMode } from '@itxinfei/api'
 
 /** 登录身份类型：决定调用哪套登录契约 */
 export type UserKind = 'manager' | 'operator' | 'cashier'
@@ -15,7 +15,7 @@ export type UserProfile = {
 }
 
 /**
- * 三端统一用户 store 工厂：登录统一走 @xfcy/api auth。
+ * 三端统一用户 store 工厂：登录统一走 @itxinfei/api auth。
  * - mock 模式（VITE_USE_MOCK=1，默认）：保持演示行为，不校验账号密码；
  * - real 模式：按 kind 调用门店经理 / 运营人员 / 门店员工登录契约。
  *
@@ -31,7 +31,7 @@ export function createUserStore(kind: UserKind, defaults: UserProfile) {
     const avatarText = computed(() => profile.value.name.slice(0, 1))
 
     async function login(username: string, password: string, shopId?: string) {
-      // mock / real 均由 @xfcy/api 内部按模式分流；token 统一由 api 层签发并落存储，
+      // mock / real 均由 @itxinfei/api 内部按模式分流；token 统一由 api 层签发并落存储，
       // 前端不再自行拼接演示 token（避免多处明文凭据生成逻辑）。
       if (kind === 'manager') {
         const result = await auth.loginManager({

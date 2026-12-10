@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
-import { XfLoginPage } from '@xfcy/ui'
-import { isMockMode } from '@xfcy/api'
+import { XfLoginPage } from '@itxinfei/ui'
+import { isMockMode } from '@itxinfei/api'
 import { useShopStore } from '../stores/shop'
 import { useUserStore } from '../stores/user'
 

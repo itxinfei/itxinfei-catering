@@ -16,9 +16,9 @@ import {
   remainLabel,
   toneOf,
   useToast,
-} from '@xfcy/ui'
-import { dish, soldout } from '@xfcy/api'
-import type { SellCalculation } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { dish, soldout } from '@itxinfei/api'
+import type { SellCalculation } from '@itxinfei/api'
 
 const PAGE_SIZE = 10
 

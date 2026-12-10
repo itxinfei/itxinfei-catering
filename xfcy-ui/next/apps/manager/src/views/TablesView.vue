@@ -14,9 +14,9 @@ import {
   XfTag,
   labelOf,
   toneOf,
-} from '@xfcy/ui'
-import { table } from '@xfcy/api'
-import type { TableArea } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { table } from '@itxinfei/api'
+import type { TableArea } from '@itxinfei/api'
 
 type AreaRow = {
   areaId: string

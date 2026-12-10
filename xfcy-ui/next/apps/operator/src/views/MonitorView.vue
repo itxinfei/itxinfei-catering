@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { monitorKpis, serviceList } from '../api/mock'
 import type { ServiceRow } from '../api/mock'
-import { XfKpi, XfPageHead, XfPanel, XfTable, XfTag, labelOf, toneOf } from '@xfcy/ui'
+import { XfKpi, XfPageHead, XfPanel, XfTable, XfTag, labelOf, toneOf } from '@itxinfei/ui'
 
 type Column = {
   key: string

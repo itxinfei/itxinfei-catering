@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { XfTag, labelOf, toneOf } from '@xfcy/ui'
+import { XfTag, labelOf, toneOf } from '@itxinfei/ui'
 import type { PosTable, TableStatus } from '../api/pos'
 
 const props = defineProps<{ table: PosTable }>()

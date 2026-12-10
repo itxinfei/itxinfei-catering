@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { XfAppShell, XfDemoBadge } from '@xfcy/ui'
-import { isMockMode } from '@xfcy/api'
+import { XfAppShell, XfDemoBadge } from '@itxinfei/ui'
+import { isMockMode } from '@itxinfei/api'
 import { useUserStore } from '../stores/user'
 
 type NavItem = {

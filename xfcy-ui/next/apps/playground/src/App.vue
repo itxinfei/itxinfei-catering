@@ -14,7 +14,7 @@ import {
   XfTabs,
   XfTag,
   toneOf,
-} from '@xfcy/ui'
+} from '@itxinfei/ui'
 
 const navItems = [
   { id: 'tokens', label: '色彩 token' },

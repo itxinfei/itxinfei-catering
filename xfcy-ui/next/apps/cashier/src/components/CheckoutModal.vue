@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { XfButton, XfInput, XfModal, XfSelect } from '@xfcy/ui'
-import { credit, formatYuan } from '@xfcy/api'
-import type { Credit } from '@xfcy/api'
+import { XfButton, XfInput, XfModal, XfSelect } from '@itxinfei/ui'
+import { credit, formatYuan } from '@itxinfei/api'
+import type { Credit } from '@itxinfei/api'
 import type { CreditSelection, PayMethod } from '../stores/order'
 
 const props = defineProps<{

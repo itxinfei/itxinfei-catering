@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { XfButton, XfEmpty, XfInput } from '@xfcy/ui'
-import { isMockMode } from '@xfcy/api'
+import { XfButton, XfEmpty, XfInput } from '@itxinfei/ui'
+import { isMockMode } from '@itxinfei/api'
 import type { PosDish } from '../api/pos'
 import { useOrderStore } from '../stores/order'
 import type { CreditSelection, PayMethod } from '../stores/order'

@@ -1,6 +1,6 @@
-import { createUserStore } from '@xfcy/auth'
+import { createUserStore } from '@itxinfei/auth'
 
-export type { UserProfile } from '@xfcy/auth'
+export type { UserProfile } from '@itxinfei/auth'
 
 /** 运营人员：登录走 POST /operator/user/login */
 export const useUserStore = createUserStore('operator', {

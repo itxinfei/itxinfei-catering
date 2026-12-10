@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { enterprise, isMockMode } from '@xfcy/api'
-import type { EnterpriseAccount } from '@xfcy/api'
+import { enterprise, isMockMode } from '@itxinfei/api'
+import type { EnterpriseAccount } from '@itxinfei/api'
 
 export type EnterpriseStatus = '试用' | '正式' | '禁用'
 export type Plan = '基础版' | '标准版' | '旗舰版'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfToastHost } from '@xfcy/ui'
+import { XfToastHost } from '@itxinfei/ui'
 </script>
 
 <template>

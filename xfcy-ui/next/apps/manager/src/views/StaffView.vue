@@ -15,9 +15,9 @@ import {
   labelOf,
   toneOf,
   useToast,
-} from '@xfcy/ui'
-import { staff } from '@xfcy/api'
-import type { Staff } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { staff } from '@itxinfei/api'
+import type { Staff } from '@itxinfei/api'
 
 const PAGE_SIZE = 10
 

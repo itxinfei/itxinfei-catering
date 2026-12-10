@@ -1,6 +1,6 @@
 /**
  * 页面骨架与工具栏通用样式（DESIGN.md §5.1 / §6）。
- * 各端引入：@import '@xfcy/ui/styles/layout.css'（Vite 中直接 import）。
+ * 各端引入：@import '@itxinfei/ui/styles/layout.css'（Vite 中直接 import）。
  * 结构约定：页面头（标题 + 说明 + 主操作）→ 工具栏（筛选左 / 操作右）→ 内容。
  */
 

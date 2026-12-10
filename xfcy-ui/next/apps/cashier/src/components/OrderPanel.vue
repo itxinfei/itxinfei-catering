@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { XfButton, XfEmpty, XfField, XfInput, XfModal, XfTag, labelOf, toneOf, useToast } from '@xfcy/ui'
-import { formatYuan } from '@xfcy/api'
-import type { OrderEntity } from '@xfcy/api'
+import { XfButton, XfEmpty, XfField, XfInput, XfModal, XfTag, labelOf, toneOf, useToast } from '@itxinfei/ui'
+import { formatYuan } from '@itxinfei/api'
+import type { OrderEntity } from '@itxinfei/api'
 import { useOrderStore } from '../stores/order'
 
 const order = useOrderStore()

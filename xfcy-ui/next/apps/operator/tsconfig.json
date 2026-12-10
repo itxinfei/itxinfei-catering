@@ -16,10 +16,10 @@
     "skipLibCheck": true,
     "noEmit": true,
     "paths": {
-      "@xfcy/api": ["../../packages/api/src/index.ts"],
-      "@xfcy/api/*": ["../../packages/api/src/*"],
-      "@xfcy/ui": ["../../packages/ui/src/index.ts"],
-      "@xfcy/ui/*": ["../../packages/ui/src/*"]
+      "@itxinfei/api": ["../../packages/api/src/index.ts"],
+      "@itxinfei/api/*": ["../../packages/api/src/*"],
+      "@itxinfei/ui": ["../../packages/ui/src/index.ts"],
+      "@itxinfei/ui/*": ["../../packages/ui/src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { XfButton, XfField, XfInput, XfKpi, XfPageHead, XfPanel, XfTabs, useToast } from '@xfcy/ui'
-import { formatYuan, order } from '@xfcy/api'
+import { XfButton, XfField, XfInput, XfKpi, XfPageHead, XfPanel, XfTabs, useToast } from '@itxinfei/ui'
+import { formatYuan, order } from '@itxinfei/api'
 import type {
   CurrentAmountCollectDTO,
   CurrentHourCollectDTO,
   PayTypeCollectDTO,
   PrivilegeDTO,
-} from '@xfcy/api'
+} from '@itxinfei/api'
 
 type Kpi = { key: string; label: string; value: string }
 type HourRow = { hour: number; value: number }

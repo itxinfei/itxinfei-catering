@@ -1,5 +1,5 @@
 /**
- * @xfcy/api 运行时装配（C 端 / Taro）。
+ * @itxinfei/api 运行时装配（C 端 / Taro）。
  *
  * - 默认 mock（TARO_APP_USE_MOCK=1），行为与原型一致；置 0 走真实后端；
  * - 真实模式 baseURL 默认 /microApp（网关 microapp-web 路由，见 deploy/nacos/gateway.yml）；
@@ -11,7 +11,7 @@
  * - TARO_APP_API_TIMEOUT=15000
  */
 import Taro from '@tarojs/taro'
-import { configureApi } from '@xfcy/api'
+import { configureApi } from '@itxinfei/api'
 import { createTaroStorage, createTaroTransport } from './transport'
 
 /**

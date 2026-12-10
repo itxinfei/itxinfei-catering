@@ -8,8 +8,8 @@ import {
   XfPanel,
   XfTable,
   useToast,
-} from '@xfcy/ui'
-import { isMockMode } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { isMockMode } from '@itxinfei/api'
 import { useEnterpriseStore } from '../stores/enterprise'
 import type { RecycleRow } from '../stores/enterprise'
 
@@ -90,7 +90,7 @@ onMounted(() => {
   </XfPageHead>
 
   <div class="xf-toolbar">
-    <span class="xf-muted">{{ summary }} · 数据源：{{ isMockMode() ? '@xfcy/api mock' : '真实后端' }}</span>
+    <span class="xf-muted">{{ summary }} · 数据源：{{ isMockMode() ? '@itxinfei/api mock' : '真实后端' }}</span>
     <div class="xf-toolbar__grow"></div>
   </div>
 

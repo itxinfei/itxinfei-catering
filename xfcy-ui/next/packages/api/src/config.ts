@@ -1,7 +1,7 @@
 /**
  * 运行时配置：默认值 + 可注入覆盖。
  *
- * 设计目标：让 @xfcy/api 同时可被 Vite（B 端）与 Taro（C 端）复用。
+ * 设计目标：让 @itxinfei/api 同时可被 Vite（B 端）与 Taro（C 端）复用。
  * - 默认值与 Vite 环境变量兼容（VITE_API_BASE_URL / VITE_USE_MOCK），保持 B 端现状；
  * - Taro 环境没有 import.meta.env，由宿主在启动时调用 configureApi 注入
  *   baseURL / transport / storage 等，避免共享层直接依赖具体运行环境。

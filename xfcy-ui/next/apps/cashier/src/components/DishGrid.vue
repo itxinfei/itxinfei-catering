@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { XfTag, remainLabel, remainTone } from '@xfcy/ui'
-import { formatYuan } from '@xfcy/api'
+import { XfTag, remainLabel, remainTone } from '@itxinfei/ui'
+import { formatYuan } from '@itxinfei/api'
 import type { PosDish } from '../api/pos'
 
 defineProps<{ dishes: PosDish[] }>()

@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
-import { createAuthGuard } from '@xfcy/auth'
+import { createAuthGuard } from '@itxinfei/auth'
 import AppLayout from './layouts/AppLayout.vue'
 import { useUserStore } from './stores/user'
 

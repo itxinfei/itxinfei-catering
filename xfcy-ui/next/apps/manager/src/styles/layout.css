@@ -1,7 +1,7 @@
 /**
  * 心飞管家端 · 应用布局与页面样式
- * 仅引用 @xfcy/ui 的设计 token（tokens.css），不写规范外色值。
- * 应用框架（侧栏/顶栏/用户菜单）已抽到 @xfcy/ui 的 XfAppShell，本文件只保留页面级样式。
+ * 仅引用 @itxinfei/ui 的设计 token（tokens.css），不写规范外色值。
+ * 应用框架（侧栏/顶栏/用户菜单）已抽到 @itxinfei/ui 的 XfAppShell，本文件只保留页面级样式。
  * 依据 DESIGN.md §5.1（侧栏 220px + 顶栏 56px + 内容区 padding 24px）。
  */
 
@@ -193,7 +193,7 @@
 }
 
 /* ---------- 响应式（DESIGN.md §7） ----------
- * 断点与 @xfcy/ui 的 XfAppShell 保持一致：1280 / 1024 / 768 / 560。
+ * 断点与 @itxinfei/ui 的 XfAppShell 保持一致：1280 / 1024 / 768 / 560。
  * 侧栏收起与转顶部由 XfAppShell 负责，这里只处理页面内容。
  */
 @media (max-width: 1023px) {

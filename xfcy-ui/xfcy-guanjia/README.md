@@ -7,7 +7,7 @@
 ## 资源
 
 - git https://gitee.com/itxinfei/xfcy-ui
-- 预览 http://canzg-wsl.itheima.net/web
+- 预览 
 
 ### 安装依赖
 

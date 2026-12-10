@@ -13,9 +13,9 @@ import {
   XfErrorState,
   labelOf,
   toneOf,
-} from '@xfcy/ui'
-import { isMockMode, system } from '@xfcy/api'
-import type { SysDictionary } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { isMockMode, system } from '@itxinfei/api'
+import type { SysDictionary } from '@itxinfei/api'
 
 type Column = {
   key: string
@@ -226,7 +226,7 @@ onMounted(load)
     </div>
     <div class="xf-toolbar__grow"></div>
     <span class="xf-muted">
-      共 {{ rows.length }} 项 · 数据源：{{ writable ? '@xfcy/api mock' : '真实后端' }}
+      共 {{ rows.length }} 项 · 数据源：{{ writable ? '@itxinfei/api mock' : '真实后端' }}
     </span>
   </div>
 

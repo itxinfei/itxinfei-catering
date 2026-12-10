@@ -1,5 +1,5 @@
 {
-  "name": "@xfcy/api",
+  "name": "@itxinfei/api",
   "version": "0.1.0",
   "description": "心飞餐饮后端 HTTP 契约调用层（mock/real 一键切换）",
   "type": "module",

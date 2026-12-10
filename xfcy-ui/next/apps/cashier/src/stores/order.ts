@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { dish, isMockMode, order, table } from '@xfcy/api'
-import type { Dish, OrderEntity } from '@xfcy/api'
+import { dish, isMockMode, order, table } from '@itxinfei/api'
+import type { Dish, OrderEntity } from '@itxinfei/api'
 import type { Area, Category, PayMethod, PosDish, PosTable } from '../api/pos'
 import { payTypeFromMethod, tableStatusText } from '../api/pos'
 
@@ -30,7 +30,7 @@ type AreaRow = { areaId: string; areaName: string; indexNumber?: number }
 /**
  * 收银台状态：桌台 / 菜品 / 当前订单。
  *
- * 数据源：@xfcy/api（默认 mock，VITE_USE_MOCK=0 走真实后端）。
+ * 数据源：@itxinfei/api（默认 mock，VITE_USE_MOCK=0 走真实后端）。
  * - mock：与首版演示行为一致，全部本地状态；
  * - real：开台 table.openTable、加菜 order.addOrder、结账 order.pay/payByCredit、
  *   换台 order.changeTable；数量微调/退菜仍为本地示意。

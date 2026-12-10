@@ -1,6 +1,6 @@
-import { createUserStore } from '@xfcy/auth'
+import { createUserStore } from '@itxinfei/auth'
 
-export type { UserProfile } from '@xfcy/auth'
+export type { UserProfile } from '@itxinfei/auth'
 
 /** 门店员工（收银）：登录走 POST /staff/login（shopId/loginName/password） */
 export const useUserStore = createUserStore('cashier', {

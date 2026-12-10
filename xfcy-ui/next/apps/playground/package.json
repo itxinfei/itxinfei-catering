@@ -1,5 +1,5 @@
 {
-  "name": "@xfcy/playground",
+  "name": "@itxinfei/playground",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@xfcy/ui": "workspace:*",
+    "@itxinfei/ui": "workspace:*",
     "vue": "3.5.46"
   },
   "devDependencies": {

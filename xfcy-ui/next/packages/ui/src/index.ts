@@ -1,5 +1,5 @@
 /**
- * @xfcy/ui · 心飞餐饮五端统一组件库入口
+ * @itxinfei/ui · 心飞餐饮五端统一组件库入口
  * 组件前缀 Xf；仅依赖 vue ^3.5，不含任何第三方 UI 库。
  */
 import './styles/tokens.css'

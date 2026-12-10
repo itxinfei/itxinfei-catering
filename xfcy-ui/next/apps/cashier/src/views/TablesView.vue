@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { XfButton, XfEmpty, XfErrorState, XfModal } from '@xfcy/ui'
+import { XfButton, XfEmpty, XfErrorState, XfModal } from '@itxinfei/ui'
 import type { PosTable } from '../api/pos'
 import { useOrderStore } from '../stores/order'
 import TableCard from '../components/TableCard.vue'

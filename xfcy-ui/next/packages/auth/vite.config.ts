@@ -22,7 +22,7 @@ export default defineConfig({
       fileName: () => 'index.js',
     },
     rollupOptions: {
-      external: ['vue', 'pinia', 'vue-router', '@xfcy/api'],
+      external: ['vue', 'pinia', 'vue-router', '@itxinfei/api'],
     },
   },
 })

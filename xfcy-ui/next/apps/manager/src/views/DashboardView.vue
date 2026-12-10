@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { XfEmpty, XfKpi, XfPageHead, XfPanel, XfTable, XfTag, labelOf, payTypeLabel, toneOf } from '@xfcy/ui'
+import { XfEmpty, XfKpi, XfPageHead, XfPanel, XfTable, XfTag, labelOf, payTypeLabel, toneOf } from '@itxinfei/ui'
 import {
   demoDashboardKpis,
   demoLatestOrders,
@@ -12,14 +12,14 @@ import {
   order,
   soldout,
   table,
-} from '@xfcy/api'
+} from '@itxinfei/api'
 import type {
   DemoKpi,
   DemoOrderRow,
   DemoOrderStatus,
   DemoSoldoutRow,
   DemoTableStat,
-} from '@xfcy/api'
+} from '@itxinfei/api'
 
 type Column = {
   key: string

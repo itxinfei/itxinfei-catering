@@ -1,13 +1,13 @@
 /**
  * 收银端展示模型与映射辅助。
  *
- * 数据源已统一到 @xfcy/api（mock/真实双模式，默认 mock）：
+ * 数据源已统一到 @itxinfei/api（mock/真实双模式，默认 mock）：
  * - 桌台区域/桌台：table.areaList + table.pageByArea
  * - 菜品分类/菜品：dish.categoryPage + dish.page
  * - 开台/加菜/结账/换台：table.openTable + order.addOrder/pay/changeTable
  *
  * 本文件只负责把契约实体映射为触屏 POS 的展示形状，不再保存本地 mock 数据。
- * 金额统一为「分」，展示用 @xfcy/api 的 formatYuan。
+ * 金额统一为「分」，展示用 @itxinfei/api 的 formatYuan。
  */
 
 export type TableStatus = '空闲' | '开台' | '锁定'

@@ -47,10 +47,10 @@
 | 应用 | `apps/operator` | 平台运营中心（Vue 3 + Vite） |
 | 应用 | `apps/cashier` | 触屏收银端（Vue 3 + Vite，触屏交互） |
 | 应用 | `apps/microapp` | C 端点餐（Taro 4 → 微信小程序 / H5） |
-| 应用 | `apps/playground` | 组件预览页（@xfcy/ui 调试用） |
-| 包 | `packages/ui` | @xfcy/ui 组件库（tokens、状态语义、toast 等） |
-| 包 | `packages/api` | @xfcy/api 接口层（传输抽象：B 端 axios / C 端 Taro.request，可注入） |
-| 包 | `packages/auth` | @xfcy/auth 登录与会话 |
+| 应用 | `apps/playground` | 组件预览页（@itxinfei/ui 调试用） |
+| 包 | `packages/ui` | @itxinfei/ui 组件库（tokens、状态语义、toast 等） |
+| 包 | `packages/api` | @itxinfei/api 接口层（传输抽象：B 端 axios / C 端 Taro.request，可注入） |
+| 包 | `packages/auth` | @itxinfei/auth 登录与会话 |
 
 设计规范在主仓库 [DESIGN.md](../DESIGN.md)，高保真静态原型在 [docs/ui/](../docs/ui/)。
 
@@ -76,8 +76,8 @@
 cd xfcy-ui/next
 pnpm install
 pnpm dev                              # 同时启动全部应用
-pnpm --filter @xfcy/manager dev       # 单独起管家端
-pnpm --filter @xfcy/microapp dev:h5   # C 端 H5；dev:weapp 出微信小程序产物
+pnpm --filter @itxinfei/manager dev       # 单独起管家端
+pnpm --filter @itxinfei/microapp dev:h5   # C 端 H5；dev:weapp 出微信小程序产物
 ```
 
 旧工程进各自目录 `npm install && npm run dev` 即可（weixin 为 `npm run dev:weapp`，diancan 为 `flutter pub get && flutter run`）——它们只用于对照早期实现。

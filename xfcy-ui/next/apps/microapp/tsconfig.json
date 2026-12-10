@@ -20,7 +20,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@xfcy/api": ["../../packages/api/src/index.ts"]
+      "@itxinfei/api": ["../../packages/api/src/index.ts"]
     }
   },
   "include": [

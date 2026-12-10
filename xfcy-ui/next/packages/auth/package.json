@@ -1,5 +1,5 @@
 {
-  "name": "@xfcy/auth",
+  "name": "@itxinfei/auth",
   "version": "0.1.0",
   "description": "心飞餐饮三端登录/会话/路由守卫公共逻辑（Pinia store + Vue Router guard）",
   "type": "module",
@@ -25,7 +25,7 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@xfcy/api": "workspace:*"
+    "@itxinfei/api": "workspace:*"
   },
   "peerDependencies": {
     "pinia": "^4.1.0",

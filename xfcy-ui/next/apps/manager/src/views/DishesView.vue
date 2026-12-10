@@ -20,15 +20,15 @@ import {
   remainTone,
   toneOf,
   useToast,
-} from '@xfcy/ui'
-import { dish as dishApi, formatYuan, soldout as soldoutApi } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { dish as dishApi, formatYuan, soldout as soldoutApi } from '@itxinfei/api'
 import type {
   Dish as ApiDish,
   DishCategory as ApiDishCategory,
   DishWithFlavors,
   SellCalculation,
   SetMeal as ApiSetMeal,
-} from '@xfcy/api'
+} from '@itxinfei/api'
 
 type TabKey = 'dish' | 'combo' | 'category' | 'flavor'
 

@@ -16,9 +16,9 @@ import {
   labelOf,
   toneOf,
   useToast,
-} from '@xfcy/ui'
-import { credit, formatYuan } from '@xfcy/api'
-import type { Credit, CreditLog, CreditPayload } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { credit, formatYuan } from '@itxinfei/api'
+import type { Credit, CreditLog, CreditPayload } from '@itxinfei/api'
 
 const PAGE_SIZE = 10
 

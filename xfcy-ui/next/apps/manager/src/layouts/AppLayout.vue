@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { XfAppShell, XfDemoBadge, XfSelect } from '@xfcy/ui'
-import { isMockMode } from '@xfcy/api'
+import { XfAppShell, XfDemoBadge, XfSelect } from '@itxinfei/ui'
+import { isMockMode } from '@itxinfei/api'
 import { useUserStore } from '../stores/user'
 import { useShopStore } from '../stores/shop'
 

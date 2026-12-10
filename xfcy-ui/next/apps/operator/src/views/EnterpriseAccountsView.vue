@@ -15,8 +15,8 @@ import {
   labelOf,
   toneOf,
   useToast,
-} from '@xfcy/ui'
-import { isMockMode } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { isMockMode } from '@itxinfei/api'
 import {
   planOptions,
   useEnterpriseStore,
@@ -234,7 +234,7 @@ onMounted(() => {
       {{ store.loading ? '刷新中…' : '刷新' }}
     </XfButton>
     <div class="xf-toolbar__grow"></div>
-    <span class="xf-muted">{{ isMockMode() ? '数据源：@xfcy/api mock' : '数据源：真实后端' }}</span>
+    <span class="xf-muted">{{ isMockMode() ? '数据源：@itxinfei/api mock' : '数据源：真实后端' }}</span>
   </div>
 
   <XfPanel>

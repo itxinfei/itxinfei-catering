@@ -13,9 +13,9 @@ import {
   XfErrorState,
   labelOf,
   toneOf,
-} from '@xfcy/ui'
-import { isMockMode, system } from '@xfcy/api'
-import type { OperatorUser } from '@xfcy/api'
+} from '@itxinfei/ui'
+import { isMockMode, system } from '@itxinfei/api'
+import type { OperatorUser } from '@itxinfei/api'
 
 type Column = {
   key: string
@@ -232,7 +232,7 @@ onMounted(load)
   </XfPageHead>
 
   <div class="xf-toolbar">
-    <span class="xf-muted">共 {{ rows.length }} 名运营人员 · 数据源：{{ writable ? '@xfcy/api mock' : '真实后端' }}</span>
+    <span class="xf-muted">共 {{ rows.length }} 名运营人员 · 数据源：{{ writable ? '@itxinfei/api mock' : '真实后端' }}</span>
     <div class="xf-toolbar__grow"></div>
   </div>
 

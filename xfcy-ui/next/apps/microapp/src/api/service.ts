@@ -1,7 +1,7 @@
 /**
- * C 端业务服务层：把 @xfcy/api 的 microapp 契约模块适配成页面可用的数据。
+ * C 端业务服务层：把 @itxinfei/api 的 microapp 契约模块适配成页面可用的数据。
  *
- * - mock 模式：数据来自 @xfcy/api 内置 mock 路由，与原型 4 页交互 / 视觉一致；
+ * - mock 模式：数据来自 @itxinfei/api 内置 mock 路由，与原型 4 页交互 / 视觉一致；
  * - 真实模式：走 Taro 传输请求 xfcy-microapp-web（/microApp/**）。
  * - 门店信息优先取 /menu/area，缺省回退内置示意门店。
  */
@@ -17,7 +17,7 @@ import {
   type MicroappCategoryRow,
   type MicroappDishRow,
   type OrderEntity,
-} from '@xfcy/api'
+} from '@itxinfei/api'
 import type { CartItem, Category, Dish, OrderResult, PayMethod, StoreInfo } from '../types'
 import { nowHHmm } from '../utils/format'
 

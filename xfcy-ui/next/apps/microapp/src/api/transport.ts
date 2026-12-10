@@ -1,5 +1,5 @@
 /**
- * Taro 传输实现：把 @xfcy/api 的 HttpTransport 契约接到 Taro.request。
+ * Taro 传输实现：把 @itxinfei/api 的 HttpTransport 契约接到 Taro.request。
  *
  * - 与 B 端 axios 传输行为对齐：返回 { status, data }；
  * - GET 参数走 query（Taro 对 GET 的 data 会序列化为 query）；
@@ -7,7 +7,7 @@
  * - 网络异常归一化为 { status, data, message }，由 http 客户端统一转 ApiError。
  */
 import Taro from '@tarojs/taro'
-import type { HttpTransport, StorageLike, TransportRequest } from '@xfcy/api'
+import type { HttpTransport, StorageLike, TransportRequest } from '@itxinfei/api'
 
 function joinUrl(baseURL: string, url: string): string {
   if (/^https?:\/\//i.test(url)) return url
@@ -50,7 +50,7 @@ export function createTaroTransport(baseURL: string, timeout: number): HttpTrans
   }
 }
 
-/** Taro Storage 适配为 @xfcy/api 的 StorageLike（H5 / 小程序一致） */
+/** Taro Storage 适配为 @itxinfei/api 的 StorageLike（H5 / 小程序一致） */
 export function createTaroStorage(): StorageLike {
   return {
     getItem: (key) => {

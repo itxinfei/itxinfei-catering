@@ -3,7 +3,7 @@ import { defineConfig } from '@tarojs/cli'
 import devConfig from './dev'
 import prodConfig from './prod'
 
-// @xfcy/api 直接引用源码（与 B 端 Vite alias 一致），避免依赖 dist 构建产物
+// @itxinfei/api 直接引用源码（与 B 端 Vite alias 一致），避免依赖 dist 构建产物
 const apiSrcDir = path.resolve(__dirname, '../../../packages/api/src')
 const apiSrc = path.resolve(apiSrcDir, 'index.ts')
 // 真实模式本地联调网关（可用 Node 环境变量 TARO_APP_API_PROXY_TARGET 覆盖）
@@ -25,7 +25,7 @@ export default defineConfig(async (merge, { command, mode }) => {
     outputRoot: 'dist',
     plugins: ['@tarojs/plugin-framework-react'],
     alias: {
-      '@xfcy/api': apiSrc,
+      '@itxinfei/api': apiSrc,
     },
     defineConstants: {},
     copy: {

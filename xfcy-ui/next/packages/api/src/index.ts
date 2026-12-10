@@ -1,9 +1,9 @@
 /**
- * @xfcy/api —— 心飞餐饮后端 HTTP 契约调用层。
+ * @itxinfei/api —— 心飞餐饮后端 HTTP 契约调用层。
  *
  * 用法：
  * ```ts
- * import { auth, dish, isMockMode, setToken } from '@xfcy/api'
+ * import { auth, dish, isMockMode, setToken } from '@itxinfei/api'
  * if (isMockMode()) { ... } // 默认 VITE_USE_MOCK=1
  * const page = await dish.page(1, 10)
  * ```

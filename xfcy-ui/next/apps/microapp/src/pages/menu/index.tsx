@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Input, ScrollView, Text, View } from '@tarojs/components'
-import { mockMicroappCategories, mockMicroappDishes, mockMicroappStore } from '@xfcy/api'
+import { mockMicroappCategories, mockMicroappDishes, mockMicroappStore } from '@itxinfei/api'
 import CartBar from '../../components/CartBar'
 import DishCard from '../../components/DishCard'
 import { fetchMenu, searchMenu, useMockData } from '../../api/service'
@@ -10,7 +10,7 @@ import './index.scss'
 /**
  * 门店菜单（原型 microapp-menu.html）
  * 结构：门店头 → 搜索 → 分类锚点 → 菜品大图卡（2 列）→ 底部购物车条
- * 数据：@xfcy/api microapp 模块（默认本地 mock，可切真实后端）
+ * 数据：@itxinfei/api microapp 模块（默认本地 mock，可切真实后端）
  */
 export default function Menu() {
   const mockMode = useMockData()
