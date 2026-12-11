@@ -6,7 +6,7 @@ import Taro from '@tarojs/taro'
 import fetch from './request'
 
 export function createAction(options) {
-  // TODO: host 抽出文件或者放入配置文件中 'https://mock.boxuegu.com/mock/869'
+  // TODO: host 抽出文件或者放入配置文件中 'https://mock.itxinfei.com/mock/869'
   const host = ''//HOST // Taro.getEnv() == 'WEB' ? '/api' : HOST
   let { url, payload, method, fetchOptions, cb = null, type } = options
   url = `${host}/${url}`

@@ -12,7 +12,7 @@ import 'package:chanzhanggui_syd/utils/authentication.dart';
 //import '../config/config.dart';
  import 'package:chanzhanggui_syd/widgets/loading_dialog.dart' show Loading;
 
-//'https://mock.boxuegu.com/mock/875';
+//'https://mock.itxinfei.com/mock/875';
 //'';
 
 const String SERVICE_API_BASEURL = '';
