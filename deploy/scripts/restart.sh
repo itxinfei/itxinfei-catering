@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# xfcy 本地服务统一管理（自建 mvn 实例，不用 IDE 托管进程）
+# itxinfei-catering 本地服务统一管理（自建 mvn 实例，不用 IDE 托管进程）
 #
 # 用法：
 #   bash deploy/scripts/restart.sh status                列出全部服务端口/PID/主类
@@ -21,18 +21,18 @@ mkdir -p "$RUN_DIR"
 # 不注入会落回默认 8080 与同机其他服务/网关互撞（实测 operator 占 8080 后 gateway 起不来）。
 # job 的 executor 端口固定 29999：9999 已被本机其他项目占用，勿改回默认。
 SERVICES=(
-  "gateway|xfcy-gateway|18080|SERVER_PORT=18080"
-  "store|xfcy-service/xfcy-store|9991|SERVER_PORT=9991"
-  "order|xfcy-service/xfcy-order|9992|SERVER_PORT=9992"
-  "operator|xfcy-service/xfcy-operator|9993|SERVER_PORT=9993"
-  "shop|xfcy-service/xfcy-shop|9994|SERVER_PORT=9994"
-  "es|xfcy-service/xfcy-es|9995|SERVER_PORT=9995"
-  "job|xfcy-service/xfcy-service-job|8001|SERVER_PORT=8001 XXL_JOB_EXECUTOR_PORT=29999"
-  "mq|xfcy-service/xfcy-service-mq|8089|SERVER_PORT=8089"
-  "cash|xfcy-web/xfcy-cash-web|8085|SERVER_PORT=8085"
-  "enterprise|xfcy-web/xfcy-enterprise-web|8081|SERVER_PORT=8081"
-  "operator-web|xfcy-web/xfcy-operator-web|8083|SERVER_PORT=8083"
-  "microapp|xfcy-web/xfcy-microapp-web|8087|SERVER_PORT=8087"
+  "gateway|itxinfei-catering-gateway|18080|SERVER_PORT=18080"
+  "store|itxinfei-catering-service/itxinfei-catering-store|9991|SERVER_PORT=9991"
+  "order|itxinfei-catering-service/itxinfei-catering-order|9992|SERVER_PORT=9992"
+  "operator|itxinfei-catering-service/itxinfei-catering-operator|9993|SERVER_PORT=9993"
+  "shop|itxinfei-catering-service/itxinfei-catering-shop|9994|SERVER_PORT=9994"
+  "es|itxinfei-catering-service/itxinfei-catering-es|9995|SERVER_PORT=9995"
+  "job|itxinfei-catering-service/itxinfei-catering-service-job|8001|SERVER_PORT=8001 XXL_JOB_EXECUTOR_PORT=29999"
+  "mq|itxinfei-catering-service/itxinfei-catering-service-mq|8089|SERVER_PORT=8089"
+  "cash|itxinfei-catering-web/itxinfei-catering-cash-web|8085|SERVER_PORT=8085"
+  "enterprise|itxinfei-catering-web/itxinfei-catering-enterprise-web|8081|SERVER_PORT=8081"
+  "operator-web|itxinfei-catering-web/itxinfei-catering-operator-web|8083|SERVER_PORT=8083"
+  "microapp|itxinfei-catering-web/itxinfei-catering-microapp-web|8087|SERVER_PORT=8087"
 )
 
 find_service() {
@@ -79,7 +79,7 @@ cmd_stop() {
   IFS='|' read -r module port envstr <<<"$svc"
   local pid; pid="$(pid_on_port "$port")"
   if [ -z "$pid" ]; then
-    pid="$(pid_by_class "com.itxinfei.xfcy.$(echo "$module" | sed 's#.*/##')" 2>/dev/null)" || true
+    pid="$(pid_by_class "com.itxinfei.itxinfei-catering.$(echo "$module" | sed 's#.*/##')" 2>/dev/null)" || true
     # 上面拼接不可靠，直接按主类关键字找
     case "$1" in
       gateway) pid="$(pid_by_class 'GateWayApplication')" ;;

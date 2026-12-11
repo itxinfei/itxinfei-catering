@@ -1,4 +1,4 @@
-# Xinfei Dining (xfcy)
+# Xinfei Dining (itxinfei-catering)
 
 [中文](README.md) · English
 
@@ -8,10 +8,10 @@ A multi-tenant restaurant SaaS: an operator console, a merchant console, a touch
 
 | End | User | Responsibility | Entry |
 | --- | --- | --- | --- |
-| Operator console | Platform operator | Create / edit / suspend / recycle enterprise accounts, dictionaries, staff | `xfcy-ui/next/apps/operator`, BFF `operator-web` (8083) |
-| Merchant console | Group admin / store manager | Brand and stores, dishes and combos, tables and zones, staff permissions, sold-out, credit accounts, reports | `xfcy-ui/next/apps/manager`, BFF `enterprise-web` (8081) |
-| Touch cashier | Store cashier | Open table, order, add/return dishes, cash or credit settlement, move table, reverse settlement | `xfcy-ui/next/apps/cashier`, BFF `cash-web` (8085) |
-| Scan to order | Diner | Scan the QR code, browse by category, cart, order, pay | `xfcy-ui/next/apps/microapp` (Taro 4 → mini program / H5), BFF `microapp-web` (8087) |
+| Operator console | Platform operator | Create / edit / suspend / recycle enterprise accounts, dictionaries, staff | `itxinfei-catering-ui/next/apps/operator`, BFF `operator-web` (8083) |
+| Merchant console | Group admin / store manager | Brand and stores, dishes and combos, tables and zones, staff permissions, sold-out, credit accounts, reports | `itxinfei-catering-ui/next/apps/manager`, BFF `enterprise-web` (8081) |
+| Touch cashier | Store cashier | Open table, order, add/return dishes, cash or credit settlement, move table, reverse settlement | `itxinfei-catering-ui/next/apps/cashier`, BFF `cash-web` (8085) |
+| Scan to order | Diner | Scan the QR code, browse by category, cart, order, pay | `itxinfei-catering-ui/next/apps/microapp` (Taro 4 → mini program / H5), BFF `microapp-web` (8087) |
 
 ## Main flows
 
@@ -23,7 +23,7 @@ A multi-tenant restaurant SaaS: an operator console, a merchant console, a touch
 
 Spring Cloud microservices: Nacos for registry and configuration, a single gateway for routing + Sa-Token authentication (`Authorization` header) + tenant-header injection, Redis for shared sessions, MyBatis-Plus with per-tenant data sources, Seata for the credit path, Elasticsearch for dish search, RabbitMQ for asynchronous messages.
 
-Call path: client → `xfcy-gateway` (8080) → per-end BFF (`xfcy-web`) → business providers (`xfcy-service`) → MySQL / Redis / ES / RabbitMQ.
+Call path: client → `itxinfei-catering-gateway` (8080) → per-end BFF (`itxinfei-catering-web`) → business providers (`itxinfei-catering-service`) → MySQL / Redis / ES / RabbitMQ.
 
 ## Tech stack
 

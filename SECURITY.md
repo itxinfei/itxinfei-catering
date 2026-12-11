@@ -5,7 +5,7 @@
 请不要在公开 Issue 中披露可利用细节。通过以下任一渠道私下联系维护者：
 
 - Gitee 私信：[@itxinfei](https://gitee.com/itxinfei)
-- 仓库 README 文末登记的联系方式（标题前缀 `[xfcy-security]`）
+- 仓库 README 文末登记的联系方式（标题前缀 `[itxinfei-catering-security]`）
 
 请在报告里尽量给出：影响的服务或接口、复现步骤、所需权限、影响范围（数据泄露 / 越权 / 拒绝服务等）、你猜测的修复方向。能提供最小复现最好。
 

@@ -20,7 +20,7 @@ Closes #
 ### Verification
 
 - [ ] Backend `mvn -B -DskipTests package` passes
-- [ ] Frontend `cd xfcy-ui/next && pnpm install && pnpm build` passes
+- [ ] Frontend `cd itxinfei-catering-ui/next && pnpm install && pnpm build` passes
 - [ ] Smoke-tested per `deploy/README.md` (Nacos registration → provider direct call → gateway auth → end-to-end login)
 - [ ] API or schema changes reflected in scripts / docs
 

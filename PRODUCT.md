@@ -10,10 +10,10 @@ web
 
 ## Stack
 
-- B 端后台：Vue 3 + TypeScript + Vite（既有 `xfcy-ui/xfcy-guanjia`、`xfcy-ui/xfcy-yunyin` 为该技术栈，本轮重写）。
+- B 端后台：Vue 3 + TypeScript + Vite（既有 `itxinfei-catering-ui/itxinfei-catering-guanjia`、`itxinfei-catering-ui/itxinfei-catering-yunyin` 为该技术栈，本轮重写）。
 - C 端点餐：Taro 4（React）→ 微信小程序 / H5。
 - 本轮 UI 交付形态：**设计规范（DESIGN.md + token）+ 高保真静态 HTML 原型**，确认后再落框架。
-- 后端：Spring Boot 4 / JDK 25 微服务（xfcy-* 模块），BFF 端口 8081 / 8083 / 8085 / 8087，网关 8080。
+- 后端：Spring Boot 4 / JDK 25 微服务（itxinfei-catering-* 模块），BFF 端口 8081 / 8083 / 8085 / 8087，网关 8080。
 
 ## Users
 
@@ -50,7 +50,7 @@ web
 ## Brand Commitments
 
 - 品牌名「心飞餐饮」；现状界面以 `docs/ui/` 高保真原型与 `DESIGN.md` 为准。旧课程时期的品牌与界面截图（含原「餐掌柜」logo）已从仓库清理，归档于 git 历史，需要比对旧貌时按提交记录取回；公众号二维码仍见 `docs/心飞为你飞.jpg`。
-- 既有前端 `xfcy-ui/`（guanjia / yunyin / weixin / diancan）为视觉与交互参考，本轮为重写（redesign），旧貌是证据而非权威。
+- 既有前端 `itxinfei-catering-ui/`（guanjia / yunyin / weixin / diancan）为视觉与交互参考，本轮为重写（redesign），旧貌是证据而非权威。
 - 用户已确认本轮交付：**设计规范 + 高保真 HTML 原型**（未指定具体风格，由设计决策给出）。
 - 2026-11-22 设计决策：视觉方向采用**品类标准（canon）**——干净、工整、任务优先的 SaaS 后台与移动点餐，执行到满分工整，不夹带怪癖。
 - 工艺对标（作为「满分工整」的标杆）：Toast POS、Square POS、客如云、哗啦啦、美团餐饮系统。

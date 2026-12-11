@@ -1,16 +1,16 @@
-# xfcy 本地开发中间件（阶段 5 冒烟用）
+# itxinfei-catering 本地开发中间件（阶段 5 冒烟用）
 # 用法：docker compose -f deploy/docker-compose.yml up -d
 # 版本口径：以 D:\MyCode\部署手册-中间件与数据.md §2 为唯一权威（本文件只引用，不另立版本）。
 #   JDK 25 / Spring Boot 4.1.3 / MySQL 8.4.13 / Redis 8.10.3 / ES 9.5.7 / Kibana 9.5.7 /
 #   Nacos 3.3.0 / RabbitMQ 4.4.0 / MinIO RELEASE.2026-06-06T02-44-06Z
 # 账号口径：root/admin/minioadmin 或 itxinfei，密码 123456（MinIO 根密码 ≥8 位用 itxinfei123）。
 # 说明：端口映射到宿主机；应用/服务连接中间件的地址以《部署手册-中间件与数据》§3 的 192.168.20.88 为准（容器内 healthcheck 用 127.0.0.1 属容器内探测，不受此限）。
-name: xfcy
+name: itxinfei-catering
 
 services:
   nacos:
     image: nacos/nacos-server:v3.3.1
-    container_name: xfcy-nacos
+    container_name: itxinfei-catering-nacos
     environment:
       MODE: standalone
       # 手册 §5-3：首波上线先关客户端鉴权；凭据（admin/123456）补齐后再开
@@ -37,7 +37,7 @@ services:
 
   mysql:
     image: mysql:8.4.13
-    container_name: xfcy-mysql
+    container_name: itxinfei-catering-mysql
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
       TZ: Asia/Shanghai
@@ -51,7 +51,7 @@ services:
 
   redis:
     image: redis:8.10.3
-    container_name: xfcy-redis
+    container_name: itxinfei-catering-redis
     command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-123456}"]
     ports:
       - "6379:6379"
@@ -60,7 +60,7 @@ services:
 
   rabbitmq:
     image: rabbitmq:4.4.1-management
-    container_name: xfcy-rabbitmq
+    container_name: itxinfei-catering-rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:-xf}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-123456}
@@ -73,7 +73,7 @@ services:
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
-    container_name: xfcy-es
+    container_name: itxinfei-catering-es
     environment:
       discovery.type: single-node
       # 开发环境关闭安全层；上生产再启用 TLS + 账号
@@ -88,7 +88,7 @@ services:
 
   kibana:
     image: docker.elastic.co/kibana/kibana:9.5.7
-    container_name: xfcy-kibana
+    container_name: itxinfei-catering-kibana
     depends_on:
       - elasticsearch
     environment:
@@ -99,7 +99,7 @@ services:
 
   minio:
     image: minio/minio:RELEASE.2026-06-06T02-44-06Z
-    container_name: xfcy-minio
+    container_name: itxinfei-catering-minio
     command: server /data --console-address ":9001"
     environment:
       # 手册 §5-2：根密码必须 ≥8 位，否则启动即 FATAL

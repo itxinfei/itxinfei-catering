@@ -1,8 +1,8 @@
-# xfcy 本地开发环境（阶段 5 冒烟）
+# itxinfei-catering 本地开发环境（阶段 5 冒烟）
 
 本目录提供中间件与 Nacos 配置清单，用于跑通 Sa-Token 会话、租户上下文与端到端登录。
 
-> **版本唯一权威**：`D:\MyCode\部署手册-中间件与数据.md`（中间件定版、端口、账号）。本文件只做 xfcy 落地说明，不另立版本；手册变更时以手册为准回写这里。
+> **版本唯一权威**：`D:\MyCode\部署手册-中间件与数据.md`（中间件定版、端口、账号）。本文件只做 itxinfei-catering 落地说明，不另立版本；手册变更时以手册为准回写这里。
 
 ## 0. 版本基线（引自部署手册 §2）
 
@@ -95,4 +95,4 @@ VM 专用 Nacos 配置在 `deploy/nacos-vm/`（地址 192.168.20.88、复用现�
 NACOS_SERVER=192.168.20.88:8848 bash deploy/nacos-vm/import.sh
 ```
 
-> 注意：xfcy 网关 `server.port` 也是 8080，若应用与 Nacos 部署在同一台机，二者会抢 8080；需要错开时改网关端口（不要动 Nacos）。
+> 注意：itxinfei-catering 网关 `server.port` 也是 8080，若应用与 Nacos 部署在同一台机，二者会抢 8080；需要错开时改网关端口（不要动 Nacos）。

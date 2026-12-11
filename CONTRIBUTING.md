@@ -1,6 +1,6 @@
 # 参与贡献
 
-感谢愿意参与心飞餐饮（xfcy）。
+感谢愿意参与心飞餐饮（itxinfei-catering）。
 
 ## 一、开发环境
 
@@ -55,7 +55,7 @@ mvn -B -DskipTests package
 前端：
 
 ```bash
-cd xfcy-ui/next
+cd itxinfei-catering-ui/next
 pnpm install
 pnpm build
 ```
@@ -72,7 +72,7 @@ pnpm build
 
 ## 六、发版
 
-标签格式 `v<主版本>.<次版本>.<修订号>`；当前正式版为 v3.0.0，发行记录见 [CHANGELOG.md](CHANGELOG.md) 与 [Gitee Releases](https://gitee.com/itxinfei/xfcy/releases)。
+标签格式 `v<主版本>.<次版本>.<修订号>`；当前正式版为 v3.0.0，发行记录见 [CHANGELOG.md](CHANGELOG.md) 与 [Gitee Releases](https://gitee.com/itxinfei/catering/releases)。
 
 ## 七、行为约定
 

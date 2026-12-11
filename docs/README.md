@@ -1,16 +1,16 @@
 # docs 目录索引
 
-> 心飞餐饮（xfcy）文档与资料总目录。仓库 README 讲「这是什么」，这里给出线上入口与本地资料归档。
+> 心飞餐饮（itxinfei-catering）文档与资料总目录。仓库 README 讲「这是什么」，这里给出线上入口与本地资料归档。
 
 ## 线上入口
 
 | 内容 | 地址 |
 |---|---|
-| 源码（Gitee） | <https://gitee.com/itxinfei/xfcy> |
-| 发行版 | <https://gitee.com/itxinfei/xfcy/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfcy/> · <https://itxinfei-xfcy.pages.dev/xfcy/> |
-| API 文档 | <https://itxinfei.github.io/xfcy/api.html> |
-| 文档站 | <https://itxinfei.github.io/xfcy/doc.html> |
+| 源码（Gitee） | <https://gitee.com/itxinfei/catering> |
+| 发行版 | <https://gitee.com/itxinfei/catering/releases>（当前 v3.0.0） |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-catering/> · <https://itxinfei-xfcy.pages.dev/itxinfei-catering/> |
+| API 文档 | <https://itxinfei.github.io/itxinfei-catering/api.html> |
+| 文档站 | <https://itxinfei.github.io/itxinfei-catering/doc.html> |
 
 ## 使用手册（Wiki）
 

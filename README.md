@@ -7,32 +7,32 @@
 <h4 align="center">多租户餐饮 SaaS —— 运营中心 / 商家管家 / 触屏收银 / 扫码点餐，共用同一套门店、菜品、订单数据</h4>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/xfcy/stargazers"><img src="https://gitee.com/itxinfei/xfcy/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/xfcy/members"><img src="https://gitee.com/itxinfei/xfcy/badge/fork.svg?theme=gvp" alt="fork"></a>
+  <a href="https://gitee.com/itxinfei/catering/stargazers"><img src="https://gitee.com/itxinfei/catering/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/catering/members"><img src="https://gitee.com/itxinfei/catering/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/status-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E4%B8%AD-brightgreen.svg" alt="status">
   <img src="https://img.shields.io/badge/type-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91-lightgrey.svg" alt="type">
   <img src="https://img.shields.io/badge/release-v3.0.0-C2410C.svg" alt="release">
-  <a href="https://github.com/itxinfei/itxinfei-catering"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fxfcy-181717.svg?logo=github&logoColor=white" alt="github"></a>
-  <a href="https://itxinfei.github.io/xfcy/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E5%AE%98%E7%BD%91-itxinfei.github.io%2Fxfcy-C2410C.svg" alt="site"></a>
+  <a href="https://github.com/itxinfei/itxinfei-catering"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fitxinfei-catering-181717.svg?logo=github&logoColor=white" alt="github"></a>
+  <a href="https://itxinfei.github.io/itxinfei-catering/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E5%AE%98%E7%BD%91-itxinfei.github.io%2Fitxinfei-catering-C2410C.svg" alt="site"></a>
   <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
   <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
   <img src="https://img.shields.io/badge/JDK-25-007396.svg?logo=openjdk&logoColor=white" alt="JDK">
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfcy/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/xfcy/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/xfcy/demo/manager/"><b>🏠 门店管家</b></a> ·
-  <a href="https://itxinfei.github.io/xfcy/demo/cashier/"><b>💰 收银点餐台</b></a> ·
-  <a href="https://itxinfei.github.io/xfcy/demo/miniapp/"><b>🍜 扫码点餐</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-catering/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-catering/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-catering/demo/manager/"><b>🏠 门店管家</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-catering/demo/cashier/"><b>💰 收银点餐台</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-catering/demo/miniapp/"><b>🍜 扫码点餐</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfcy.pages.dev/xfcy/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/manager/"><b>🏠 门店管家</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/cashier/"><b>💰 收银点餐台</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/xfcy/demo/miniapp/"><b>🍜 扫码点餐</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/demo/manager/"><b>🏠 门店管家</b></a> ·
+  <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/demo/cashier/"><b>💰 收银点餐台</b></a> ·
+  <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/demo/miniapp/"><b>🍜 扫码点餐</b></a>
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@
   <a href="#五界面与原型">界面与原型</a> ·
   <a href="#六本地起步">本地起步</a> ·
   <a href="#七相关链接">相关链接</a> ·
-  <a href="https://itxinfei.github.io/xfcy/">项目官网</a>
+  <a href="https://itxinfei.github.io/itxinfei-catering/">项目官网</a>
 </p>
 
 ---
@@ -72,16 +72,16 @@
 
 「心飞餐饮」是一套面向餐饮行业的多租户 SaaS：集团或单店在同一套系统内完成 **点餐 → 收银 → 挂账 → 经营报表** 的闭环，靠 `shop_id`（集团）/ `store_id`（门店）双租户字段隔离数据。
 
-早期技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `xfcy-*` 命名（包名沿用 `com.itxinfei.xfcy`）；前端在 `xfcy-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
+早期技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `itxinfei-catering-*` 命名（包名沿用 `com.itxinfei.catering`）；前端在 `itxinfei-catering-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
 
 ## 二、四个端
 
 | 端 | 谁在用 | 干什么 | 代码位置 |
 |---|---|---|---|
-| 平台运营中心 | 平台运营方 | 企业账号开通/编辑/停用/回收站、字典、运营人员 | 前端 `xfcy-ui/next/apps/operator` · BFF `operator-web`（8083） |
-| 商家管家 | 集团管理员 / 门店经理 | 品牌与门店、菜品套餐、桌台区域、员工权限、沽清、挂账、经营报表 | 前端 `xfcy-ui/next/apps/manager` · BFF `enterprise-web`（8081） |
-| 触屏收银 | 门店收银员 | 开台、点餐、加菜退菜、现金/挂账结账、换台、反结账 | 前端 `xfcy-ui/next/apps/cashier` · BFF `cash-web`（8085） |
-| 扫码点餐 | 顾客 | 微信扫码进店，浏览分类菜品、购物车下单、支付 | 前端 `xfcy-ui/next/apps/microapp`（Taro 4 → 小程序/H5）· BFF `microapp-web`（8087，`/microApp`） |
+| 平台运营中心 | 平台运营方 | 企业账号开通/编辑/停用/回收站、字典、运营人员 | 前端 `itxinfei-catering-ui/next/apps/operator` · BFF `operator-web`（8083） |
+| 商家管家 | 集团管理员 / 门店经理 | 品牌与门店、菜品套餐、桌台区域、员工权限、沽清、挂账、经营报表 | 前端 `itxinfei-catering-ui/next/apps/manager` · BFF `enterprise-web`（8081） |
+| 触屏收银 | 门店收银员 | 开台、点餐、加菜退菜、现金/挂账结账、换台、反结账 | 前端 `itxinfei-catering-ui/next/apps/cashier` · BFF `cash-web`（8085） |
+| 扫码点餐 | 顾客 | 微信扫码进店，浏览分类菜品、购物车下单、支付 | 前端 `itxinfei-catering-ui/next/apps/microapp`（Taro 4 → 小程序/H5）· BFF `microapp-web`（8087，`/microApp`） |
 
 切端逻辑：运营方管准入，集团/店长管自己的店，收银员管台面，顾客管自己那一单 —— 权限边界清楚，互不越界。B 端三端与 C 端共用同一套门店、菜品、订单、桌台数据。
 
@@ -105,34 +105,34 @@
 
 Spring Cloud 微服务：Nacos 注册与配置中心，网关统一路由 + Sa-Token 认证（token 走 `Authorization` 头）+ 租户头注入，Redis 共享会话，MyBatis-Plus 分库，Seata 分布式事务（挂账链路），Elasticsearch 菜品检索，RabbitMQ 异步消息（如开通短信）。
 
-调用分层：客户端 → `xfcy-gateway`（8080）→ 各端 BFF（`xfcy-web`）→ 业务 provider（`xfcy-service`）→ MySQL / Redis / ES / RabbitMQ。
+调用分层：客户端 → `itxinfei-catering-gateway`（8080）→ 各端 BFF（`itxinfei-catering-web`）→ 业务 provider（`itxinfei-catering-service`）→ MySQL / Redis / ES / RabbitMQ。
 
 | 模块 | 职责 |
 |---|---|
-| `xfcy-common` | 公共工具与基础组件 |
-| `xfcy-gateway` | API 网关：路由、CORS、Sa-Token 校验、租户上下文注入 |
-| `xfcy-service`（父工程） | 微服务业务层 |
-| `xfcy-service-common` | 服务层公共依赖 |
-| `xfcy-operator` / `xfcy-operator-api` | 运营域：企业账号、字典、运营人员 |
-| `xfcy-shop` / `xfcy-shop-api` | 集团域：品牌、门店 |
-| `xfcy-store` / `xfcy-store-api` | 门店域：菜品、套餐、桌台、员工、沽清、挂账、报表 |
-| `xfcy-order` / `xfcy-order-api` | 订单域：开台、点餐、结账、反结账 |
-| `xfcy-es` / `xfcy-es-api` | 菜品检索（Elasticsearch） |
-| `xfcy-service-job` | 定时任务（XXL-Job） |
-| `xfcy-service-mq` | 消息消费（RabbitMQ） |
-| `xfcy-web`（父工程） | BFF 表现层 |
-| `xfcy-enterprise-web` | 管家端 BFF（8081） |
-| `xfcy-operator-web` | 运营中心 BFF（8083） |
-| `xfcy-cash-web` | 收银端 BFF（8085） |
-| `xfcy-microapp-web` | C 端 BFF（8087，context-path `/microApp`，独立 StpLogic） |
-| `xfcy-web-common` | 表现层公共依赖 |
+| `itxinfei-catering-common` | 公共工具与基础组件 |
+| `itxinfei-catering-gateway` | API 网关：路由、CORS、Sa-Token 校验、租户上下文注入 |
+| `itxinfei-catering-service`（父工程） | 微服务业务层 |
+| `itxinfei-catering-service-common` | 服务层公共依赖 |
+| `itxinfei-catering-operator` / `itxinfei-catering-operator-api` | 运营域：企业账号、字典、运营人员 |
+| `itxinfei-catering-shop` / `itxinfei-catering-shop-api` | 集团域：品牌、门店 |
+| `itxinfei-catering-store` / `itxinfei-catering-store-api` | 门店域：菜品、套餐、桌台、员工、沽清、挂账、报表 |
+| `itxinfei-catering-order` / `itxinfei-catering-order-api` | 订单域：开台、点餐、结账、反结账 |
+| `itxinfei-catering-es` / `itxinfei-catering-es-api` | 菜品检索（Elasticsearch） |
+| `itxinfei-catering-service-job` | 定时任务（XXL-Job） |
+| `itxinfei-catering-service-mq` | 消息消费（RabbitMQ） |
+| `itxinfei-catering-web`（父工程） | BFF 表现层 |
+| `itxinfei-catering-enterprise-web` | 管家端 BFF（8081） |
+| `itxinfei-catering-operator-web` | 运营中心 BFF（8083） |
+| `itxinfei-catering-cash-web` | 收银端 BFF（8085） |
+| `itxinfei-catering-microapp-web` | C 端 BFF（8087，context-path `/microApp`，独立 StpLogic） |
+| `itxinfei-catering-web-common` | 表现层公共依赖 |
 
 ## 五、界面与原型
 
 - **高保真静态原型**：[docs/ui/](docs/ui/) 下 8 个页面（管家端 manager / 运营中心 operator / 收银端 cashier / C 端 microapp），纯 HTML 可直接用浏览器打开。
-- **设计系统**：[DESIGN.md](DESIGN.md)（视觉方向：品类标准）+ `xfcy-ui/next/packages/ui`（@xfcy/ui 组件库、tokens 与状态语义）。
-- **新前端工程**：`xfcy-ui/next/`（pnpm monorepo：`apps/` 五应用 + `packages/` ui、api、auth）。
-- 旧工程 `xfcy-ui/xfcy-guanjia`、`xfcy-yunyin`、`xfcy-weixin`、`xfcy-diancan` 保留作视觉与交互参考，不再是现状。
+- **设计系统**：[DESIGN.md](DESIGN.md)（视觉方向：品类标准）+ `itxinfei-catering-ui/next/packages/ui`（@itxinfei/ui 组件库、tokens 与状态语义）。
+- **新前端工程**：`itxinfei-catering-ui/next/`（pnpm monorepo：`apps/` 五应用 + `packages/` ui、api、auth）。
+- 旧工程 `itxinfei-catering-ui/itxinfei-catering-guanjia`、`itxinfei-catering-yunyin`、`itxinfei-catering-weixin`、`itxinfei-catering-diancan` 保留作视觉与交互参考，不再是现状。
 
 ## 六、本地起步
 
@@ -167,16 +167,16 @@ $env:SPRING_CLOUD_NACOS_CONFIG_SERVERADDR    = "127.0.0.1:8848"
 ### 3、前端
 
 ```bash
-cd xfcy-ui/next
+cd itxinfei-catering-ui/next
 pnpm install
-pnpm dev        # 全部应用；也可 pnpm --filter @xfcy/manager dev 单独起一端
+pnpm dev        # 全部应用；也可 pnpm --filter @itxinfei/manager dev 单独起一端
 ```
 
 环境要求：Node ≥ 18 + pnpm。
 
 ## 七、相关链接
 
-- 代码仓库：<https://gitee.com/itxinfei/xfcy>（前后端同仓，前端在 `xfcy-ui/`）
+- 代码仓库：<https://gitee.com/itxinfei/catering>（前后端同仓，前端在 `itxinfei-catering-ui/`）
 
 ![公众号](docs/心飞为你飞.jpg)
 
@@ -184,8 +184,8 @@ QQ 群 661543188 ｜ 邮箱 itxinfei@gmail.com
 
 ---
 
-仓库：[gitee.com/itxinfei/xfcy](https://gitee.com/itxinfei/xfcy)　·　[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)<br>
-官网：[itxinfei.github.io/xfcy](https://itxinfei.github.io/xfcy/)　·　[itxinfei-xfcy.pages.dev/xfcy](https://itxinfei-xfcy.pages.dev/xfcy/)
+仓库：[gitee.com/itxinfei/catering](https://gitee.com/itxinfei/catering)　·　[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)<br>
+官网：[itxinfei.github.io/itxinfei-catering](https://itxinfei.github.io/itxinfei-catering/)　·　[itxinfei-xfcy.pages.dev/itxinfei-catering](https://itxinfei-xfcy.pages.dev/itxinfei-catering/)
 
 ## 联系
 

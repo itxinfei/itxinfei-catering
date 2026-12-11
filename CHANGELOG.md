@@ -15,7 +15,7 @@
 - 四个 BFF（管家 8081 / 运营 8083 / 收银 8085 / C 端 8087）+ 网关（8080）+ 五个业务域 provider（运营 / 集团 / 门店 / 订单 / 检索）+ 定时任务 + MQ 消费
 - 双租户隔离：`shop_id`（集团）/ `store_id`（门店）贯穿全链路
 - 挂账链路 Seata 分布式事务；已结订单反结账留痕
-- 新前端工程 `xfcy-ui/next/`（pnpm monorepo，Vue 3 + TS + Vite，C 端 Taro 4）
+- 新前端工程 `itxinfei-catering-ui/next/`（pnpm monorepo，Vue 3 + TS + Vite，C 端 Taro 4）
 - `deploy/` 部署工具包：compose（含 XXL-Job / Seata 可选 profile）、Nacos 配置清单与导入脚本、4 库建库脚本、29 张表 DDL、重启脚本
 - 开源周边：[Wiki 四篇](docs/wiki/README.md)、项目官网（`docs/site/`）、[DESIGN.md](DESIGN.md) 设计系统、[CONTRIBUTING](CONTRIBUTING.md) / [SECURITY](SECURITY.md) / [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md)、Gitee 与 GitHub 的 PR 模板
 

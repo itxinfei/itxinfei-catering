@@ -9,12 +9,12 @@
 | 30 分钟跑起来 | [01-快速开始.md](./01-快速开始.md) |
 | 部署与运维 | [02-部署与运维.md](./02-部署与运维.md) |
 | 二次开发 | [03-二次开发.md](./03-二次开发.md) |
-| 设计系统（仓库根） | [DESIGN.md](https://gitee.com/itxinfei/xfcy/blob/master/DESIGN.md)（五端统一 token 与组件规范） |
-| 高保真原型 | [docs/ui/](https://gitee.com/itxinfei/xfcy/tree/master/docs/ui)（8 个页面，浏览器直接打开） |
-| 授权协议 | [LICENSE](https://gitee.com/itxinfei/xfcy/blob/master/LICENSE)（Apache-2.0） |
-| 源码 | <https://gitee.com/itxinfei/xfcy> |
-| 发行版 | <https://gitee.com/itxinfei/xfcy/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfcy/> · <https://itxinfei-xfcy.pages.dev/xfcy/> |
+| 设计系统（仓库根） | [DESIGN.md](https://gitee.com/itxinfei/catering/blob/master/DESIGN.md)（五端统一 token 与组件规范） |
+| 高保真原型 | [docs/ui/](https://gitee.com/itxinfei/catering/tree/master/docs/ui)（8 个页面，浏览器直接打开） |
+| 授权协议 | [LICENSE](https://gitee.com/itxinfei/catering/blob/master/LICENSE)（Apache-2.0） |
+| 源码 | <https://gitee.com/itxinfei/catering> |
+| 发行版 | <https://gitee.com/itxinfei/catering/releases>（当前 v3.0.0） |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-catering/> · <https://itxinfei-xfcy.pages.dev/itxinfei-catering/> |
 
 ## 适用读者
 

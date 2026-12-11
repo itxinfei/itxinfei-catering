@@ -5,15 +5,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.itxinfei</groupId>
-    <artifactId>xfcy</artifactId>
+    <artifactId>itxinfei-catering</artifactId>
     <packaging>pom</packaging>
     <version>1.0.0</version>
 
     <modules>
-        <module>xfcy-common</module>
-        <module>xfcy-gateway</module>
-        <module>xfcy-service</module>
-        <module>xfcy-web</module>
+        <module>itxinfei-catering-common</module>
+        <module>itxinfei-catering-gateway</module>
+        <module>itxinfei-catering-service</module>
+        <module>itxinfei-catering-web</module>
     </modules>
 
     <!-- Spring Boot 版本信息 -->

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>itxinfei-catering</artifactId>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>itxinfei-catering-service</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>itxinfei-catering-service-common</module>
+        <module>itxinfei-catering-operator</module>
+        <module>itxinfei-catering-operator-api</module>
+        <module>itxinfei-catering-service-mq</module>
+        <module>itxinfei-catering-shop-api</module>
+        <module>itxinfei-catering-shop</module>
+        <module>itxinfei-catering-store-api</module>
+        <module>itxinfei-catering-store</module>
+        <module>itxinfei-catering-es-api</module>
+        <module>itxinfei-catering-es</module>
+        <module>itxinfei-catering-order-api</module>
+        <module>itxinfei-catering-order</module>
+        <module>itxinfei-catering-service-job</module>
+    </modules>
+
+
+</project>

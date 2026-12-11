@@ -20,7 +20,7 @@ Closes #
 ### 验证方式
 
 - [ ] 后端 `mvn -B -DskipTests package` 通过
-- [ ] 前端 `cd xfcy-ui/next && pnpm install && pnpm build` 通过
+- [ ] 前端 `cd itxinfei-catering-ui/next && pnpm install && pnpm build` 通过
 - [ ] 按 `deploy/README.md` 冒烟顺序自测（Nacos 注册 → provider 直连 → 网关鉴权 → 端到端登录）
 - [ ] 涉及接口或表结构变更已同步脚本 / 文档
 
