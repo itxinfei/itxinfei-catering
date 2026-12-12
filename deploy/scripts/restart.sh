@@ -68,7 +68,7 @@ cmd_status() {
     pid="$(pid_on_port "$p")"
     cls=""
     if [ -n "$pid" ]; then
-      cls="$(printf '%s\n' "$java_cmds" | grep -F " $pid " | grep -oE 'com\.restkeeper\.[A-Za-z.]+' | head -1)"
+      cls="$(printf '%s\n' "$java_cmds" | grep -F " $pid " | grep -oE 'com\.itxinfei\.catering\.[A-Za-z.]+' | head -1)"
     fi
     printf '%-14s %-6s %-8s %s\n' "$n" "$p" "${pid:--}" "${cls:--}"
   done

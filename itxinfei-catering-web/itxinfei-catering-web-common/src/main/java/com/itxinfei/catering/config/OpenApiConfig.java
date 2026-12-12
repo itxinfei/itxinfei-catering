@@ -17,9 +17,9 @@ public class OpenApiConfig {
     private static final String SECURITY_NAME = "authorization";
 
     @Bean
-    public OpenAPI restkeeperOpenAPI() {
+    public OpenAPI cateringOpenAPI() {
         return new OpenAPI()
-                .info(new Info().title("心飞餐饮 RestKeeper API").version("1.0"))
+                .info(new Info().title("心飞餐饮 API").version("1.0"))
                 .components(new Components().addSecuritySchemes(SECURITY_NAME,
                         new SecurityScheme()
                                 .type(SecurityScheme.Type.APIKEY)

@@ -22,7 +22,7 @@ export default defineConfig({
     sourcemap: true,
     lib: {
       entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
-      name: 'XfcyUi',
+      name: 'ItxinfeiCateringUi',
       formats: ['es'],
       fileName: () => 'index.js',
     },

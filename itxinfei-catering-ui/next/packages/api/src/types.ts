@@ -16,7 +16,7 @@ export interface PageResult<T> {
   pages: number
 }
 
-/** provider 层裸返回信封，对应 com.restkeeper.utils.Result */
+/** provider 层裸返回信封，对应 com.itxinfei.catering.utils.Result */
 export interface ProviderResult<T = unknown> {
   status: number
   desc?: string

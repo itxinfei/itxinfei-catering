@@ -16,7 +16,7 @@ export default defineConfig({
     sourcemap: true,
     lib: {
       entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
-      name: 'XfcyApi',
+      name: 'ItxinfeiCateringApi',
       formats: ['es'],
       fileName: () => 'index.js',
     },
