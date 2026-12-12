@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://itxinfei-xfcy.pages.dev/sitemap-index.xml
+Sitemap: https://itxinfei-catering.pages.dev/sitemap-index.xml

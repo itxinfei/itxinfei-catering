@@ -14,7 +14,7 @@
 | 授权协议 | [LICENSE](https://gitee.com/itxinfei/catering/blob/master/LICENSE)（Apache-2.0） |
 | 源码 | <https://gitee.com/itxinfei/catering> |
 | 发行版 | <https://gitee.com/itxinfei/catering/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/itxinfei-catering/> · <https://itxinfei-xfcy.pages.dev/itxinfei-catering/> |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-catering/> · <https://itxinfei-catering.pages.dev/> |
 
 ## 适用读者
 
