@@ -68,6 +68,13 @@ async function submit() {
 
 <template>
   <div class="xf-login" :class="{ 'is-touch': touch }">
+    <aside class="xf-login__aside">
+      <span class="xf-login__aside-logo" aria-hidden="true">{{ logoText }}</span>
+      <p class="xf-login__aside-title">{{ brandTitle }}</p>
+      <p v-if="brandSubtitle" class="xf-login__aside-sub">{{ brandSubtitle }}</p>
+    </aside>
+
+    <div class="xf-login__panel">
     <div class="xf-login__card">
       <div class="xf-login__brand">
         <span class="xf-login__logo" aria-hidden="true">{{ logoText }}</span>
@@ -120,6 +127,7 @@ async function submit() {
       </form>
 
       <slot name="extra"></slot>
+    </div>
     </div>
   </div>
 </template>
