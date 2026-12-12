@@ -22,12 +22,12 @@ spring:
   datasource:
     store:
       driver-class-name: com.mysql.cj.jdbc.Driver
-      url: jdbc:mysql://192.168.20.88:3306/restkeeper_store?serverTimezone=Asia/Shanghai
+      url: jdbc:mysql://192.168.20.88:3306/itxinfei_catering_store?serverTimezone=Asia/Shanghai
       username: ${MYSQL_USERNAME:xf}
       password: ${MYSQL_PASSWORD:123456}
     order:
       driver-class-name: com.mysql.cj.jdbc.Driver
-      url: jdbc:mysql://192.168.20.88:3306/restkeeper_order?serverTimezone=Asia/Shanghai
+      url: jdbc:mysql://192.168.20.88:3306/itxinfei_catering_order?serverTimezone=Asia/Shanghai
       username: ${MYSQL_USERNAME:xf}
       password: ${MYSQL_PASSWORD:123456}
 mybatis-plus:

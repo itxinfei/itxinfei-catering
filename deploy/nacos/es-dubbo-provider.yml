@@ -2,7 +2,7 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://192.168.20.88:3306/restkeeper_store?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8
+    url: jdbc:mysql://192.168.20.88:3306/itxinfei_catering_store?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8
     username: ${MYSQL_USERNAME:xf}
     password: ${MYSQL_PASSWORD:123456}
   elasticsearch:
