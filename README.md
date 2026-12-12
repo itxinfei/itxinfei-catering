@@ -28,11 +28,11 @@
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/demo/manager/"><b>🏠 门店管家</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/demo/cashier/"><b>💰 收银点餐台</b></a> ·
-  <a href="https://itxinfei-xfcy.pages.dev/itxinfei-catering/demo/miniapp/"><b>🍜 扫码点餐</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/demo/manager/"><b>🏠 门店管家</b></a> ·
+  <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/demo/cashier/"><b>💰 收银点餐台</b></a> ·
+  <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/demo/miniapp/"><b>🍜 扫码点餐</b></a>
 </p>
 
 <p align="center">
@@ -185,7 +185,7 @@ QQ 群 661543188 ｜ 邮箱 itxinfei@gmail.com
 ---
 
 仓库：[gitee.com/itxinfei/catering](https://gitee.com/itxinfei/catering)　·　[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)<br>
-官网：[itxinfei.github.io/itxinfei-catering](https://itxinfei.github.io/itxinfei-catering/)　·　[itxinfei-xfcy.pages.dev/itxinfei-catering](https://itxinfei-xfcy.pages.dev/itxinfei-catering/)
+官网：[itxinfei.github.io/itxinfei-catering](https://itxinfei.github.io/itxinfei-catering/)　·　[itxinfei-catering.pages.dev/itxinfei-catering](https://itxinfei-catering.pages.dev/itxinfei-catering/)
 
 ## 联系
 
