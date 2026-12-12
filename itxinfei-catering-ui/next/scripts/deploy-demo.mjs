@@ -4,8 +4,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const ROOT = path.resolve(import.meta.dirname, '..')          // xfcy-ui/next
-const REPO = path.resolve(ROOT, '..', '..')                    // xfcy
+const ROOT = path.resolve(import.meta.dirname, '..')          // itxinfei-catering-ui/next
+const REPO = path.resolve(ROOT, '..', '..')                    // itxinfei-catering
 const DEMO = path.join(REPO, 'docs', 'demo')
 
 const TARGETS = {
@@ -16,11 +16,11 @@ const TARGETS = {
 }
 
 const gate = (title) =>
-  `<script src="../assets/gate/demo-gate.js" data-demo-project="xfcy" data-demo-title="心飞餐饮" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-standalone="1"></script>`
+  `<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-catering" data-demo-title="心飞餐饮" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-standalone="1"></script>`
 
 // microapp（Taro）无业务登录页：保留独立 login.html（自带 standalone 门禁），业务页用 login 跳转模式
 const gateLogin =
-  '<script src="../assets/gate/demo-gate.js" data-demo-project="xfcy" data-demo-title="心飞餐饮" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>'
+  '<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-catering" data-demo-title="心飞餐饮" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>'
 
 // 项目规则：演示站第一个画面必须是登录页。hash 路由下直接把首屏钉到登录路由。
 const firstScreenLogin =
@@ -75,8 +75,8 @@ for (const app of apps) {
   fs.writeFileSync(path.join(out, 'index.html'), rewritten, 'utf8')
 
   // 自检：入口页必须指向子路径
-  const base = `/xfcy/demo/${t.out}/`
-  const hasBase = /src="\/xfcy\/demo\//.test(rewritten)
+  const base = `/itxinfei-catering/demo/${t.out}/`
+  const hasBase = /src="\/itxinfei-catering\/demo\//.test(rewritten)
   const count = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(dir, e.name)) : 1), 0)
   console.log(`[${app}] → docs/demo/${t.out}  ${count(out)} 个文件  前缀${hasBase ? 'OK' : '缺失!'}`)
   if (!hasBase) process.exit(1)
