@@ -1,4 +1,4 @@
--- V1 restkeeper_store：菜品/桌台/员工/挂账库（逆向自 xfcy-store-api 实体 + Mapper）
+-- V1 itxinfei_catering_store：菜品/桌台/员工/挂账库（逆向自 itxinfei-catering-store 实体 + Mapper）
 -- 字符集 utf8mb4 / utf8mb4_general_ci，引擎 InnoDB。
 -- 继承 BaseStoreEntity 的表含 shop_id + store_id；无逻辑删除的表（t_dish_flavor、
 -- t_credit_company_user、t_remark、t_sell_calculation、t_setmeal_dish）按实体不加 is_deleted。

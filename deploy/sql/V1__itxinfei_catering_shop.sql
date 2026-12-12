@@ -1,4 +1,4 @@
--- V1 restkeeper_shop：门店/品牌库（逆向自 xfcy-shop-api 实体 + Mapper）
+-- V1 itxinfei_catering_shop：门店/品牌库（逆向自 itxinfei-catering-shop 实体 + Mapper）
 -- 字符集 utf8mb4 / utf8mb4_general_ci，引擎 InnoDB。
 -- 所有表带 shop_id（多租户拦截器自动追加条件），并含逻辑删除 is_deleted。
 -- t_store 的 category/password 为 StoreMapper.xml resultMap 引用但实体无字段，

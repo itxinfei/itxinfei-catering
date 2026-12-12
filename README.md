@@ -150,7 +150,7 @@ docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.optional.ym
 docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.optional.yml --profile seata  up -d
 ```
 
-库表：先执行 [deploy/sql/init.sql](deploy/sql/init.sql) 建 4 个业务库，再按顺序导入 [deploy/sql/](deploy/sql/) 下的 `V1__restkeeper_*.sql`（29 张表 + 视图，需手工导入，未接入自动迁移）。
+库表：先执行 [deploy/sql/init.sql](deploy/sql/init.sql) 建 4 个业务库，再按顺序导入 [deploy/sql/](deploy/sql/) 下的 `V1__itxinfei_catering_*.sql`（29 张表 + 视图，需手工导入，未接入自动迁移）。
 
 ### 2、后端
 

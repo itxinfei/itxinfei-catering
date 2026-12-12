@@ -57,7 +57,7 @@ pwsh deploy/nacos/import.ps1          # 或 bash deploy/nacos/import.sh
 | gateway.yml | 网关路由 + 鉴权白名单 |
 | enterprise-web.yml | OSS/文件上传 |
 
-> 连接地址统一 `192.168.20.88`，凭据见手册 §3；库名沿用代码现状 `restkeeper_*`（见 `deploy/sql/init.sql`）。
+> 连接地址统一 `192.168.20.88`，凭据见手册 §3；库名沿用代码现状 `itxinfei_catering_*`（见 `deploy/sql/init.sql`）。
 
 ## 3. 启动应用（覆盖 Nacos 地址）
 
@@ -73,13 +73,13 @@ pwsh deploy/nacos/import.ps1          # 或 bash deploy/nacos/import.sh
 
 ## 5. 表结构
 
-全仓无任何历史 `.sql`；29 张表 + `v_order_detail_all` 视图的 DDL 已由实体 + Mapper XML 逆向产出为 `deploy/sql/V1__restkeeper_{operator,shop,store,order}.sql`（未接入 Flyway 自动迁移，需手工导入）：
+全仓无任何历史 `.sql`；29 张表 + `v_order_detail_all` 视图的 DDL 已由实体 + Mapper XML 逆向产出为 `deploy/sql/V1__itxinfei_catering_{operator,shop,store,order}.sql`（未接入 Flyway 自动迁移，需手工导入）：
 
 ```bash
-docker exec -i <mysql容器> mysql -uroot -p123456 restkeeper_operator < deploy/sql/V1__restkeeper_operator.sql
-docker exec -i <mysql容器> mysql -uroot -p123456 restkeeper_shop     < deploy/sql/V1__restkeeper_shop.sql
-docker exec -i <mysql容器> mysql -uroot -p123456 restkeeper_store    < deploy/sql/V1__restkeeper_store.sql
-docker exec -i <mysql容器> mysql -uroot -p123456 restkeeper_order    < deploy/sql/V1__restkeeper_order.sql
+docker exec -i <mysql容器> mysql -uroot -p123456 itxinfei_catering_operator < deploy/sql/V1__itxinfei_catering_operator.sql
+docker exec -i <mysql容器> mysql -uroot -p123456 itxinfei_catering_shop     < deploy/sql/V1__itxinfei_catering_shop.sql
+docker exec -i <mysql容器> mysql -uroot -p123456 itxinfei_catering_store    < deploy/sql/V1__itxinfei_catering_store.sql
+docker exec -i <mysql容器> mysql -uroot -p123456 itxinfei_catering_order    < deploy/sql/V1__itxinfei_catering_order.sql
 ```
 
 库表清单与字段依据见 `docs/requirements.md` 6.2。`t_staff.status` 含在内。

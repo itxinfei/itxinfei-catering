@@ -1,4 +1,4 @@
--- V1 restkeeper_operator：运营平台库（逆向自 xfcy-operator-api 实体 + Mapper）
+-- V1 itxinfei_catering_operator：运营平台库（逆向自 itxinfei-catering-operator 实体 + Mapper）
 -- 字符集 utf8mb4 / utf8mb4_general_ci，引擎 InnoDB，与 deploy/sql/init.sql 建库一致。
 -- 说明：金额/数量类 Java Integer 一律 int（单位语义沿用原系统，疑为分）。
 -- 逆向来源：SysDictionary / OperatorUser / EnterpriseAccount。

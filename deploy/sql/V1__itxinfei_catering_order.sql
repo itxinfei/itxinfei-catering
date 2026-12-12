@@ -1,4 +1,4 @@
--- V1 restkeeper_order：订单/报表/历史库（逆向自 xfcy-order-api 与 xfcy-service-job 实体）
+-- V1 itxinfei_catering_order：订单/报表/历史库（逆向自 itxinfei-catering-order 与 itxinfei-catering-service-job 实体）
 -- 字符集 utf8mb4 / utf8mb4_general_ci，引擎 InnoDB。
 -- 含 job 模块历史表 t_his_order / t_his_order_detail（同库）与视图 v_order_detail_all。
 -- 所有业务表带 shop_id + store_id（多租户拦截器追加条件，视图同样必须含这两列）。
