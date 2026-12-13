@@ -1,6 +1,6 @@
 package com.itxinfei.catering.store.mq;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import com.itxinfei.catering.constants.SystemCode;
 import com.itxinfei.catering.mq.DishIndexMessage;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -32,3 +32,4 @@ public class DishIndexEventPublisher {
         rabbitTemplate.convertAndSend(SystemCode.DISH_INDEX_QUEUE, JSON.toJSONString(message));
     }
 }
+
