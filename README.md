@@ -7,8 +7,8 @@
 <h4 align="center">多租户餐饮 SaaS —— 运营中心 / 商家管家 / 触屏收银 / 扫码点餐，共用同一套门店、菜品、订单数据</h4>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/catering/stargazers"><img src="https://gitee.com/itxinfei/catering/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/catering/members"><img src="https://gitee.com/itxinfei/catering/badge/fork.svg?theme=gvp" alt="fork"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-catering/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-catering/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-catering/members"><img src="https://gitee.com/itxinfei/itxinfei-catering/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/status-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E4%B8%AD-brightgreen.svg" alt="status">
   <img src="https://img.shields.io/badge/type-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91-lightgrey.svg" alt="type">
   <img src="https://img.shields.io/badge/release-v3.0.0-C2410C.svg" alt="release">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-catering/"><b>🌐 官网</b></a> ·
+  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-catering/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-catering/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-catering/demo/manager/"><b>🏠 门店管家</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-catering/demo/cashier/"><b>💰 收银点餐台</b></a> ·
@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　<a href="https://itxinfei-catering.pages.dev/itxinfei-catering/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/demo/manager/"><b>🏠 门店管家</b></a> ·
   <a href="https://itxinfei-catering.pages.dev/itxinfei-catering/demo/cashier/"><b>💰 收银点餐台</b></a> ·
@@ -184,8 +184,12 @@ QQ 群 661543188 ｜ 邮箱 itxinfei@gmail.com
 
 ---
 
-仓库：[gitee.com/itxinfei/catering](https://gitee.com/itxinfei/catering)　·　[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)<br>
+仓库：[gitee.com/itxinfei/itxinfei-catering](https://gitee.com/itxinfei/itxinfei-catering)　·　[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)<br>
 官网：[itxinfei.github.io/itxinfei-catering](https://itxinfei.github.io/itxinfei-catering/)　·　[itxinfei-catering.pages.dev/itxinfei-catering](https://itxinfei-catering.pages.dev/itxinfei-catering/)
+
+## License
+
+本项目基于 Apache License 2.0 开源协议发布，详见 [LICENSE](LICENSE)。
 
 ## 联系
 
