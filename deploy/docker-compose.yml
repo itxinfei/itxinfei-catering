@@ -98,13 +98,15 @@ services:
       - "5601:5601"
 
   minio:
-    image: minio/minio:RELEASE.2026-06-06T02-44-06Z
+    # 部署手册 §2：MinIO AIStor 商业版无 license 会拒绝全部 S3 请求（§5.14），统一改 RustFS（S3 兼容、无授权门槛）；digest 固定（镜像内 1.0.6）
+    image: docker.1ms.run/rustfs/rustfs@sha256:ee717072290bec9b11abfc0365f8310b00df1cd9b3639943edae47bdef05044a
     container_name: itxinfei-catering-minio
-    command: server /data --console-address ":9001"
+    command: server /data --address ":9000" --console-enable --console-address ":9001"
     environment:
-      # 手册 §5-2：根密码必须 ≥8 位，否则启动即 FATAL
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-itxinfei123}
+      # RustFS 凭据；值沿用原 MINIO_ROOT_* 变量，.env 与应用 S3 配置无需改
+      RUSTFS_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      RUSTFS_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-itxinfei123}
+      RUSTFS_CONSOLE_ENABLE: "true"
       TZ: Asia/Shanghai
     ports:
       - "9000:9000"
