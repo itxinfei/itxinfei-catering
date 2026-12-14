@@ -176,7 +176,7 @@ pnpm dev        # 全部应用；也可 pnpm --filter @itxinfei/manager dev 单�
 
 ## 七、相关链接
 
-- 代码仓库：<https://gitee.com/itxinfei/catering>（前后端同仓，前端在 `itxinfei-catering-ui/`）
+- 代码仓库：<https://gitee.com/itxinfei/itxinfei-catering>（前后端同仓，前端在 `itxinfei-catering-ui/`）
 
 ![公众号](docs/心飞为你飞.jpg)
 
