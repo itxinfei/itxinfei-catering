@@ -6,7 +6,7 @@
 
 ## 资源
 
-- git https://gitee.com/itxinfei/itxinfei-catering-ui
+- git https://gitee.com/itxinfei/itxinfei-catering
 - 预览 
 
 ### 安装依赖

@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
   主页：https://gitee.com/itxinfei
-  仓库：https://gitee.com/itxinfei/catering
+  仓库：https://gitee.com/itxinfei/itxinfei-catering
   描述：省市区级联（vue-area-linkage 全局组件迁本地 el-cascader，保 v-model/level/data 用法）
 -->
 <template>

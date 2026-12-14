@@ -1,12 +1,12 @@
-> 本目录是 [itxinfei-catering](https://gitee.com/itxinfei/catering) 主仓库的前端部分（原独立仓库 itxinfei-catering-ui 已并入主仓库），以 Apache-2.0 授权，全文见 [LICENSE](LICENSE)。
+> 本目录是 [itxinfei-catering](https://gitee.com/itxinfei/itxinfei-catering) 主仓库的前端部分（原独立仓库 itxinfei-catering-ui 已并入主仓库），以 Apache-2.0 授权，全文见 [LICENSE](LICENSE)。
 
 <h1 align="center">心飞餐饮前端 · itxinfei-catering-ui</h1>
 
 <h4 align="center">现行前端在 next/ —— pnpm monorepo：管家端 / 运营中心 / 触屏收银 / C 端点餐，外加组件库与接口层</h4>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/catering/stargazers"><img src="https://gitee.com/itxinfei/catering/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/catering/members"><img src="https://gitee.com/itxinfei/catering/badge/fork.svg?theme=gvp" alt="fork"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-catering/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-catering/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-catering/members"><img src="https://gitee.com/itxinfei/itxinfei-catering/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/status-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E4%B8%AD-brightgreen.svg" alt="status">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
 </p>
@@ -25,14 +25,14 @@
   <a href="#三旧工程">旧工程</a> ·
   <a href="#四环境要求">环境</a> ·
   <a href="#五快速开始">快速开始</a> ·
-  <a href="https://gitee.com/itxinfei/catering">后端仓库</a>
+  <a href="https://gitee.com/itxinfei/itxinfei-catering">后端仓库</a>
 </p>
 
 ---
 
 ## 一、这是什么
 
-「心飞餐饮」的前端代码，现已并入后端主仓库 [itxinfei-catering](https://gitee.com/itxinfei/catering)——前后端同仓演进，改一次字段不用跨库对。目录下有两代工程：
+「心飞餐饮」的前端代码，现已并入后端主仓库 [itxinfei-catering](https://gitee.com/itxinfei/itxinfei-catering)——前后端同仓演进，改一次字段不用跨库对。目录下有两代工程：
 
 - **`next/`** —— 现行前端。pnpm monorepo，五个应用 + 三个共享包，按主仓库 [DESIGN.md](../DESIGN.md) 的设计规范落地。
 - **`itxinfei-catering-guanjia` / `itxinfei-catering-yunyin` / `itxinfei-catering-weixin` / `itxinfei-catering-diancan`** —— 早期参考工程，仅作视觉与交互对照，不参与现行构建。

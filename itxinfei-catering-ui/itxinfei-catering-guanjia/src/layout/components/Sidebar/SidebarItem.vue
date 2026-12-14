@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
   主页：https://gitee.com/itxinfei
-  仓库：https://gitee.com/itxinfei/catering
+  仓库：https://gitee.com/itxinfei/itxinfei-catering
   描述：侧边栏菜单项（class component 迁 script setup；element-ui slot= 迁 EP 插槽；node path 迁 path-browserify）
 -->
 <template>

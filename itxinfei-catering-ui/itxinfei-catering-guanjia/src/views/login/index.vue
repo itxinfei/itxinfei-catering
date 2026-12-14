@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
  * 主页：https://gitee.com/itxinfei
- * 仓库：https://gitee.com/itxinfei/catering
+ * 仓库：https://gitee.com/itxinfei/itxinfei-catering
  * 描述：登录页（class component 迁 script setup；element-ui Form/Input 迁 Element Plus；.native 事件修饰符移除）
 -->
 <template>

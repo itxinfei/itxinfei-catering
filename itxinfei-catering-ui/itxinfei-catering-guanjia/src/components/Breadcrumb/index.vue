@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
   主页：https://gitee.com/itxinfei
-  仓库：https://gitee.com/itxinfei/catering
+  仓库：https://gitee.com/itxinfei/itxinfei-catering
   描述：面包屑（class component + @Watch 迁 script setup；$route 迁 useRoute）
 -->
 <template>

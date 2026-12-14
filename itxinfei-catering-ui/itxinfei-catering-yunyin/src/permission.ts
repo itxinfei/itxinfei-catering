@@ -1,7 +1,7 @@
 /**
  * 作者：心飞为你飞
  * 主页：https://gitee.com/itxinfei
- * 仓库：https://gitee.com/itxinfei/catering
+ * 仓库：https://gitee.com/itxinfei/itxinfei-catering
  * 描述：路由守卫（token 判断 + 白名单 + NProgress，vuex-module store 引用迁 Pinia）
  */
 import router from './router'

@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
   主页：https://gitee.com/itxinfei
-  仓库：https://gitee.com/itxinfei/catering
+  仓库：https://gitee.com/itxinfei/itxinfei-catering
   描述：顶部导航栏（class component 迁 script setup；element-ui $message 迁 ElMessage；模板与样式逐字沿用原件）
 -->
 <template>

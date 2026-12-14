@@ -1,7 +1,7 @@
 /**
  * 作者：心飞为你飞
  * 主页：https://gitee.com/itxinfei
- * 仓库：https://gitee.com/itxinfei/catering
+ * 仓库：https://gitee.com/itxinfei/itxinfei-catering
  * 描述：登录态（token/用户信息），vuex-module-decorators class store 迁 Pinia setup 风格
  */
 import { defineStore } from 'pinia'

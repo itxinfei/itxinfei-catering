@@ -9,7 +9,7 @@
 
 - 工具 Android Studio
 
-- git https://gitee.com/itxinfei/itxinfei-catering-ui
+- git https://gitee.com/itxinfei/itxinfei-catering
 
 ## image
 

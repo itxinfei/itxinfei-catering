@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
   主页：https://gitee.com/itxinfei
-  仓库：https://gitee.com/itxinfei/catering
+  仓库：https://gitee.com/itxinfei/itxinfei-catering
   描述：SVG 图标组件（vue-svgicon 迁 import.meta.glob 内联方案；模板用法 <svg-icon :name="x" /> 不变）
 -->
 <template>

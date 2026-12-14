@@ -1,7 +1,7 @@
 /**
  * 作者：心飞为你飞
  * 主页：https://gitee.com/itxinfei
- * 仓库：https://gitee.com/itxinfei/catering
+ * 仓库：https://gitee.com/itxinfei/itxinfei-catering
  * 描述：路由守卫（vuex UserModule 迁 Pinia useUserStore；next 回调沿用，Vue Router 5 仍支持）
  */
 import router from './router'

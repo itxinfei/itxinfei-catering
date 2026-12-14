@@ -1,7 +1,7 @@
 /**
  * 作者：心飞为你飞
  * 主页：https://gitee.com/itxinfei
- * 仓库：https://gitee.com/itxinfei/catering
+ * 仓库：https://gitee.com/itxinfei/itxinfei-catering
  * 描述：ECharts 自适应 composable（ResizeMixin class 迁 composable；chart 实例由组件传入）
  */
 import { onBeforeUnmount, onMounted, onActivated, onDeactivated } from 'vue'

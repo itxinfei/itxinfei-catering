@@ -6,8 +6,8 @@
 
 | 内容 | 地址 |
 |---|---|
-| 源码（Gitee） | <https://gitee.com/itxinfei/catering> |
-| 发行版 | <https://gitee.com/itxinfei/catering/releases>（当前 v3.0.0） |
+| 源码（Gitee） | <https://gitee.com/itxinfei/itxinfei-catering> |
+| 发行版 | <https://gitee.com/itxinfei/itxinfei-catering/releases>（当前 v3.0.0） |
 | 项目官网 | <https://itxinfei.github.io/itxinfei-catering/> · <https://itxinfei-catering.pages.dev/> |
 | API 文档 | <https://itxinfei.github.io/itxinfei-catering/api.html> |
 | 文档站 | <https://itxinfei.github.io/itxinfei-catering/doc.html> |

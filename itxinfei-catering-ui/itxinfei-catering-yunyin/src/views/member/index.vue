@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
   主页：https://gitee.com/itxinfei
-  仓库：https://gitee.com/itxinfei/catering
+  仓库：https://gitee.com/itxinfei/itxinfei-catering
   描述：账号管理列表页（class component 迁 script setup；moment 迁 dayjs；slot-scope 迁 v-slot）
 -->
 <template>

@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
   主页：https://gitee.com/itxinfei
-  仓库：https://gitee.com/itxinfei/catering
+  仓库：https://gitee.com/itxinfei/itxinfei-catering
   描述：侧边栏（class component 迁 script setup；$router.options.routes 在 vue-router 5 用 getRoutes()）
 -->
 <template>

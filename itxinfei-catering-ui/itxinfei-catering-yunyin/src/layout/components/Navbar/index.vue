@@ -1,7 +1,7 @@
 <!--
   作者：心飞为你飞
   主页：https://gitee.com/itxinfei
-  仓库：https://gitee.com/itxinfei/catering
+  仓库：https://gitee.com/itxinfei/itxinfei-catering
   描述：顶部导航栏（class component 迁 script setup + Pinia store；门店切换为 guanjia 独有功能，yunyin 原版无）
 -->
 <template>

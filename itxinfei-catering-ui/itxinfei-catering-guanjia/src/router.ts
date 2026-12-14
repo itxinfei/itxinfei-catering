@@ -1,7 +1,7 @@
 /**
  * 作者：心飞为你飞
  * 主页：https://gitee.com/itxinfei
- * 仓库：https://gitee.com/itxinfei/catering
+ * 仓库：https://gitee.com/itxinfei/itxinfei-catering
  * 描述：路由表（vue-router 3 迁 5；路由结构沿用 Vue 2 原文，仅去掉 Vue.use 与 webpackChunkName 注释）
  */
 import { createRouter, createWebHashHistory } from 'vue-router'
