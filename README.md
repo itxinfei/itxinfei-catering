@@ -205,6 +205,34 @@ QQ 群 661543188 ｜ 邮箱 itxinfei@gmail.com
 仓库：[gitee.com/itxinfei/itxinfei-catering](https://gitee.com/itxinfei/itxinfei-catering)　·　[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)<br>
 官网：[itxinfei.github.io/itxinfei-catering](https://itxinfei.github.io/itxinfei-catering/)　·　[itxinfei-catering.pages.dev](https://itxinfei-catering.pages.dev/)
 
+## 界面截图
+
+> 前三张取自仓库既有界面截图（原 `docs/site/shots/`，已归档至 `docs/screenshots/`），第四张为仓库在线演示站点餐页实拍（静态演示数据）。
+
+<div align="center">
+<img src="docs/screenshots/site-cashier.png" alt="收银点餐台" width="100%">
+</div>
+
+<p align="center"><sub>收银点餐台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/site-manager.png" alt="门店管理端" width="100%">
+</div>
+
+<p align="center"><sub>门店管理端</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/site-microapp-menu.png" alt="扫码点餐小程序" width="100%">
+</div>
+
+<p align="center"><sub>扫码点餐小程序</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-miniapp.png" alt="在线演示 · 扫码点餐菜单页" width="100%">
+</div>
+
+<p align="center"><sub>在线演示 · 扫码点餐菜单页</sub></p>
+
 ## License
 
 本项目基于 Apache License 2.0 开源协议发布，详见 [LICENSE](LICENSE)。
