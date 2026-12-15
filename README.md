@@ -72,7 +72,16 @@
 
 「心飞餐饮」是一套面向餐饮行业的多租户 SaaS：集团或单店在同一套系统内完成 **点餐 → 收银 → 挂账 → 经营报表** 的闭环，靠 `shop_id`（集团）/ `store_id`（门店）双租户字段隔离数据。
 
-早期技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `itxinfei-catering-*` 命名（包名沿用 `com.itxinfei.catering`）；前端在 `itxinfei-catering-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页施工中。
+早期技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `itxinfei-catering-*` 命名（包名沿用 `com.itxinfei.catering`）；前端在 `itxinfei-catering-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页推进中。
+
+### 痛点与解法
+
+| 你关心的 | 这套怎么解 |
+|---|---|
+| 集团和门店数据混在一起，总部看不到单店账 | `shop_id` / `store_id` 双租户字段隔离，集团与门店各看各的 |
+| 点餐、收银、挂账、报表各一套，对不上 | 同一套系统走完点餐→收银→挂账→经营报表闭环 |
+| 收银员、店长、顾客权限混用 | 运营管准入、店长管店、收银管台面、顾客管自己那一单，边界清楚 |
+| 多租户共享库担心串数据 | Sa-Token 认证 + 租户头注入，网关统一收口校验 |
 
 ## 二、四个端
 
@@ -126,6 +135,15 @@ Spring Cloud 微服务：Nacos 注册与配置中心，网关统一路由 + Sa-T
 | `itxinfei-catering-cash-web` | 收银端 BFF（8085） |
 | `itxinfei-catering-microapp-web` | C 端 BFF（8087，context-path `/microApp`，独立 StpLogic） |
 | `itxinfei-catering-web-common` | 表现层公共依赖 |
+
+## 关键数字
+
+以下来自上面的模块表与 README 中锁定的版本/端口，是工程结构与版本统计，不是性能压测数据：
+
+- **4 个端**：平台运营中心、商家管家、触屏收银、扫码点餐，共用同一套门店 / 菜品 / 订单 / 桌台数据
+- **5 个业务域**：运营、集团、门店、订单、检索，各有独立 service + api 模块
+- **4 个 BFF 端口**：8081（管家）、8083（运营）、8085（收银）、8087（C 端），网关 8080 统一收口
+- **Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5**，从 2019 年的 Boot 2.1.6 整体升级而来
 
 ## 五、界面与原型
 
