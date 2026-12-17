@@ -5,8 +5,9 @@ import org.apache.commons.codec.digest.Md5Crypt;
 import java.util.UUID;
 
 
-public class MD5CryptUtil
-{
+public class MD5CryptUtil {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MD5CryptUtil.class);
 
 	public static String getSalts(String password) {
 		String[] salts = password.split("\\$");
@@ -23,14 +24,14 @@ public class MD5CryptUtil
     
 	public static void main(String[] args) {
 		//摘要
-		System.out.println(DigestUtils.md5Hex("admin"+System.currentTimeMillis()));
+		log.info("{}", DigestUtils.md5Hex("admin"+System.currentTimeMillis()));
 		
-		System.out.println(DigestUtils.md5Hex("admin"+System.currentTimeMillis()));
+		log.info("{}", DigestUtils.md5Hex("admin"+System.currentTimeMillis()));
 		
-		System.out.println("---------"+ UUID.randomUUID());
+		log.info("---------{}", UUID.randomUUID());
 		
-		System.out.println(Md5Crypt.md5Crypt("admin".getBytes()));
-		System.out.println(Md5Crypt.md5Crypt("admin".getBytes()));
+		log.info("{}", Md5Crypt.md5Crypt("admin".getBytes()));
+		log.info("{}", Md5Crypt.md5Crypt("admin".getBytes()));
 
 	}
 
