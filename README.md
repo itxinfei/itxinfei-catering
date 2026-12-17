@@ -1,26 +1,15 @@
-<p align="center">
-  <img src="docs/brand/banner.png" alt="心飞餐饮 · XINFEI DINING" width="100%">
-</p>
+<p align="center"><img src="docs/brand/banner.png" alt="心飞餐饮 · ITXINFEI DINING" width="100%"/></p>
 
-<h1 align="center">心飞餐饮 · XinFei Dining</h1>
-
-<h4 align="center">多租户餐饮 SaaS —— 运营中心 / 商家管家 / 触屏收银 / 扫码点餐，共用同一套门店、菜品、订单数据</h4>
+<h1 align="center">心飞餐饮</h1>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/itxinfei-catering/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-catering/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-catering/members"><img src="https://gitee.com/itxinfei/itxinfei-catering/badge/fork.svg?theme=gvp" alt="fork"></a>
-  <img src="https://img.shields.io/badge/status-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E4%B8%AD-brightgreen.svg" alt="status">
-  <img src="https://img.shields.io/badge/type-%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91-lightgrey.svg" alt="type">
-  <img src="https://img.shields.io/badge/release-v3.0.0-C2410C.svg" alt="release">
-  <a href="https://github.com/itxinfei/itxinfei-catering"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fitxinfei-catering-181717.svg?logo=github&logoColor=white" alt="github"></a>
-  <a href="https://itxinfei.github.io/itxinfei-catering/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E5%AE%98%E7%BD%91-itxinfei.github.io%2Fitxinfei-catering-C2410C.svg" alt="site"></a>
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
-  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
-  <img src="https://img.shields.io/badge/JDK-25-007396.svg?logo=openjdk&logoColor=white" alt="JDK">
+  <b>多租户餐饮 SaaS：运营中心 / 商家管家 / 触屏收银 / 扫码点餐，共用同一套门店、菜品、订单数据</b><br/>
+  网关 + 7 个业务服务 + 4 端 BFF 共 12 个可启动应用，按 shop_id / store_id 两级租户字段隔离，覆盖点餐、收银、挂账、经营报表闭环
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-catering/"><b>🌐 官网</b></a> ·
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-catering/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-catering/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-catering/demo/manager/"><b>🏠 门店管家</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-catering/demo/cashier/"><b>💰 收银点餐台</b></a> ·
@@ -28,7 +17,8 @@
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　<a href="https://itxinfei-catering.pages.dev/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-catering.pages.dev/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-catering.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei-catering.pages.dev/demo/manager/"><b>🏠 门店管家</b></a> ·
   <a href="https://itxinfei-catering.pages.dev/demo/cashier/"><b>💰 收银点餐台</b></a> ·
@@ -36,24 +26,26 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Nacos-3.3.0-2B6CB0.svg" alt="Nacos">
-  <img src="https://img.shields.io/badge/Sa--Token-1.46-4FC08D.svg" alt="Sa-Token">
-  <img src="https://img.shields.io/badge/MyBatis--Plus-3.5.18.1-2176AE.svg" alt="MyBatis-Plus">
-  <img src="https://img.shields.io/badge/Seata-2.6.0-1C7ED6.svg" alt="Seata">
-  <img src="https://img.shields.io/badge/MySQL-8.4-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
-  <img src="https://img.shields.io/badge/Redis-8.10.3-DC382D.svg?logo=redis&logoColor=white" alt="Redis">
-  <img src="https://img.shields.io/badge/RabbitMQ-4.4.1-FF6600.svg?logo=rabbitmq&logoColor=white" alt="RabbitMQ">
+  <a href="https://gitee.com/itxinfei/itxinfei-catering" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-catering" target="_blank">GitHub</a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Elasticsearch-9.5.7-005571.svg?logo=elasticsearch&logoColor=white" alt="Elasticsearch">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
-  <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue">
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6.svg?logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Vite-6-646CFF.svg?logo=vite&logoColor=white" alt="Vite">
-  <img src="https://img.shields.io/badge/Taro-4-07C160.svg" alt="Taro">
-  <img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F-07C160.svg?logo=wechat&logoColor=white" alt="WeChat Mini Program">
+  <a href="https://gitee.com/itxinfei/itxinfei-catering/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-catering/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-catering/members"><img src="https://gitee.com/itxinfei/itxinfei-catering/badge/fork.svg?theme=gvp" alt="fork"></a>
 </p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，全部为前端模拟。GitHub Pages 为备用镜像。</sub></p>
 
 <p align="center">
   <a href="#一这是什么">这是什么</a> ·
@@ -115,6 +107,17 @@
 Spring Cloud 微服务：Nacos 注册与配置中心，网关统一路由 + Sa-Token 认证（token 走 `Authorization` 头）+ 租户头注入，Redis 共享会话，MyBatis-Plus 分库，Seata 分布式事务（挂账链路），Elasticsearch 菜品检索，RabbitMQ 异步消息（如开通短信）。
 
 调用分层：客户端 → `itxinfei-catering-gateway`（8080）→ 各端 BFF（`itxinfei-catering-web`）→ 业务 provider（`itxinfei-catering-service`）→ MySQL / Redis / ES / RabbitMQ。
+
+**核心技术栈**（主版本以根 `pom.xml`、`itxinfei-catering-ui/next/package.json` 与 `deploy/docker-compose.yml` 为准）：
+
+| 层次 | 选型 |
+| --- | --- |
+| 基础框架 | JDK 25、Spring Boot 4.0.10、Spring Cloud 2025.1.5、Spring Cloud Alibaba 2025.1.0.0 |
+| 注册配置 / 网关 | Nacos 3.3.1、Spring Cloud Gateway |
+| 持久层 / 搜索 | MyBatis-Plus 3.5.18.1、MySQL 8.4.13、Redis 8.10.3、Elasticsearch 9.5.7 |
+| 消息 / 事务 / 任务 | RabbitMQ 4.4.1、Seata 2.6.0、XXL-Job 3.5 |
+| 安全 / 工具 | Sa-Token 1.46.0、springdoc-openapi 3.2.1、FastJSON2 2.0.66、EasyExcel 4.0.3 |
+| 前端 | Vue 3、TypeScript 5、Vite 6、Taro 4（微信小程序）、pnpm 10 / Node 24.16.0 |
 
 | 模块 | 职责 |
 |---|---|
@@ -190,7 +193,7 @@ pnpm install
 pnpm dev        # 全部应用；也可 pnpm --filter @itxinfei/manager dev 单独起一端
 ```
 
-环境要求：Node ≥ 18 + pnpm。
+环境要求：Node 24.16.0（`.nvmrc`）+ pnpm 10（`packageManager`，见 `itxinfei-catering-ui/next/package.json`）。
 
 ## 七、相关链接
 
