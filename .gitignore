@@ -147,3 +147,6 @@ dist-demo/
 # 首屏真实截图 / 品牌图入库（2026-12-08）
 !/docs/*-workbench.png
 !/docs/*-hero.png
+# 商业交付文档需入库（2026-12-18）
+!/docs/paid/
+!/docs/paid/**
