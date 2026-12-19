@@ -27,7 +27,8 @@
 
 <p align="center">
   <a href="https://gitee.com/itxinfei/itxinfei-catering" target="_blank">Gitee</a> ·
-  <a href="https://github.com/itxinfei/itxinfei-catering" target="_blank">GitHub</a>
+  <a href="https://github.com/itxinfei/itxinfei-catering" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-catering/releases">版本发布</a>
 </p>
 
 <p align="center">
@@ -45,123 +46,196 @@
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
-<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，全部为前端模拟。GitHub Pages 为备用镜像。</sub></p>
-
-<p align="center">
-  <a href="#一这是什么">这是什么</a> ·
-  <a href="#二四个端">四个端</a> ·
-  <a href="#三业务流程">业务流程</a> ·
-  <a href="#四技术架构">技术架构</a> ·
-  <a href="#五界面与原型">界面与原型</a> ·
-  <a href="#六本地起步">本地起步</a> ·
-  <a href="#七相关链接">相关链接</a> ·
-  <a href="https://itxinfei.github.io/itxinfei-catering/">项目官网</a>
-</p>
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，全部为前端模拟。完整后端需按「启动」部署 Nacos / MySQL / Redis / RabbitMQ / Elasticsearch。GitHub Pages 为备用镜像。</sub></p>
 
 ---
 
-## 一、这是什么
+## 60 秒看懂
 
-「心飞餐饮」是一套面向餐饮行业的多租户 SaaS：集团或单店在同一套系统内完成 **点餐 → 收银 → 挂账 → 经营报表** 的闭环，靠 `shop_id`（集团）/ `store_id`（门店）双租户字段隔离数据。
+一套多租户餐饮 SaaS，把「平台运营 → 商家 / 门店管理 → 触屏收银 → 顾客扫码点餐」四条业务线收进同一套门店、菜品、订单、桌台数据。后端是 Spring Cloud 微服务：网关统一路由与 Sa-Token 鉴权，4 个端 BFF 对接 7 个业务 provider，MySQL 分库、Redis 共享会话、Elasticsearch 菜品检索、RabbitMQ 异步消息、Seata 支撑挂账分布式事务；前端当前主推 `itxinfei-catering-ui/next` pnpm monorepo（运营 / 管家 / 收银为 Vue 3，扫码点餐为 React + Taro 4），并保留早期的 Element Plus 与 Taro 工程。
 
-早期技术栈（Spring Boot 2.1.6 + Spring Cloud Greenwich.SR2，2019 年前后）已整体升级：当前是 Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 微服务，模块统一 `itxinfei-catering-*` 命名（包名沿用 `com.itxinfei.catering`）；前端在 `itxinfei-catering-ui/next/` 以 pnpm monorepo 重写，按 [DESIGN.md](DESIGN.md) 的设计规范落地。项目处于活跃开发阶段：后端五个业务域 + 四端 BFF 已跑通核心链路，前端逐页推进中。
-
-### 痛点与解法
-
-| 你关心的 | 这套怎么解 |
-|---|---|
-| 集团和门店数据混在一起，总部看不到单店账 | `shop_id` / `store_id` 双租户字段隔离，集团与门店各看各的 |
-| 点餐、收银、挂账、报表各一套，对不上 | 同一套系统走完点餐→收银→挂账→经营报表闭环 |
-| 收银员、店长、顾客权限混用 | 运营管准入、店长管店、收银管台面、顾客管自己那一单，边界清楚 |
-| 多租户共享库担心串数据 | Sa-Token 认证 + 租户头注入，网关统一收口校验 |
-
-## 二、四个端
-
-| 端 | 谁在用 | 干什么 | 代码位置 |
-|---|---|---|---|
-| 平台运营中心 | 平台运营方 | 企业账号开通/编辑/停用/回收站、字典、运营人员 | 前端 `itxinfei-catering-ui/next/apps/operator` · BFF `operator-web`（8083） |
-| 商家管家 | 集团管理员 / 门店经理 | 品牌与门店、菜品套餐、桌台区域、员工权限、沽清、挂账、经营报表 | 前端 `itxinfei-catering-ui/next/apps/manager` · BFF `enterprise-web`（8081） |
-| 触屏收银 | 门店收银员 | 开台、点餐、加菜退菜、现金/挂账结账、换台、反结账 | 前端 `itxinfei-catering-ui/next/apps/cashier` · BFF `cash-web`（8085） |
-| 扫码点餐 | 顾客 | 微信扫码进店，浏览分类菜品、购物车下单、支付 | 前端 `itxinfei-catering-ui/next/apps/microapp`（Taro 4 → 小程序/H5）· BFF `microapp-web`（8087，`/microApp`） |
-
-切端逻辑：运营方管准入，集团/店长管自己的店，收银员管台面，顾客管自己那一单 —— 权限边界清楚，互不越界。B 端三端与 C 端共用同一套门店、菜品、订单、桌台数据。
-
-## 三、业务流程
-
-### 1、入驻开通
-
-运营人员在运营中心开通企业账号（8 位随机 `shopId` + 6 位随机密码，经 RabbitMQ 异步短信下发）→ 试用 7 天，到期可转正式/续费 → 企业登录管家端维护品牌、门店、门店经理、菜品分类/菜品/套餐、桌台区域、员工与权限。
-
-### 2、堂食主线（收银端）
-
-开台（`POST /table/log/open`）→ 点餐（`POST /order/add`）→ 加菜（同端点带 `orderId`）/ 退菜（`POST /order/returnDish`）→ 结账：现金 `POST /order/pay` 或挂账 `POST /order/pay/credit`（Seata 分布式事务，同步累加挂账主体额度）→ 桌台自动清空。已结订单可走反结账（`POST /order/reverse`）回退为未付并留痕；挂账后续在管家端还款（`POST /credit/repayment`）。
-
-### 3、顾客扫码点餐
-
-扫桌上二维码进入门店页 → 按分类/搜索（ES）浏览菜品与套餐 → 购物车下单（复用 `/order/add`）→ 支付（开发期打桩）。
-
-> 状态机、金额分单位、租户隔离等细则见 [docs/BUSINESS.md](docs/BUSINESS.md)，需求全量清单见 [docs/requirements.md](docs/requirements.md)。
-
-## 四、技术架构
-
-Spring Cloud 微服务：Nacos 注册与配置中心，网关统一路由 + Sa-Token 认证（token 走 `Authorization` 头）+ 租户头注入，Redis 共享会话，MyBatis-Plus 分库，Seata 分布式事务（挂账链路），Elasticsearch 菜品检索，RabbitMQ 异步消息（如开通短信）。
-
-调用分层：客户端 → `itxinfei-catering-gateway`（8080）→ 各端 BFF（`itxinfei-catering-web`）→ 业务 provider（`itxinfei-catering-service`）→ MySQL / Redis / ES / RabbitMQ。
-
-**核心技术栈**（主版本以根 `pom.xml`、`itxinfei-catering-ui/next/package.json` 与 `deploy/docker-compose.yml` 为准）：
-
-| 层次 | 选型 |
+| 你关心的事 | 心飞餐饮怎么解 |
 | --- | --- |
-| 基础框架 | JDK 25、Spring Boot 4.0.10、Spring Cloud 2025.1.5、Spring Cloud Alibaba 2025.1.0.0 |
-| 注册配置 / 网关 | Nacos 3.3.1、Spring Cloud Gateway |
-| 持久层 / 搜索 | MyBatis-Plus 3.5.18.1、MySQL 8.4.13、Redis 8.10.3、Elasticsearch 9.5.7 |
-| 消息 / 事务 / 任务 | RabbitMQ 4.4.1、Seata 2.6.0、XXL-Job 3.5 |
-| 安全 / 工具 | Sa-Token 1.46.0、springdoc-openapi 3.2.1、FastJSON2 2.0.66、EasyExcel 4.0.3 |
-| 前端 | Vue 3、TypeScript 5、Vite 6、Taro 4（微信小程序）、pnpm 10 / Node 24.16.0 |
+| 平台、商家、门店、收银员、顾客权限混在一起 | 四端 BFF 分离：运营中心 / 门店管家 / 触屏收银 / 扫码点餐，按 shop_id / store_id 两级租户隔离 |
+| 堂食点餐、收银、挂账、反结账流程长 | 收银端覆盖开台、点餐、加退菜、现金 / 挂账结账、换台、反结账，订单域统一落库 |
+| 顾客扫码点餐与门店数据两张皮 | 扫码点餐（Taro 小程序 / H5）与 B 端共用菜品、桌台、订单数据 |
+| 多租户数据串味 | 网关注入租户头，MyBatis-Plus 分库 + 租户字段隔离，Seata 保障挂账链路一致性 |
+| 想先看四端界面又不想起微服务 | `docs/demo/` 五目录静态 mock（admin / manager / cashier / miniapp / assets），访问码 `itxinfei` |
 
-| 模块 | 职责 |
-|---|---|
-| `itxinfei-catering-common` | 公共工具与基础组件 |
-| `itxinfei-catering-gateway` | API 网关：路由、CORS、Sa-Token 校验、租户上下文注入 |
-| `itxinfei-catering-service`（父工程） | 微服务业务层 |
-| `itxinfei-catering-service-common` | 服务层公共依赖 |
-| `itxinfei-catering-operator` / `itxinfei-catering-operator-api` | 运营域：企业账号、字典、运营人员 |
-| `itxinfei-catering-shop` / `itxinfei-catering-shop-api` | 集团域：品牌、门店 |
-| `itxinfei-catering-store` / `itxinfei-catering-store-api` | 门店域：菜品、套餐、桌台、员工、沽清、挂账、报表 |
-| `itxinfei-catering-order` / `itxinfei-catering-order-api` | 订单域：开台、点餐、结账、反结账 |
-| `itxinfei-catering-es` / `itxinfei-catering-es-api` | 菜品检索（Elasticsearch） |
-| `itxinfei-catering-service-job` | 定时任务（XXL-Job） |
-| `itxinfei-catering-service-mq` | 消息消费（RabbitMQ） |
-| `itxinfei-catering-web`（父工程） | BFF 表现层 |
-| `itxinfei-catering-enterprise-web` | 管家端 BFF（8081） |
-| `itxinfei-catering-operator-web` | 运营中心 BFF（8083） |
-| `itxinfei-catering-cash-web` | 收银端 BFF（8085） |
-| `itxinfei-catering-microapp-web` | C 端 BFF（8087，context-path `/microApp`，独立 StpLogic） |
-| `itxinfei-catering-web-common` | 表现层公共依赖 |
+> 这是一套**餐饮 SaaS 学习与二次开发工程**，不是开箱即用的生产收银系统；在线演示为静态 mock，真实支付、短信、打印与外卖对接需自行接入，见文末[边界](#边界)。
+
+---
+
+## 三条主线
+
+```text
+运营主线  平台运营中心(operator, Vue3, 5185) → operator-web BFF(8083) → operator provider（企业账号/字典/运营人员）
+门店主线  商家管家(manager, Vue3, 5184) → enterprise-web BFF(8081) → shop/store provider（品牌门店/菜品套餐/桌台/员工/沽清/挂账/报表）
+收银主线  触屏收银(cashier, Vue3, 5186) → cash-web BFF(8085) → order provider（开台/点餐/加退菜/结账/反结账）
+顾客主线  扫码点餐(microapp, React+Taro4) → microapp-web BFF(8087,/microApp) → order/store provider（浏览/购物车/下单/支付）
+基础主线  gateway(8080, Sa-Token/租户头) → Nacos · MySQL(4库) · Redis · ES9.5.7 · RabbitMQ · Seata · XXL-Job · RustFS
+```
+
+以上是模块职责与调用关系的梳理；Sa-Token 鉴权、租户隔离、Seata 挂账事务与 ES 检索的运行时行为未在完整中间件环境做端到端验证，见[边界](#边界)。
+
+---
 
 ## 关键数字
 
-以下来自上面的模块表与 README 中锁定的版本/端口，是工程结构与版本统计，不是性能压测数据：
+| 指标 | 结果 | 口径 |
+| --- | --- | --- |
+| 根 Maven 模块 | **4 个一级模块** | common / gateway / service / web（根 `pom.xml` 实测，2026-12-19） |
+| 启动类 | **12 个** | 1 网关 + 7 业务服务 + 4 端 BFF，与旧文档「12 个可启动应用」一致 |
+| Java 源文件 | **322 个** | 不含 `target/`，2026-12-19 实测 |
+| Controller / Mapper | **54 个 / 37 个** | `*Controller.java`、`*Mapper.java` 实测（MyBatis-Plus） |
+| 前端工程 | **next monorepo 5 apps + 3 个早期工程** | next：operator/manager/cashier/microapp/playground + packages(api/auth/ui)；早期：guanjia(45 `.vue`)、yunyin(40 `.vue`)、weixin(Taro) |
+| 在线演示端 | **4 个 + assets** | admin / manager / cashier / miniapp（`docs/demo/`） |
+| 数据库脚本 | **29 张表（纯 DDL，0 条 INSERT）** | `deploy/sql/` 4 个 `V1__` 脚本：operator 3 / order 8 / shop 3 / store 15；`init.sql` 建 4 个库 |
+| 技术基线 | **Boot 4.0.10 / JDK 25** | Spring Cloud 2025.1.5 · SCA 2025.1.0.0 · MyBatis-Plus 3.5.18.1 · Sa-Token 1.46.0 |
+| 构建验证 | **compile 通过** | 2026-12-19 本机根工程 `mvn -DskipTests compile` EXIT=0 |
 
-- **4 个端**：平台运营中心、商家管家、触屏收银、扫码点餐，共用同一套门店 / 菜品 / 订单 / 桌台数据
-- **5 个业务域**：运营、集团、门店、订单、检索，各有独立 service + api 模块
-- **4 个 BFF 端口**：8081（管家）、8083（运营）、8085（收银）、8087（C 端），网关 8080 统一收口
-- **Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5**，从 2019 年的 Boot 2.1.6 整体升级而来
+<sub>数字来自仓库源码、`pom.xml`、`package.json`、`deploy/sql/` 与本机构建统计，是工程结构统计，不是性能压测数据；演示站只证明界面，不证明后端。</sub>
 
-## 五、界面与原型
+---
 
-- **高保真静态原型**：[docs/ui/](docs/ui/) 下 8 个页面（管家端 manager / 运营中心 operator / 收银端 cashier / C 端 microapp），纯 HTML 可直接用浏览器打开。
-- **设计系统**：[DESIGN.md](DESIGN.md)（视觉方向：品类标准）+ `itxinfei-catering-ui/next/packages/ui`（@itxinfei/ui 组件库、tokens 与状态语义）。
-- **新前端工程**：`itxinfei-catering-ui/next/`（pnpm monorepo：`apps/` 五应用 + `packages/` ui、api、auth）。
-- 旧工程 `itxinfei-catering-ui/itxinfei-catering-guanjia`、`itxinfei-catering-yunyin`、`itxinfei-catering-weixin`、`itxinfei-catering-diancan` 保留作视觉与交互参考，不再是现状。
+## 为什么选它
 
-## 六、本地起步
+| 差异点 | 做到什么 |
+| --- | --- |
+| **四端业务闭环** | 运营中心、门店管家、触屏收银、扫码点餐共用门店 / 菜品 / 订单 / 桌台数据，权限边界清晰 |
+| **真实微服务分层** | 网关 → 端 BFF（web）→ 业务 provider（service）→ MySQL / Redis / ES / RabbitMQ，领域按 operator / shop / store / order / es / job / mq 拆分 |
+| **多租户与安全** | 网关统一路由 + Sa-Token 鉴权（`Authorization` 头）+ 租户头注入，MyBatis-Plus 分库与 shop_id / store_id 两级隔离 |
+| **餐饮特色能力** | 开台点餐、加菜退菜、现金 / 挂账结账、换台、反结账、沽清、桌台区域、员工权限、经营报表 |
+| **中间件齐全** | Nacos 3.3.1、MySQL 8.4.13、Redis 8.10.3、RabbitMQ 4.4.1、Elasticsearch 9.5.7 + Kibana、RustFS（S3 兼容对象存储），可选 XXL-Job / Seata profile |
+| **前端双技术栈** | 运营 / 管家 / 收银为 Vue 3.5 + Vite 8 + Element Plus 风格组件库（`@itxinfei/ui`），扫码点餐为 React 18 + Taro 4 多端 |
+| **可演示可部署** | `docs/demo/` 四端静态 mock，`deploy/docker-compose.yml` 一键起中间件，`deploy/nacos/import.ps1` 导入配置 |
+| **文档与商业方案** | `docs/模块与接口.md`、`docs/需求分析与技术选型.md`、`docs/MIDDLEWARE_DEPLOYMENT.md`、`docs/BUSINESS.md` 与 `docs/paid/` 商业方案 |
 
-### 1、中间件（Docker Compose）
+<details>
+<summary>展开：四端与 BFF 对应关系</summary>
+
+| 端 | 使用者 | 干什么 | 前端位置 | BFF / 端口 |
+| --- | --- | --- | --- | --- |
+| 平台运营中心 | 平台运营方 | 企业账号开通 / 编辑 / 停用 / 回收站、字典、运营人员 | `itxinfei-catering-ui/next/apps/operator`（Vue3，5185） | `operator-web`（8083） |
+| 商家管家 | 集团管理员 / 门店经理 | 品牌门店、菜品套餐、桌台区域、员工权限、沽清、挂账、经营报表 | `next/apps/manager`（Vue3，5184） | `enterprise-web`（8081） |
+| 触屏收银 | 门店收银员 | 开台、点餐、加菜退菜、现金 / 挂账结账、换台、反结账 | `next/apps/cashier`（Vue3，5186） | `cash-web`（8085） |
+| 扫码点餐 | 顾客 | 微信扫码进店、分类菜品、购物车下单、支付 | `next/apps/microapp`（React + Taro 4） | `microapp-web`（8087，`/microApp`） |
+
+切端逻辑：运营方管准入，集团 / 店长管自己的店，收银员管台面，顾客管自己那一单；B 端三端与 C 端共用同一套门店、菜品、订单、桌台数据。
+
+</details>
+
+---
+
+## 界面
+
+> ⚠️ 以下为仓库自带静态演示站 `docs/demo/` 的 **mock 截图**（2026-12 整理），数据全为前端假数据，**不对接真实后端、非 192.168.20.88 运行环境**；真实菜品、订单与支付需后端部署后替换。
+
+<table>
+<tr>
+<td align="center" width="50%">
+  <img src="docs/screenshots/site-manager.png" alt="门店管家" width="100%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
+  <br/><sub><b>门店管家</b> · 经营与门店管理（mock）</sub>
+</td>
+<td align="center" width="50%">
+  <img src="docs/screenshots/site-cashier.png" alt="触屏收银" width="100%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
+  <br/><sub><b>触屏收银</b> · 点餐结账台（mock）</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+  <img src="docs/screenshots/site-microapp-menu.png" alt="扫码点餐菜单" width="100%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
+  <br/><sub><b>扫码点餐</b> · 顾客端菜单（mock）</sub>
+</td>
+<td align="center" width="50%">
+  <img src="docs/screenshots/demo-miniapp.png" alt="小程序演示" width="100%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
+  <br/><sub><b>小程序演示</b> · Taro 多端静态演示</sub>
+</td>
+</tr>
+</table>
+
+完整可点界面见[在线演示](https://itxinfei-catering.pages.dev/demo/)（admin / manager / cashier / miniapp 四端）。
+
+---
+
+## 架构
+
+```text
+接入层   运营 operator(Vue3,5185) · 管家 manager(Vue3,5184) · 收银 cashier(Vue3,5186) · 扫码 microapp(React+Taro4)
+网关层   itxinfei-catering-gateway(8080)：路由 · CORS · Sa-Token 校验 · 租户上下文注入
+BFF 层   operator-web(8083) · enterprise-web(8081) · cash-web(8085) · microapp-web(8087,/microApp)
+业务层   operator · shop · store · order · es · service-job(XXL-Job) · service-mq(RabbitMQ)
+支撑层   Nacos 3.3.1 · Redis（共享会话）· MyBatis-Plus（分库/租户）· Seata（挂账事务）· ES 9.5.7（菜品检索）· RustFS（对象存储）
+数据层   MySQL 8.4.13（init.sql 建 4 库 + 29 张 V1 表）· RabbitMQ 4.4.1 · Elasticsearch 9.5.7
+```
+
+调用分层：客户端 → `itxinfei-catering-gateway`（8080）→ 各端 BFF（`itxinfei-catering-web`）→ 业务 provider（`itxinfei-catering-service`）→ MySQL / Redis / ES / RabbitMQ。
+
+<details>
+<summary>展开：模块职责与端口口径</summary>
+
+### 后端模块
+
+| 模块 | 职责 |
+| --- | --- |
+| `itxinfei-catering-common` | 公共工具与基础组件 |
+| `itxinfei-catering-gateway` | API 网关：路由、CORS、Sa-Token 校验、租户上下文注入（8080） |
+| `itxinfei-catering-service`（父工程） | 微服务业务层，含 service-common 与各域 provider |
+| `operator` / `operator-api` | 运营域：企业账号、字典、运营人员 |
+| `shop` / `shop-api` | 集团域：品牌、门店 |
+| `store` / `store-api` | 门店域：菜品、套餐、桌台、员工、沽清、挂账、报表 |
+| `order` / `order-api` | 订单域：开台、点餐、结账、反结账（9992） |
+| `es` / `es-api` | 菜品检索（Elasticsearch，端口由 Nacos 下发） |
+| `service-job` | 定时任务（XXL-Job，8001） |
+| `service-mq` | 消息消费（RabbitMQ，8089） |
+| `itxinfei-catering-web`（父工程） | BFF 表现层：operator/enterprise/cash/microapp 四端 |
+
+### 本地 `application.yml` 实测端口
+
+| 服务 | 端口 | 服务 | 端口 |
+| --- | --- | --- | --- |
+| gateway | 8080 | order provider | 9992 |
+| store provider | 9991 | service-job | 8001 |
+| service-mq | 8089 | enterprise-web | 8081 |
+| operator-web | 8083 | cash-web | 8085 |
+| microapp-web | 8087 | operator / shop / es provider | 由 Nacos 配置下发 |
+
+> 网关统一入口为 8080；`operator`、`shop`、`es` 三个 provider 的 `application.yml` 未显式声明 `server.port`，实际端口以 Nacos 配置集与启动日志为准。
+
+</details>
+
+---
+
+## 技术栈
+
+| 层 | 选型（版本以 `pom.xml` / `package.json` / compose 实测为准） |
+| --- | --- |
+| 基础框架 | JDK 25 · Spring Boot **4.0.10** · Spring Cloud **2025.1.5** · Spring Cloud Alibaba **2025.1.0.0** |
+| 注册配置 / 网关 | Nacos 3.3.1 · Spring Cloud Gateway |
+| 认证 / 租户 | **Sa-Token 1.46.0**（`Authorization` 头）· 网关租户头注入 · Redis 共享会话 |
+| 持久层 / 搜索 | MyBatis-Plus 3.5.18.1（分库 + 租户字段）· MySQL 8.4.13 · Elasticsearch 9.5.7 + Kibana 9.5.7 |
+| 消息 / 事务 / 任务 | RabbitMQ 4.4.1-management · Seata 2.6.0（挂账链路，可选 profile）· XXL-Job 3.5（可选 profile） |
+| 对象存储 | RustFS（S3 兼容，compose 服务名仍为 `minio`，镜像 `rustfs/rustfs@sha256:ee717072…`，控制台 9009） |
+| 工具 / 文档 | springdoc-openapi 3.2.1 · FastJSON2 2.0.66 · EasyExcel 4.0.3 |
+| B 端前端 | Vue 3.5.46 · Vite 8.4.1 · TypeScript · Pinia 4.1.0 · vue-router 5.6.0 · `@itxinfei/ui` / `@itxinfei/api`（workspace） |
+| C 端前端 | React 18.3.1 · Taro 4.3.3（微信小程序 / H5 多端） |
+| 早期前端 | `itxinfei-catering-admin`（guanjia，Vue3 + Element Plus，45 `.vue`）· `itxinfei-catering-ops`（yunyin，40 `.vue`）· `itxinfei-catering-weixin`（Taro 多端） |
+| 构建 / 部署 | Maven 多模块 · pnpm workspace（Node 24.16.0，包管理器版本以 `next/package.json` 的 `packageManager` 为准）· Docker Compose · GitHub Actions（仅 `deploy-cf-pages.yml` 官网部署） |
+
+<sub>版本取自根 / 各模块 `pom.xml`、`itxinfei-catering-ui/next/package.json` 与 `deploy/docker-compose.yml`（2026-12-19 实测）；旧版 README 技术栈表中的「Vite 6」与当前 `next` 实测 Vite 8.4.1 不一致，以实测为准。</sub>
+
+---
+
+## 启动
+
+**前置环境**：JDK 25、Maven 3.9+、Node 24.16.0（根 `.nvmrc` 已固化）、pnpm（`next` monorepo 使用 workspace）、Docker / Docker Compose（起中间件）。
+
+**第 1 步：启动中间件（Docker Compose）。**
 
 ```powershell
-docker compose -f deploy/docker-compose.yml up -d     # Nacos 3.3.1 / MySQL 8.4.13 / Redis 8.10.3 / RabbitMQ 4.4.1 / Elasticsearch 9.5.7
-pwsh deploy/nacos/import.ps1                          # 导入 Nacos 配置清单
+docker compose -f deploy/docker-compose.yml up -d
+# Nacos 3.3.1 / MySQL 8.4.13 / Redis 8.10.3 / RabbitMQ 4.4.1 / Elasticsearch 9.5.7 / Kibana / RustFS
+pwsh deploy/nacos/import.ps1
 ```
 
 可选中间件（XXL-Job Admin、Seata）：
@@ -171,87 +245,142 @@ docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.optional.ym
 docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.optional.yml --profile seata  up -d
 ```
 
-库表：先执行 [deploy/sql/init.sql](deploy/sql/init.sql) 建 4 个业务库，再按顺序导入 [deploy/sql/](deploy/sql/) 下的 `V1__itxinfei_catering_*.sql`（29 张表 + 视图，需手工导入，未接入自动迁移）。
+**第 2 步：初始化数据库。** 先执行 [`deploy/sql/init.sql`](deploy/sql/init.sql) 建 4 个业务库，再按顺序导入 [`deploy/sql/`](deploy/sql/) 下的 `V1__itxinfei_catering_*.sql`（共 29 张表，纯 DDL、无种子数据，需手工导入，未接入 Flyway 自动迁移）：
 
-### 2、后端
+```powershell
+mysql -uroot -p < deploy/sql/init.sql
+# 再按 operator → shop → store → order 顺序导入对应 V1 脚本（具体库名以 init.sql 与脚本 USE 语句为准）
+```
 
-应用 `application.yml` 默认连内网 Nacos（192.168.20.88:8848），本地需覆盖地址后再启动：
+**第 3 步：启动后端。** 应用 `application.yml` 默认连内网 Nacos（`192.168.20.88:8848`），本地需覆盖地址后再启动：
 
 ```powershell
 $env:SPRING_CLOUD_NACOS_DISCOVERY_SERVERADDR = "127.0.0.1:8848"
 $env:SPRING_CLOUD_NACOS_CONFIG_SERVERADDR    = "127.0.0.1:8848"
-# 然后启动 gateway / 各 web / 各 provider（IDE 或 mvn spring-boot:run）
+# 然后启动 gateway / 各 web BFF / 各 provider（IDE 运行 *Application，或 mvn -pl <module> spring-boot:run）
 ```
 
-环境要求：JDK 25 + Maven。冒烟顺序与验证点见 [deploy/README.md](deploy/README.md)。
+2026-12-19 本机根工程 `mvn -DskipTests compile` **EXIT=0**。冒烟顺序与验证点见 [`deploy/README.md`](deploy/README.md)；Nacos 配置集由 `deploy/nacos/import.ps1` 导入，数据源、Redis、RabbitMQ、ES 与 RustFS 地址在 Nacos 配置中按本地环境修改。
 
-### 3、前端
+**第 4 步：启动前端（next monorepo）。**
 
 ```bash
 cd itxinfei-catering-ui/next
 pnpm install
-pnpm dev        # 全部应用；也可 pnpm --filter @itxinfei/manager dev 单独起一端
+pnpm dev                 # 启动全部应用；也可 pnpm --filter @itxinfei/manager dev 单独起一端
+# manager 5184 · cashier 5186 · operator 5185（microapp 端口以其 vite/Taro 配置为准）
 ```
 
-环境要求：Node 24.16.0（`.nvmrc`）+ pnpm 10（`packageManager`，见 `itxinfei-catering-ui/next/package.json`）。
+> 早期前端工程（`itxinfei-catering-guanjia` / `itxinfei-catering-yunyin` / `itxinfei-catering-weixin`）仍在仓内，当前主推 `next` monorepo；如需运行旧工程，进入对应目录 `npm install && npm run dev`。
 
-## 七、相关链接
+**配置替换提醒：** Nacos 地址 / 命名空间、MySQL / Redis / RabbitMQ / ES / RustFS 口令、Sa-Token 密钥与租户头均为开发默认值，部署必须替换；不要把真实密钥提交进仓库，开发默认口令不得直接用于生产。
 
-- 代码仓库：<https://gitee.com/itxinfei/itxinfei-catering>（前后端同仓，前端在 `itxinfei-catering-ui/`）
+**只想看界面、不起后端：** 直接访问[在线演示](https://itxinfei-catering.pages.dev/demo/)，入口访问码 `itxinfei`（Cloudflare 与 GitHub Pages 一致），admin / manager / cashier / miniapp 均为 `admin / 123456` 已预填，直接点「登录」即可（静态演示不校验密码），所有写操作只在前端模拟。
 
-![公众号](docs/心飞为你飞.jpg)
-
-QQ 群 661543188 ｜ 邮箱 itxinfei@gmail.com
+> 以上步骤依据 `pom.xml`、各服务 `application.yml`、`deploy/docker-compose.yml`、`deploy/sql/`、`deploy/nacos/` 与 `next/package.json` 整理；Nacos 配置集内容、各 provider 端口与 microapp 开发端口以实际配置 / 启动日志为准。
 
 ---
 
-仓库：[gitee.com/itxinfei/itxinfei-catering](https://gitee.com/itxinfei/itxinfei-catering)　·　[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)<br>
-官网：[itxinfei.github.io/itxinfei-catering](https://itxinfei.github.io/itxinfei-catering/)　·　[itxinfei-catering.pages.dev](https://itxinfei-catering.pages.dev/)
+## 文档与资源
 
-## 界面截图
+| 内容 | 位置 |
+| --- | --- |
+| 在线演示（admin / manager / cashier / miniapp） | [`docs/demo/`](docs/demo/) |
+| 界面截图（4 张） | [`docs/screenshots/`](docs/screenshots/) |
+| 运营工作台图 | [`docs/itxinfei-catering-workbench.png`](docs/itxinfei-catering-workbench.png) |
+| 模块与接口说明 | [`docs/模块与接口.md`](docs/模块与接口.md) |
+| 需求分析与技术选型 | [`docs/需求分析与技术选型.md`](docs/需求分析与技术选型.md) |
+| 中间件部署说明 | [`docs/MIDDLEWARE_DEPLOYMENT.md`](docs/MIDDLEWARE_DEPLOYMENT.md) |
+| 业务说明 | [`docs/BUSINESS.md`](docs/BUSINESS.md) · [`docs/requirements.md`](docs/requirements.md) |
+| 自研文档站（GFM 查看器） | [`docs/api.html`](docs/api.html) · [`docs/doc.html`](docs/doc.html) |
+| 官网静态产物（Astro 构建） | [`docs/index.html`](docs/index.html)（源码在 Astro 母版工程，勿手改构建产物） |
+| 部署编排与 SQL | [`deploy/docker-compose.yml`](deploy/docker-compose.yml) · [`deploy/docker-compose.optional.yml`](deploy/docker-compose.optional.yml) · [`deploy/sql/`](deploy/sql/) · [`deploy/nacos/import.ps1`](deploy/nacos/import.ps1) · [`deploy/README.md`](deploy/README.md) |
+| 前端 monorepo | [`itxinfei-catering-ui/next/`](itxinfei-catering-ui/next/) |
+| 商业交付方案 | [在线查看方案](docs/paid/商业交付方案-catering.md) · [Word 版](docs/paid/商业交付方案-catering.docx) |
+| 贡献 / 设计 / 变更 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`DESIGN.md`](DESIGN.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`PRODUCT.md`](PRODUCT.md) |
+| 公众号二维码 | [`docs/心飞为你飞.jpg`](docs/心飞为你飞.jpg) |
+| 开源协议 | [`LICENSE`](LICENSE)（Apache-2.0） |
+| 英文 README | [`README.en.md`](README.en.md) |
 
-> 前三张取自仓库既有界面截图（原 `docs/site/shots/`，已归档至 `docs/screenshots/`），第四张为仓库在线演示站点餐页实拍（静态演示数据）。
+---
 
-<div align="center">
-<img src="docs/screenshots/site-cashier.png" alt="收银点餐台" width="100%">
-</div>
+## 边界
 
-<p align="center"><sub>收银点餐台</sub></p>
+诚实说清楚，免得你踩坑：
 
-<div align="center">
-<img src="docs/screenshots/site-manager.png" alt="门店管理端" width="100%">
-</div>
+- **教学 / 二次开发工程，非开箱即用生产收银系统**：`docs/demo/` 四端为静态 mock，不连网关与 provider，不能验证真实点餐、收银、挂账、支付与打印；未做生产级压测与安全审计。
+- **数据库为纯 DDL、无种子数据**：`deploy/sql/` 4 个 `V1__` 脚本共 29 张表、0 条 INSERT，`init.sql` 仅建库；导入后需自行准备账号、门店、菜品与字典数据，且未接入 Flyway 自动迁移（尽管文件名带 `V1__` 前缀），需手工按顺序导入。
+- **默认连内网 Nacos**：各服务 `application.yml` 默认指向 `192.168.20.88:8848`，本地开发必须用环境变量覆盖为 `127.0.0.1:8848` 并先导入 `deploy/nacos/import.ps1` 配置；`operator` / `shop` / `es` 三个 provider 端口由 Nacos 下发，仓库内无本地端口。
+- **中间件依赖较重**：完整运行需 Nacos、MySQL、Redis、RabbitMQ、Elasticsearch + Kibana、RustFS；Seata 与 XXL-Job 为可选 profile。compose 中对象存储服务名仍叫 `minio`，实际镜像已是 RustFS（S3 兼容），排障时不要被服务名误导。
+- **前端新旧并存**：当前主推 `itxinfei-catering-ui/next` pnpm monorepo（Vue3 三端 + React/Taro 扫码端）；`itxinfei-catering-guanjia`、`itxinfei-catering-yunyin`、`itxinfei-catering-weixin` 为早期工程，维护状态与依赖版本以仓库为准，不要把两套前端的端口 / 代理混为一谈。
+- **支付与外部能力需自行接入**：扫码点餐的真实微信 / 支付宝支付、小票打印、外卖平台对接、短信与对象存储凭据未在开源骨架中完整提供；挂账分布式事务（Seata）、ES 菜品检索与 RabbitMQ 异步消息需在完整中间件环境验证。
+- **多租户隔离需持续验证**：shop_id / store_id 两级隔离与网关租户头注入是设计与代码层面的实现，跨租户越权、租户头伪造与数据权限边界需在安全测试中确认，不能仅凭字段存在认定安全。
+- **截图与演示口径**：`docs/screenshots/` 为 2026-12 静态演示整理，`docs/demo/` 为 mock 数据，均非 192.168.20.88 运行环境；GitHub Actions 仅部署官网（`deploy-cf-pages.yml`），无后端编译 CI。
 
-<p align="center"><sub>门店管理端</sub></p>
+---
 
-<div align="center">
-<img src="docs/screenshots/site-microapp-menu.png" alt="扫码点餐小程序" width="100%">
-</div>
+## 开源版与商业交付
 
-<p align="center"><sub>扫码点餐小程序</sub></p>
+本仓源码以 **Apache-2.0** 协议开源（见 [`LICENSE`](LICENSE)），可自由学习、修改与商用，但需保留版权声明与许可文件。仓库附带商业交付方案：[在线查看方案](docs/paid/商业交付方案-catering.md)　|　[下载 Word 版](docs/paid/商业交付方案-catering.docx)。
 
-<div align="center">
-<img src="docs/screenshots/demo-miniapp.png" alt="在线演示 · 扫码点餐菜单页" width="100%">
-</div>
+| 项目 | 开源版（本仓库） | 商业交付 |
+| --- | --- | --- |
+| 四端前端 | 运营 / 管家 / 收银 / 扫码点餐源码 + 静态 demo | 品牌化、收银硬件适配、小程序 / APP 定制 |
+| 微服务后端 | 网关 + 7 provider + 4 BFF 骨架与 29 表 DDL | 点餐 / 收银 / 挂账 / 报表业务跑通与联调 |
+| 支付与打印 | 未接真实支付 | 微信 / 支付宝、聚合支付、小票与厨打对接 |
+| 部署 | Docker Compose 中间件 + 本地启动说明 | Nacos / MySQL / Redis / ES / RustFS 编排与 Nginx 部署 |
+| 多租户 | shop_id / store_id 隔离骨架 | 多租户运营、计费、配额与平台审计定制 |
+| 运维 | 自行维护 | 压测、监控、备份、升级与按年维护 |
 
-<p align="center"><sub>在线演示 · 扫码点餐菜单页</sub></p>
+常见合作方式：私有化部署、餐饮业务流程定制、收银硬件与支付对接、多租户 SaaS 落地与按年维护。报价按门店规模、端数量与对接范围算，不按仓库算；咨询写明「catering 商业咨询」，说清门店数、是否已有收银硬件 / 支付资质与部署环境，我按此出方案与报价。
 
-## License
+## 授权与联系
 
-本项目基于 Apache License 2.0 开源协议发布，详见 [LICENSE](LICENSE)。
-
-## 联系
-
-技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
+本项目基于 [Apache License 2.0](LICENSE) 开源，详见 [`LICENSE`](LICENSE)；商业定制与私有化交付请邮件联系。
 
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
-- 微信公众号：心飞为你飞
-- Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+- 微信公众号：心飞为你飞（扫码关注）
 
-## 商业交付方案
+<p align="center"><img src="docs/心飞为你飞.jpg" alt="心飞为你飞 公众号二维码" width="150"/></p>
 
-本仓源码以 Apache-2.0 协议开源，可自由修改与商用，不收授权费。若需要在此基础上部署上线、按你的业务改造，或由我方承担交付，请先看方案：
+- Gitee：[gitee.com/itxinfei/itxinfei-catering](https://gitee.com/itxinfei/itxinfei-catering)
+- GitHub：[github.com/itxinfei/itxinfei-catering](https://github.com/itxinfei/itxinfei-catering)
 
-- [在线查看方案](docs/paid/商业交付方案-catering.md)　|　[下载 Word 版](docs/paid/商业交付方案-catering.docx)
-- 咨询与报价：itxinfei@gmail.com
+---
+
+## FAQ
+
+**`next` monorepo 和 `itxinfei-catering-guanjia/yunyin/weixin` 是什么关系？**
+`itxinfei-catering-ui/next` 是当前主推的 pnpm workspace（operator / manager / cashier 为 Vue 3，microapp 为 React + Taro 4，共享 `@itxinfei/ui`、`@itxinfei/api`）；`guanjia`（包名 `itxinfei-catering-admin`）、`yunyin`（`itxinfei-catering-ops`）、`weixin`（Taro 多端）是早期前端工程，仍在仓内但不是当前主线，新功能优先在 `next` 中开发。
+
+**扫码点餐端为什么是 React + Taro，而其他三端是 Vue？**
+`next/apps/microapp` 面向微信小程序 / H5 多端，采用 React 18 + Taro 4.3.3；运营 / 管家 / 收银是 B 端后台与触屏台，采用 Vue 3.5 + Vite 8。两者通过 `@itxinfei/api` 与同一套 BFF / 后端契约对接。
+
+**为什么 SQL 脚本只有表结构、没有数据？**
+`deploy/sql/` 的 4 个 `V1__` 脚本共 29 张表、0 条 INSERT，`init.sql` 只负责建库；初始账号、门店、菜品与字典数据需自行准备或从内网交付物获取。文件名虽带 `V1__` 前缀，但当前未接入 Flyway 自动迁移，需手工按 operator → shop → store → order 顺序导入。
+
+**后端启动为什么报连不上 192.168.20.88 的 Nacos？**
+各服务 `application.yml` 默认 Nacos 地址是内网运行环境 `192.168.20.88:8848`。本地开发需设置 `SPRING_CLOUD_NACOS_DISCOVERY_SERVERADDR` 与 `SPRING_CLOUD_NACOS_CONFIG_SERVERADDR` 为 `127.0.0.1:8848`，并先用 `deploy/nacos/import.ps1` 导入配置集。
+
+**docker-compose 里的 `minio` 服务是不是 MinIO？**
+服务名保留为 `minio`，但镜像已替换为 RustFS（`docker.1ms.run/rustfs/rustfs@sha256:ee717072…`，S3 兼容，控制台 9009）；排障时按 RustFS 处理，桶名与 S3 端口不变。
+
+**四端分别对应哪些 BFF 和端口？**
+运营中心 operator-web（8083）、商家管家 enterprise-web（8081）、触屏收银 cash-web（8085）、扫码点餐 microapp-web（8087，`/microApp`）；统一经网关 8080 路由，业务 provider 端口见「架构」展开表。
+
+**多租户隔离是怎么做的？**
+网关统一注入租户上下文并做 Sa-Token 鉴权，MyBatis-Plus 按 shop_id / store_id 两级字段隔离，Redis 共享会话；但跨租户越权与租户头伪造需在安全测试中验证，不能仅依赖字段存在。
+
+**这套系统能直接用于真实餐饮门店吗？**
+它是学习与二次开发工程，覆盖四端业务骨架与微服务分层，但真实支付、小票 / 厨打打印、外卖对接、短信、生产部署与安全压测需自行补齐；生产使用前请完成端到端验收与合规评估。
+
+---
+
+## 参与贡献
+
+Issue 与 PR 都欢迎，方向先在 Issue 里聊清楚再动手。主分支统一为 `master`（不使用 `main`）；提交信息遵循 Conventional Commits（`type(scope): 中文简述`）。后端改动后在根目录执行 `mvn -DskipTests clean compile`（或按模块 `-pl <module> -am package`），前端改动在 `itxinfei-catering-ui/next` 执行 `pnpm install && pnpm build`。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
+---
+
+<p align="center"><sub>心飞餐饮 · JDK 25 · Spring Boot 4.0.10 · Spring Cloud 2025.1.5 · MyBatis-Plus 3.5.18.1 · Apache-2.0</sub></p>
