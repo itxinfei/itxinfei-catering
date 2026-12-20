@@ -304,6 +304,8 @@ pnpm dev                 # 启动全部应用；也可 pnpm --filter @itxinfei/m
 
 ---
 
+- [02-部署与运维.md](docs/wiki/02-部署与运维.md)
+
 ## 边界
 
 诚实说清楚，免得你踩坑：
