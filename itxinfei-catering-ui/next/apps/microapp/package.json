@@ -27,17 +27,17 @@
     "@tarojs/shared": "4.3.3",
     "@tarojs/taro": "4.3.3",
     "@itxinfei/api": "workspace:*",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   },
   "devDependencies": {
-    "@babel/preset-react": "^7.24.1",
-    "@pmmmwh/react-refresh-webpack-plugin": "^0.5.17",
+    "@babel/preset-react": "7.24.1",
+    "@pmmmwh/react-refresh-webpack-plugin": "0.5.17",
     "@tarojs/cli": "4.3.3",
     "@tarojs/webpack5-runner": "4.3.3",
-    "@types/react": "^18.3.12",
+    "@types/react": "18.3.12",
     "babel-preset-taro": "4.3.3",
-    "sass": "^1.83.0",
-    "typescript": "~5.8.3"
+    "sass": "1.83.0",
+    "typescript": "5.8.3"
   }
 }

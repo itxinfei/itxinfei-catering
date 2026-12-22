@@ -28,9 +28,9 @@
     "@itxinfei/api": "workspace:*"
   },
   "peerDependencies": {
-    "pinia": "^4.1.0",
-    "vue": "^3.5.0",
-    "vue-router": "^5.6.0"
+    "pinia": "4.1.0",
+    "vue": "3.5.0",
+    "vue-router": "5.6.0"
   },
   "devDependencies": {
     "typescript": "6.0.3",
