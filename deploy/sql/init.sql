@@ -1,4 +1,4 @@
--- xfcy 本地开发库初始化（阶段 5 冒烟）
+-- itxinfei-catering 本地开发库初始化（阶段 5 冒烟）
 -- 库名沿用代码现状（itxinfei_catering_*）；表结构由 deploy/sql/V1__itxinfei_catering_*.sql 产出并导入。
 -- 账号口径见《部署手册-中间件与数据》§3：root/123456 + 业务账号 xf/123456。
 CREATE DATABASE IF NOT EXISTS itxinfei_catering_operator DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;

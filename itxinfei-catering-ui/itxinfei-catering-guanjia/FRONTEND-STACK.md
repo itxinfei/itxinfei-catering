@@ -41,11 +41,11 @@
 - [ ] 启动页冒烟验收（dev server + 关键页登录走一遍）
 - [ ] yunyin 应用按同构模板复用（guānjiā 验证后照抄）
 - 迁移中发现并修复的真 bug：addShop/shopTable 局部函数与 api 同名递归、addTable ruleForm getter v-model 失效、loginRules key 永远不匹配、shopSet 下标越界、request.ts 成功分支误引 error
-- 排期定位：itxinfei-catering 先于 xfqx（模板同构一份改双应用，页面量小），xfqx 随后（116 页 + Avue 迁移点）
+- 排期定位：itxinfei-catering 先于 itxinfei-auth（模板同构一份改双应用，页面量小），itxinfei-auth 随后（116 页 + Avue 迁移点）
 
 ## 四、升级铁律
 
 1. 一次一队，改完 build 验证再进下一队（跨大版本中途停 = 制造新不统一）
 2. 全部精确版本号，不用 `^`/`~`
 3. 升完在本文档第三节勾进度，commit message 注明批次
-4. 组件库：基线统一 Element Plus，既有例外（xfjz TDesign / xfhj antd）记档不换
+4. 组件库：基线统一 Element Plus，既有例外（itxinfei-housekeeping TDesign / itxinfei-callcenter antd）记档不换

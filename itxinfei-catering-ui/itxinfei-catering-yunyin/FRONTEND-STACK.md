@@ -32,11 +32,11 @@
 - guānjiā 已做（d38b88b 双端同步）：构建栈 Vite 8/Vue 3/Pinia/vue-router 5/Element Plus 2.14.9 全落；store/layout/登录页迁毕；**41 个业务页 class 栈待迁**（方案与明细见 guānjiā 台账第三节）
 - yunyin 与 guānjiā 同构（差 chart 页）：guānjiā 迁完验证 build 后，yunyin 按同构模板批量复用
 - [ ] yunyin 等待 guānjiā 模板验证后迁移
-- 排期定位：itxinfei-catering 先于 xfqx（模板同构一份改双应用，页面量小），xfqx 随后（116 页 + Avue 迁移点）
+- 排期定位：itxinfei-catering 先于 itxinfei-auth（模板同构一份改双应用，页面量小），itxinfei-auth 随后（116 页 + Avue 迁移点）
 
 ## 四、升级铁律
 
 1. 一次一队，改完 build 验证再进下一队（跨大版本中途停 = 制造新不统一）
 2. 全部精确版本号，不用 `^`/`~`
 3. 升完在本文档第三节勾进度，commit message 注明批次
-4. 组件库：基线统一 Element Plus，既有例外（xfjz TDesign / xfhj antd）记档不换
+4. 组件库：基线统一 Element Plus，既有例外（itxinfei-housekeeping TDesign / itxinfei-callcenter antd）记档不换
