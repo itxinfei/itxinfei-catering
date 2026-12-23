@@ -5,14 +5,12 @@ packages:
 # Windows 下 pnpm 无法创建符号链接（os error 2），统一使用扁平化布局
 nodeLinker: hoisted
 
-# pnpm 12 起依赖构建脚本需显式批准，写在 package.json 的 pnpm 字段已不再读取
-onlyBuiltDependencies:
-  - esbuild
-  - '@parcel/watcher'
-  - '@swc/core'
-  - '@tarojs/binding'
-  - '@tarojs/cli'
-
-ignoredBuiltDependencies:
-  - core-js
-  - core-js-pure
+# pnpm 12 起依赖构建脚本需在 workspace 显式批准（package.json 的 pnpm 字段不再读取）
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  '@tarojs/binding': true
+  '@tarojs/cli': true
+  core-js: true
+  core-js-pure: true
+  esbuild: true

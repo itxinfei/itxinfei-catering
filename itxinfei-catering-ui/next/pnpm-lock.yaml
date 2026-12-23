@@ -1,3 +1,180 @@
+---
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    configDependencies: {}
+    packageManagerDependencies:
+      pnpm:
+        specifier: 12.23.0
+        version: 12.23.0
+
+packages:
+
+  '@pnpm/exe.android-arm64@12.23.0':
+    resolution: {integrity: sha512-oqZu9yFInENTRA9BKiOnEqOcpr5dNMDbquxq9zKFKJy0nEC385Vw0e4wlsOAlDh90iX94GND6Fc22FVL2O2SmQ==}
+    cpu: [arm64]
+    os: [android]
+
+  '@pnpm/exe.android-x64@12.23.0':
+    resolution: {integrity: sha512-fQRjE4Wno8ye0lxhYGmyqdcc6tv+tDGktEmgFzffZ7flp4BG/84VtdXn3i/O4BazgMbNuPdbM75aj7uDZwL7GQ==}
+    cpu: [x64]
+    os: [android]
+
+  '@pnpm/exe.darwin-arm64@12.23.0':
+    resolution: {integrity: sha512-ny5+L92frsfyV3/B3zadYQuU5kBV8o2TXB5WnhBUoJ/9Mz32FVglMr8g1HmUc01yfKkjopZ4rmF1G7vs68JxIg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@pnpm/exe.darwin-x64@12.23.0':
+    resolution: {integrity: sha512-+MNmpJSAzb9yc80d5l4VbZ/3Teh8xtlacATUyTAx6fELUK0xwmgFi05hqzg1sXLdAPij5gcIp82VvrqY5tzPrQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@pnpm/exe.freebsd-x64@12.23.0':
+    resolution: {integrity: sha512-AGfkooje58I9hh4xdSDyZCPLKvjrjuvlkKTK2gsTtj6wfhVTw1jz33wB1XbERt2/0odJdEfgnBPUIdalRnb7Fw==}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@pnpm/exe.linux-arm64-musl@12.23.0':
+    resolution: {integrity: sha512-C09Z3tFnPz7CYiae326dGlJcRUNCBtlJvMc04S9M8YKACebHHyamxCItLAisvGdHVf1BawtU9shV0FngjYxMwA==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@pnpm/exe.linux-arm64@12.23.0':
+    resolution: {integrity: sha512-RLby8T0CIWAbljrbmjaX6S3PYhMHnLbUp+IDcOmZIY1/+wy8hJoQpjMPZlV4VJIGl8lZKUXtxJcLJ2XZ1z2SVw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-loong64@12.23.0':
+    resolution: {integrity: sha512-XytxNoKD9/PcugxRHmBptRNDxUYwBtQZwBauJ3lKXFJ3sqHPZSjjFxIMX4HTWQn7FqCVnQlF+tbewjUnvQz0dQ==}
+    cpu: [loong64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-ppc64@12.23.0':
+    resolution: {integrity: sha512-1h9+mBpdmlFA5LW6fAfd5UnLgHakNkEsS1R67mEXY1J6WLLnZcWFJs7Cbde0BD034CRTUa99MaILAuSs2ERf7Q==}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-riscv64@12.23.0':
+    resolution: {integrity: sha512-SlPz2UxUshIxgyBRKT0PHncYr2pIoFOxf6WR68HCkhGmASGljYlYYwRVfefgoIPM603x4Fcge9/B1Z3aIq1bSQ==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-s390x@12.23.0':
+    resolution: {integrity: sha512-Hk8jKY0i9sjyKPJFYC71lu7Mq5ahb5sWT2zCqNxzzBCrivvCqv5GVfZurLETC5TsSusE9TRWFpynLgG+iaXmSA==}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-x64-musl@12.23.0':
+    resolution: {integrity: sha512-7+9bD4LBQ5r+7nLnIhDgMnvMm7a7cfc28NogU3NY1sM0+0Jz7K+IwxZb4BJDY/AN1s3F26TgZ3az/bjeCshmXA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@pnpm/exe.linux-x64@12.23.0':
+    resolution: {integrity: sha512-vu/N1nUJxLA0IIumbxL/rR6leGA+++SQY0XL+5KPJ1O2kyvzJoLQYL1ibLGO7TRqsZ90wclboEdhIIWvr3Qsig==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.netbsd-x64@12.23.0':
+    resolution: {integrity: sha512-c85UPtAJfPR5+ghXS8UGRQlgxwqvz2PFaPaEzIVwUdBU+5DB4X2iuMAMlMXWS6hJ/OjqhKM6tpwyEc4Kkz40Fg==}
+    cpu: [x64]
+    os: [netbsd]
+
+  '@pnpm/exe.win32-arm64@12.23.0':
+    resolution: {integrity: sha512-lx0B8HPaUEG/ovIC0PmA6HhMhXh6ud0pAWVTDNxZvAfAzuGm0RM78SCT/oBY80lbJnwA9al4sTUroqozZK9hVA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@pnpm/exe.win32-x64@12.23.0':
+    resolution: {integrity: sha512-OnbBaQWQcw31m5APFNKcM8kdmM6H7k8MoaOnA2m1LsWAHX7AZKB5cdJfNwhHGBfkURcwWk1bnMXBdllujMiCFw==}
+    cpu: [x64]
+    os: [win32]
+
+  pnpm@12.23.0:
+    resolution: {integrity: sha512-AtqU/68TP0YHQyKv5VL5DUC19xriWa77zNrMUIWx1hfpjWXgEx9XSLm2dEWXjuUFXX1ZpHPx7vDVBIVP781ZdQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+snapshots:
+
+  '@pnpm/exe.android-arm64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.android-x64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.darwin-arm64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.darwin-x64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.freebsd-x64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.linux-arm64-musl@12.23.0':
+    optional: true
+
+  '@pnpm/exe.linux-arm64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.linux-loong64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.linux-ppc64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.linux-riscv64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.linux-s390x@12.23.0':
+    optional: true
+
+  '@pnpm/exe.linux-x64-musl@12.23.0':
+    optional: true
+
+  '@pnpm/exe.linux-x64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.netbsd-x64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.win32-arm64@12.23.0':
+    optional: true
+
+  '@pnpm/exe.win32-x64@12.23.0':
+    optional: true
+
+  pnpm@12.23.0:
+    optionalDependencies:
+      '@pnpm/exe.android-arm64': 12.23.0
+      '@pnpm/exe.android-x64': 12.23.0
+      '@pnpm/exe.darwin-arm64': 12.23.0
+      '@pnpm/exe.darwin-x64': 12.23.0
+      '@pnpm/exe.freebsd-x64': 12.23.0
+      '@pnpm/exe.linux-arm64': 12.23.0
+      '@pnpm/exe.linux-arm64-musl': 12.23.0
+      '@pnpm/exe.linux-loong64': 12.23.0
+      '@pnpm/exe.linux-ppc64': 12.23.0
+      '@pnpm/exe.linux-riscv64': 12.23.0
+      '@pnpm/exe.linux-s390x': 12.23.0
+      '@pnpm/exe.linux-x64': 12.23.0
+      '@pnpm/exe.linux-x64-musl': 12.23.0
+      '@pnpm/exe.netbsd-x64': 12.23.0
+      '@pnpm/exe.win32-arm64': 12.23.0
+      '@pnpm/exe.win32-x64': 12.23.0
+
+---
 lockfileVersion: '9.0'
 
 settings:
@@ -78,15 +255,18 @@ importers:
 
   apps/microapp:
     dependencies:
+      '@itxinfei/api':
+        specifier: workspace:*
+        version: link:../../packages/api
       '@tarojs/components':
         specifier: 4.3.3
-        version: 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+        version: 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       '@tarojs/plugin-framework-react':
         specifier: 4.3.3
         version: 4.3.3(@pmmmwh/react-refresh-webpack-plugin@0.5.17(react-refresh@0.14.2)(type-fest@2.19.0)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(react@18.3.1)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       '@tarojs/plugin-platform-h5':
         specifier: 4.3.3
-        version: 4.3.3(339a4736dbb72471308a15887a619dfa)
+        version: 4.3.3(7952f827b1f738785a03cd3c21f96fca)
       '@tarojs/plugin-platform-weapp':
         specifier: 4.3.3
         version: 4.3.3(@tarojs/service@4.3.3)(@tarojs/shared@4.3.3)
@@ -95,7 +275,7 @@ importers:
         version: 4.3.3(react@18.3.1)
       '@tarojs/router':
         specifier: 4.3.3
-        version: 4.3.3(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@tarojs/taro@4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))
+        version: 4.3.3(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@tarojs/taro@4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))
       '@tarojs/runtime':
         specifier: 4.3.3
         version: 4.3.3
@@ -104,40 +284,37 @@ importers:
         version: 4.3.3
       '@tarojs/taro':
         specifier: 4.3.3
-        version: 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
-      '@itxinfei/api':
-        specifier: workspace:*
-        version: link:../../packages/api
+        version: 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       react:
-        specifier: ^18.3.1
+        specifier: 18.3.1
         version: 18.3.1
       react-dom:
-        specifier: ^18.3.1
+        specifier: 18.3.1
         version: 18.3.1(react@18.3.1)
     devDependencies:
       '@babel/preset-react':
-        specifier: ^7.24.1
-        version: 7.29.7(@babel/core@7.29.13)
+        specifier: 7.24.1
+        version: 7.24.1(@babel/core@7.29.13)
       '@pmmmwh/react-refresh-webpack-plugin':
-        specifier: ^0.5.17
+        specifier: 0.5.17
         version: 0.5.17(react-refresh@0.14.2)(type-fest@2.19.0)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       '@tarojs/cli':
         specifier: 4.3.3
         version: 4.3.3(@types/node@26.6.6)
       '@tarojs/webpack5-runner':
         specifier: 4.3.3
-        version: 4.3.3(@babel/core@7.29.13)(@swc/core@1.3.96)(@tarojs/runtime@4.3.3)(less@3.13.1)(postcss@8.5.34)(sass@1.108.2)(stylus@0.64.0)(typescript@5.8.3)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+        version: 4.3.3(@babel/core@7.29.13)(@swc/core@1.3.96)(@tarojs/runtime@4.3.3)(less@3.13.1)(postcss@8.5.34)(sass@1.83.0)(stylus@0.64.0)(typescript@5.8.3)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       '@types/react':
-        specifier: ^18.3.12
-        version: 18.3.31
+        specifier: 18.3.12
+        version: 18.3.12
       babel-preset-taro:
         specifier: 4.3.3
-        version: 4.3.3(@babel/core@7.29.13)(@babel/plugin-transform-typescript@7.29.15(@babel/core@7.29.13))(@babel/preset-react@7.29.7(@babel/core@7.29.13))(react-refresh@0.14.2)
+        version: 4.3.3(@babel/core@7.29.13)(@babel/plugin-transform-typescript@7.29.15(@babel/core@7.29.13))(@babel/preset-react@7.24.1(@babel/core@7.29.13))(react-refresh@0.14.2)
       sass:
-        specifier: ^1.83.0
-        version: 1.108.2
+        specifier: 1.83.0
+        version: 1.83.0
       typescript:
-        specifier: ~5.8.3
+        specifier: 5.8.3
         version: 5.8.3
 
   apps/operator:
@@ -199,8 +376,8 @@ importers:
   packages/api:
     dependencies:
       axios:
-        specifier: ^1.7.9
-        version: 1.21.1
+        specifier: 1.7.9
+        version: 1.7.9
     devDependencies:
       typescript:
         specifier: 6.0.3
@@ -218,14 +395,14 @@ importers:
         specifier: workspace:*
         version: link:../api
       pinia:
-        specifier: ^4.1.0
-        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
+        specifier: 4.1.0
+        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.0(typescript@6.0.3))
       vue:
-        specifier: ^3.5.0
-        version: 3.5.46(typescript@6.0.3)
+        specifier: 3.5.0
+        version: 3.5.0(typescript@6.0.3)
       vue-router:
-        specifier: ^5.6.0
-        version: 5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.3.4)(rollup@3.30.0)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(stylus@0.64.0)(terser@5.51.4))(vue@3.5.46(typescript@6.0.3))(webpack@5.91.0(esbuild@0.28.2))
+        specifier: 5.6.0
+        version: 5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.0(typescript@6.0.3)))(rolldown@1.3.4)(rollup@3.30.0)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(stylus@0.64.0)(terser@5.51.4))(vue@3.5.0(typescript@6.0.3))(webpack@5.91.0(esbuild@0.28.2))
     devDependencies:
       typescript:
         specifier: 6.0.3
@@ -249,10 +426,10 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       '@vue/test-utils':
-        specifier: ^2.4.11
-        version: 2.6.0(@vue/compiler-dom@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@6.0.3))
+        specifier: 2.4.11
+        version: 2.4.11(@vue/compiler-dom@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@6.0.3))
       jsdom:
-        specifier: ^24.1.3
+        specifier: 24.1.3
         version: 24.1.3
       typescript:
         specifier: 6.0.3
@@ -843,8 +1020,8 @@ packages:
     peerDependencies:
       '@babel/core': ^7.0.0-0 || ^8.0.0-0 <8.0.0
 
-  '@babel/preset-react@7.29.7':
-    resolution: {integrity: sha512-C+PV1TFUPTmBQGoPBL8j2QmLpZ117YTCwxIZeJOM96GbYMFSc7/pOXU5lVykwnZxyTqQxRsvoRk6f2FktZgGHA==}
+  '@babel/preset-react@7.24.1':
+    resolution: {integrity: sha512-eFa8up2/8cZXLIpkafhaADTXSnl7IsUFCYenRWrARBz0/qZwcT0RBXpys0LJU4+WfPoF2ZG6ew6s2V6izMCwRA==}
     engines: {node: '>=6.9.0'}
     peerDependencies:
       '@babel/core': ^7.0.0-0
@@ -1319,8 +1496,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@one-ini/wasm@0.2.1':
-    resolution: {integrity: sha512-TUqERXGNTifZ9y2g3wPxQrw3HpHv/02DsW3D90T9x0hhonrL1ZqpSmNrU2XkoIq0fP1N6gZfVQzy2Fw1ZvGBNg==}
+  '@one-ini/wasm@0.1.1':
+    resolution: {integrity: sha512-XuySG1E38YScSJoMlqovLru4KTUNSjgVTIjyh7qMX6aNN5HY5Ct5LhRJdxO79JtTzKfzV/bnWpz+zquYrISsvw==}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -2111,8 +2288,8 @@ packages:
   '@types/range-parser@1.2.7':
     resolution: {integrity: sha512-hKormJbkJqzQGhziax5PItDUTMAM9uE2XXQmM37dyd4hVM+5aVl7oVxMVUiVQn2oCQFN/LKCZdvSM0pFRqbSmQ==}
 
-  '@types/react@18.3.31':
-    resolution: {integrity: sha512-vfEqpXTvwT91yhmwdfouStN2hSKwTvyRs8qpLfADyrq/kxDw0hZM7Wk9Ug1FELj8hIby+S/+kQCSRFF32nv2Qw==}
+  '@types/react@18.3.12':
+    resolution: {integrity: sha512-D2wOSq/d6Agt28q7rSI3jhU7G6aiuzljDGZ2hTZHIkrTLUI+AF3WMeKkEZ9nN2fkBAlcktT6vcZjDFiIhMYEQw==}
 
   '@types/responselike@1.0.3':
     resolution: {integrity: sha512-H/+L+UkTV33uf49PH5pCAUBVPNj2nDBXTN+qS1dOwyyg24l3CcicicCA7ca+HMvJBZcFgl5r8e+RR6elsb4Lyw==}
@@ -2242,14 +2419,26 @@ packages:
       vue:
         optional: true
 
+  '@vue/compiler-core@3.5.0':
+    resolution: {integrity: sha512-ja7cpqAOfw4tyFAxgBz70Z42miNDeaqTxExTsnXDLomRpqfyCgyvZvFp482fmsElpfvsoMJUsvzULhvxUTW6Iw==}
+
   '@vue/compiler-core@3.5.46':
     resolution: {integrity: sha512-yb+N8/mgBcoeqCJPVyJI/D3OphLrSMXnB3ZQUNmRLU/1fsMW4bFfdJWNi9oIj7+EA3ULKKkP7b/VCpcYQYeiuQ==}
+
+  '@vue/compiler-dom@3.5.0':
+    resolution: {integrity: sha512-xYjUybWZXl+1R/toDy815i4PbeehL2hThiSGkcpmIOCy2HoYyeeC/gAWK/Y/xsoK+GSw198/T5O31bYuQx5uvQ==}
 
   '@vue/compiler-dom@3.5.46':
     resolution: {integrity: sha512-Bj3lCSw3DQnDRDxw115XqdLDd0+18Nftlgd8OXSGG+ud74hxJIE17eYrM+VWgQrTMsvJbLh9Hzf2MkwAzru36Q==}
 
+  '@vue/compiler-sfc@3.5.0':
+    resolution: {integrity: sha512-B9DgLtrqok2GLuaFjLlSL15ZG3ZDBiitUH1ecex9guh/ZcA5MCdwuVE6nsfQxktuZY/QY0awJ35/ripIviCQTQ==}
+
   '@vue/compiler-sfc@3.5.46':
     resolution: {integrity: sha512-hjUvMxGh+QIgegwksfp6BRBYleE/a8veZHvTR6sa+o+bM4HU+WnrUZlhN0X+pDcsl8Lhwmbu72xPvLMk3XUwog==}
+
+  '@vue/compiler-ssr@3.5.0':
+    resolution: {integrity: sha512-E263QZmA1dqRd7c3u/sWTLRMpQOT0aZ8av/L9SoD/v/BVMZaWFHPUUBswS+bzrfvG2suJF8vSLKx6k6ba5SUdA==}
 
   '@vue/compiler-ssr@3.5.46':
     resolution: {integrity: sha512-qebChL3aP0m1k+TlSf+fZWvOwAf3flBCi5o+n01ykR3DX4mTIWheFltmoiQ12+z66/4cGeXqbB2P7sPWkGhQNQ==}
@@ -2266,23 +2455,40 @@ packages:
   '@vue/language-core@3.3.14':
     resolution: {integrity: sha512-kRB+3hHg0c+BdD1XLAvwjVMQd5pC05zijSlPDRI3ERvC/s04JlRs5upy2KjeMg/9m9oD5zuMVh9yVvkKfZqoJg==}
 
+  '@vue/reactivity@3.5.0':
+    resolution: {integrity: sha512-Ew3F5riP3B3ZDGjD3ZKb9uZylTTPSqt8hAf4sGbvbjrjDjrFb3Jm15Tk1/w7WwTE5GbQ2Qhwxx1moc9hr8A/OQ==}
+
   '@vue/reactivity@3.5.46':
     resolution: {integrity: sha512-+FHtYTvGxgFoX3oRs7soz6JHizGv50Q26WJN6PWtXuTLXRfkfUpDUTRuoTA/kiZVVt8NMeMpsPQLh9h++ReUjQ==}
+
+  '@vue/runtime-core@3.5.0':
+    resolution: {integrity: sha512-mQyW0F9FaNRdt8ghkAs+BMG3iQ7LGgWKOpkzUzR5AI5swPNydHGL5hvVTqFaeMzwecF1g0c86H4yFQsSxJhH1w==}
 
   '@vue/runtime-core@3.5.46':
     resolution: {integrity: sha512-eJUzKAUaHAmtnys/l9qduPzUnBrYMkmsCU7TN+vbSOSpm8kcETT7nacKxIO4MBej/XiOraVzq+lSeZv7o1//jQ==}
 
+  '@vue/runtime-dom@3.5.0':
+    resolution: {integrity: sha512-NQQXjpdXgyYVJ2M56FJ+lSJgZiecgQ2HhxhnQBN95FymXegRNY/N2htI7vOTwpP75pfxhIeYOJ8mE8sW8KAW6A==}
+
   '@vue/runtime-dom@3.5.46':
     resolution: {integrity: sha512-6L7lbBvXTYBFFjIt25a0pgdpmn3Ns8RqUnNVibRzF4bgyiWJvqOhKEV5MXYWKlCttZE3aGeJN8mveo+6IrIKXA==}
+
+  '@vue/server-renderer@3.5.0':
+    resolution: {integrity: sha512-HyDIFUg+l7L4PKrEnJlCYWHUOlm6NxZhmSxIefZ5MTYjkIPfDfkwhX7hqxAQHfgIAE1uLMLQZwuNR/ozI0NhZg==}
+    peerDependencies:
+      vue: 3.5.0
 
   '@vue/server-renderer@3.5.46':
     resolution: {integrity: sha512-4mc0YWREc6OZ5pDCigvKPDzIUV+aciiH92yvyTS6xaHHxW/80rMceQQn11pYe7OEEBt2YQgYWR9zF8QF30GJUQ==}
 
+  '@vue/shared@3.5.0':
+    resolution: {integrity: sha512-m9IgiteBpCkFaMNwCOBkFksA7z8QiKc30ooRuoXWUFRDu0mGyNPlFHmbncF0/Kra1RlX8QrmBbRaIxVvikaR0Q==}
+
   '@vue/shared@3.5.46':
     resolution: {integrity: sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==}
 
-  '@vue/test-utils@2.6.0':
-    resolution: {integrity: sha512-kTB6s2p34cA/xXSpt17G0enU9A3F3pdm+o5GZgE3WGXXXpXJ5SVBsRhgCJNCc+ekGAzY0T7Hjyo5yEfwencBlg==}
+  '@vue/test-utils@2.4.11':
+    resolution: {integrity: sha512-GDqaqZsA6m2E5vNzej0aYiIb6BX8xV9pNSbbbXKOfEYwg7ZNblVX8suyqmUBThq8VIrgAJNxn+z72hVtUeiWHA==}
     peerDependencies:
       '@vue/compiler-dom': 3.x
       '@vue/server-renderer': 3.x
@@ -2342,9 +2548,9 @@ packages:
   '@xtuc/long@4.2.2':
     resolution: {integrity: sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==}
 
-  abbrev@5.0.0:
-    resolution: {integrity: sha512-/XrFJgzQQQHpti1raDJC6m4ws6aNktmjBlhk8Fdlk7LwCEuDoieEJJY9OFHjfiFJFFRM2tK+Ky/IsfbbmlMu1w==}
-    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+  abbrev@2.0.0:
+    resolution: {integrity: sha512-6/mh1E2u2YgEsCHdY0Yx5oW+61gZU+1vXaoiHHrpKeuRNNgFvS+/jrwHiQhB5apAf5oB7UB7E19ol2R2LKH8hQ==}
+    engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
   abortcontroller-polyfill@1.7.8:
     resolution: {integrity: sha512-9f1iZ2uWh92VcrU9Y8x+LdM4DLj75VE0MJB8zuF1iUnroEptStw+DQ8EQPMUdfe5k+PkB1uUfDQfWbhstH8LrQ==}
@@ -2519,6 +2725,9 @@ packages:
 
   axios@1.21.1:
     resolution: {integrity: sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==}
+
+  axios@1.7.9:
+    resolution: {integrity: sha512-LhLcE7Hbiryz8oMDdDptSrWowmB4Bl6RCt6sIJKpRB4XtVf0iEgewX3au/pJqm+Py1kCASkb/FFKjxQaLtxJvw==}
 
   babel-loader@8.2.1:
     resolution: {integrity: sha512-dMF8sb2KQ8kJl21GUjkW1HWmcsL39GOV5vnzjqrCzEPNY0S0UfMLnumidiwIajDSBmKhYf5iRW+HXaM4cvCKBw==}
@@ -2744,6 +2953,10 @@ packages:
     resolution: {integrity: sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==}
     engines: {node: '>= 8.10.0'}
 
+  chokidar@4.0.3:
+    resolution: {integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==}
+    engines: {node: '>= 14.16.0'}
+
   chokidar@5.0.0:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
@@ -2822,9 +3035,9 @@ packages:
     resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
     engines: {node: '>= 0.8'}
 
-  commander@14.0.3:
-    resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
-    engines: {node: '>=20'}
+  commander@10.0.1:
+    resolution: {integrity: sha512-y4Mg2tXshplEbSGzx7amzPwKKOCGuoSRP/CjEdwwk0FOGlUbq6lKuoyDZTNZkmxHdJtp54hdfY/JUrdL7Xfdug==}
+    engines: {node: '>=14'}
 
   commander@2.20.3:
     resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
@@ -3223,9 +3436,9 @@ packages:
   eastasianwidth@0.2.0:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
 
-  editorconfig@3.0.2:
-    resolution: {integrity: sha512-T0ix8GhtxyKVfUFEcvdNDt3YGqlwkFHbD4/5bgFUDgFmxhI/cSRAeJ87/Sz//Cq8Eam6JX/e23RkoFO71P7aAA==}
-    engines: {node: '>=20'}
+  editorconfig@1.0.7:
+    resolution: {integrity: sha512-e0GOtq/aTQhVdNyDU9e02+wz9oDDM+SIOQxWME2QRjzRX5yyLAuHDE+0aE8vHb9XRC8XD37eO2u57+F09JqFhw==}
+    engines: {node: '>=14'}
     hasBin: true
 
   ee-first@1.1.1:
@@ -3664,10 +3877,6 @@ packages:
     resolution: {integrity: sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==}
     hasBin: true
 
-  glob@13.0.7:
-    resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
-    engines: {node: 18 || 20 || >=22}
-
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
     deprecated: Glob versions prior to v9 are no longer supported
@@ -4078,8 +4287,8 @@ packages:
   joi@17.13.9:
     resolution: {integrity: sha512-llFCT2rVtfwgBCaIqxtjim+iHqrgss4ONiGSYiiGH9jnjWq90ppSRffqmqKvwpa8W+YfILyQV6XyGcegXX2T4g==}
 
-  js-beautify@2.0.3:
-    resolution: {integrity: sha512-cyFbh3tkPhknnTD/0bLf0T0yy2ZIbqL05mttzbt4y1Zfr7NxqXQZ62dkBLKs3oHH/lpjmDRAnciJiSUyOy8XwQ==}
+  js-beautify@1.15.4:
+    resolution: {integrity: sha512-9/KXeZUKKJwqCXUdBxFJ3vPh467OCckSBmYDwSK/EtV090K+iMJ7zx2S3HLVDIWFQdqMIsZWbnaGiba18aWhaA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -4365,10 +4574,6 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.5.3:
-    resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
-    engines: {node: 20 || >=22}
-
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
@@ -4590,9 +4795,9 @@ packages:
     resolution: {integrity: sha512-PfvofsGQ+MiOQIPkX9fU8ELUWmy5zL74CdQaph/ismKszfFkfwXaw0cGiwbwym2hT9k5+mdyl8O5WQ1MD8EHmA==}
     engines: {node: '>=18'}
 
-  nopt@10.0.1:
-    resolution: {integrity: sha512-df3sBr/6ax9hSGuC3CspvLlbnX8cP5L5nZwXF8cGN8l0zSWR6BvzmQ6jPUKjvo6+/xdpkNvEcucBNUdBeeV13g==}
-    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+  nopt@7.2.1:
+    resolution: {integrity: sha512-taM24ViiimT/XntxbPyJQzCG+p4EKOpgD3mxFwW38mGjVUrfERQOeY4EDHjdnptttfHuHQXFx+lTP08Q+mLa/w==}
+    engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
     hasBin: true
 
   normalize-path@3.0.0:
@@ -4790,10 +4995,6 @@ packages:
   path-scurry@1.11.1:
     resolution: {integrity: sha512-Xa4Nw17FS9ApQFJ9umLiJS4orGjm7ZzwUrwamcGQuHSzDyth9boKDaycYdDcZDuqYATXw4HFXgaqWTctW/v1HA==}
     engines: {node: '>=16 || 14 >=14.18'}
-
-  path-scurry@2.0.2:
-    resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
-    engines: {node: 18 || 20 || >=22}
 
   path-to-regexp@0.1.13:
     resolution: {integrity: sha512-A/AGNMFN3c8bOlvV9RreMdrv7jsmF9XIfDeCd87+I8RNg6s78BhJxMu69NEMHBSJFxKidViTEdruRwEk/WIKqA==}
@@ -5170,6 +5371,9 @@ packages:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
     engines: {node: '>= 0.10'}
 
+  proxy-from-env@1.1.0:
+    resolution: {integrity: sha512-D+zkORCbA9f1tdWRK0RaCR3GPv50cMxcrz4X8k5LTSUD1Dkw47mKJEZQNunItRTkWwgtaUSo1RVFRIG9ZXiFYg==}
+
   proxy-from-env@2.1.0:
     resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
     engines: {node: '>=10'}
@@ -5265,6 +5469,10 @@ packages:
   readdirp@3.6.0:
     resolution: {integrity: sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==}
     engines: {node: '>=8.10.0'}
+
+  readdirp@4.1.2:
+    resolution: {integrity: sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg==}
+    engines: {node: '>= 14.18.0'}
 
   readdirp@5.1.1:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
@@ -5421,6 +5629,11 @@ packages:
   sass@1.108.2:
     resolution: {integrity: sha512-kugK8djotnG9HQRPTOf36asKYlxg8rWWsNLYHOgWDIVOiZQqlRfKBgF4XXM6kfw146kIDMvm57B4GIkvDSyTzA==}
     engines: {node: '>=20.19.0'}
+    hasBin: true
+
+  sass@1.83.0:
+    resolution: {integrity: sha512-qsSxlayzoOjdvXMVLkzF84DJFc2HZEL/rFyGIKbbilYtAvlCxyuzUeff9LawTn4btVnLKg75Z8MMr1lxU1lfGw==}
+    engines: {node: '>=14.0.0'}
     hasBin: true
 
   sax@1.2.4:
@@ -6254,6 +6467,14 @@ packages:
     hasBin: true
     peerDependencies:
       typescript: '>=5.0.0'
+
+  vue@3.5.0:
+    resolution: {integrity: sha512-1t70favYoFijwfWJ7g81aTd32obGaAnKYE9FNyMgnEzn3F4YncRi/kqAHHKloG0VXTD8vBYMhbgLKCA+Sk6QDw==}
+    peerDependencies:
+      typescript: '*'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   vue@3.5.46:
     resolution: {integrity: sha512-0kW5CgfjMPBqmH158049SaE1muufp+K/ZyrwvSEwrwYky6QB7zL2y8kXfruneKb9O12eh0xAJL6CVSpzb9o0Kg==}
@@ -7186,7 +7407,7 @@ snapshots:
       '@babel/types': 7.29.15
       esutils: 2.0.3
 
-  '@babel/preset-react@7.29.7(@babel/core@7.29.13)':
+  '@babel/preset-react@7.24.1(@babel/core@7.29.13)':
     dependencies:
       '@babel/core': 7.29.13
       '@babel/helper-plugin-utils': 7.29.7
@@ -7569,7 +7790,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@one-ini/wasm@0.2.1': {}
+  '@one-ini/wasm@0.1.1': {}
 
   '@oxc-project/types@0.160.0': {}
 
@@ -7902,12 +8123,12 @@ snapshots:
       - debug
       - supports-color
 
-  '@tarojs/components-react@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.3)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))':
+  '@tarojs/components-react@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.3)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))':
     dependencies:
       '@babel/runtime': 7.29.15
-      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       '@tarojs/shared': 4.3.3
-      '@tarojs/taro': 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      '@tarojs/taro': 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       classnames: 2.5.1
       identity-obj-proxy: 3.0.0
       react: 18.3.1
@@ -7927,12 +8148,12 @@ snapshots:
       - webpack-chain
       - webpack-dev-server
 
-  '@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))':
+  '@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))':
     dependencies:
       '@stencil/core': 2.22.3
       '@tarojs/runtime': 4.3.3
       '@tarojs/shared': 4.3.3
-      '@tarojs/taro': 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      '@tarojs/taro': 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       classnames: 2.5.1
       hammerjs: 2.0.8
       hls.js: 1.7.4
@@ -7940,7 +8161,7 @@ snapshots:
       swiper: 11.1.15
       tslib: 2.9.1
     optionalDependencies:
-      '@types/react': 18.3.31
+      '@types/react': 18.3.12
       vue: 3.5.46(typescript@5.8.3)
     transitivePeerDependencies:
       - '@tarojs/helper'
@@ -8040,16 +8261,16 @@ snapshots:
       react: 18.3.1
       webpack: 5.91.0(@swc/core@1.3.96)(postcss@8.5.34)
 
-  '@tarojs/plugin-platform-h5@4.3.3(339a4736dbb72471308a15887a619dfa)':
+  '@tarojs/plugin-platform-h5@4.3.3(7952f827b1f738785a03cd3c21f96fca)':
     dependencies:
       '@babel/core': 7.29.13
-      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
-      '@tarojs/components-react': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.3)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      '@tarojs/components-react': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@3.30.0)(solid-js@2.0.3)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       '@tarojs/helper': 4.3.3
       '@tarojs/runtime': 4.3.3
       '@tarojs/service': 4.3.3
       '@tarojs/shared': 4.3.3
-      '@tarojs/taro-h5': 4.3.3(b4990b221bcbd7ce9993f59d890b5d1f)
+      '@tarojs/taro-h5': 4.3.3(c3cb4e3cc7baeab1285c41420c1db28c)
       babel-plugin-transform-taroapi: 4.3.3(@babel/core@7.29.13)
       change-case: 4.1.2
       lodash-es: 4.17.21
@@ -8082,11 +8303,11 @@ snapshots:
       react: 18.3.1
       react-reconciler: 0.29.0(react@18.3.1)
 
-  '@tarojs/router@4.3.3(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@tarojs/taro@4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))':
+  '@tarojs/router@4.3.3(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@tarojs/taro@4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))':
     dependencies:
       '@tarojs/runtime': 4.3.3
       '@tarojs/shared': 4.3.3
-      '@tarojs/taro': 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      '@tarojs/taro': 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       dingtalk-jsapi: 2.15.6
       history: 5.3.0
       mobile-detect: 1.4.5
@@ -8125,11 +8346,11 @@ snapshots:
 
   '@tarojs/shared@4.3.3': {}
 
-  '@tarojs/taro-h5@4.3.3(b4990b221bcbd7ce9993f59d890b5d1f)':
+  '@tarojs/taro-h5@4.3.3(c3cb4e3cc7baeab1285c41420c1db28c)':
     dependencies:
       '@tarojs/api': 4.3.3(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)
-      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
-      '@tarojs/router': 4.3.3(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@tarojs/taro@4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))
+      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      '@tarojs/router': 4.3.3(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@tarojs/taro@4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))
       '@tarojs/runtime': 4.3.3
       '@tarojs/shared': 4.3.3
       abortcontroller-polyfill: 1.7.8
@@ -8154,17 +8375,17 @@ snapshots:
       - '@swc/helpers'
       - supports-color
 
-  '@tarojs/taro@4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))':
+  '@tarojs/taro@4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(@tarojs/helper@4.3.3)(@tarojs/shared@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))':
     dependencies:
       '@tarojs/api': 4.3.3(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)
-      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.31)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.12)(html-webpack-plugin@5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(postcss@8.5.34)(rollup@3.30.0)(vue@3.5.46(typescript@5.8.3))(webpack-chain@6.5.1)(webpack-dev-server@4.15.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)))(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       '@tarojs/helper': 4.3.3
       '@tarojs/runtime': 4.3.3
       '@tarojs/shared': 4.3.3
       '@types/postcss-url': 10.0.4
       postcss: 8.5.34
     optionalDependencies:
-      '@types/react': 18.3.31
+      '@types/react': 18.3.12
       html-webpack-plugin: 5.6.8(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       rollup: 3.30.0
       vue: 3.5.46(typescript@5.8.3)
@@ -8185,7 +8406,7 @@ snapshots:
       - '@swc/helpers'
       - supports-color
 
-  '@tarojs/webpack5-runner@4.3.3(@babel/core@7.29.13)(@swc/core@1.3.96)(@tarojs/runtime@4.3.3)(less@3.13.1)(postcss@8.5.34)(sass@1.108.2)(stylus@0.64.0)(typescript@5.8.3)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))':
+  '@tarojs/webpack5-runner@4.3.3(@babel/core@7.29.13)(@swc/core@1.3.96)(@tarojs/runtime@4.3.3)(less@3.13.1)(postcss@8.5.34)(sass@1.83.0)(stylus@0.64.0)(typescript@5.8.3)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))':
     dependencies:
       '@babel/core': 7.29.13
       '@tarojs/helper': 4.3.3
@@ -8225,7 +8446,7 @@ snapshots:
       postcss-url: 10.1.4(postcss@8.5.34)
       regenerator-runtime: 0.11.1
       resolve-url-loader: 5.0.0
-      sass-loader: 14.2.1(sass@1.108.2)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
+      sass-loader: 14.2.1(sass@1.83.0)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       sax: 1.2.4
       style-loader: 3.3.4(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
       stylus-loader: 8.1.3(stylus@0.64.0)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
@@ -8240,7 +8461,7 @@ snapshots:
       webpackbar: 5.0.2(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34))
     optionalDependencies:
       less: 3.13.1
-      sass: 1.108.2
+      sass: 1.83.0
       stylus: 0.64.0
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -8398,7 +8619,7 @@ snapshots:
 
   '@types/range-parser@1.2.7': {}
 
-  '@types/react@18.3.31':
+  '@types/react@18.3.12':
     dependencies:
       '@types/prop-types': 15.7.15
       csstype: 3.2.4
@@ -8411,7 +8632,7 @@ snapshots:
 
   '@types/sass@1.45.0':
     dependencies:
-      sass: 1.108.2
+      sass: 1.83.0
 
   '@types/send@0.17.6':
     dependencies:
@@ -8533,6 +8754,16 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
+  '@vue-macros/common@3.1.4(vue@3.5.0(typescript@6.0.3))':
+    dependencies:
+      '@vue/compiler-sfc': 3.5.46
+      ast-kit: 2.2.0
+      local-pkg: 1.2.1
+      magic-string-ast: 1.0.3
+      unplugin-utils: 0.3.2
+    optionalDependencies:
+      vue: 3.5.0(typescript@6.0.3)
+
   '@vue-macros/common@3.1.4(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@vue/compiler-sfc': 3.5.46
@@ -8543,6 +8774,14 @@ snapshots:
     optionalDependencies:
       vue: 3.5.46(typescript@6.0.3)
 
+  '@vue/compiler-core@3.5.0':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@vue/shared': 3.5.0
+      entities: 4.5.0
+      estree-walker: 2.0.2
+      source-map-js: 1.2.4
+
   '@vue/compiler-core@3.5.46':
     dependencies:
       '@babel/parser': 7.29.15
@@ -8551,10 +8790,27 @@ snapshots:
       estree-walker: 2.0.2
       source-map-js: 1.2.4
 
+  '@vue/compiler-dom@3.5.0':
+    dependencies:
+      '@vue/compiler-core': 3.5.0
+      '@vue/shared': 3.5.0
+
   '@vue/compiler-dom@3.5.46':
     dependencies:
       '@vue/compiler-core': 3.5.46
       '@vue/shared': 3.5.46
+
+  '@vue/compiler-sfc@3.5.0':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@vue/compiler-core': 3.5.0
+      '@vue/compiler-dom': 3.5.0
+      '@vue/compiler-ssr': 3.5.0
+      '@vue/shared': 3.5.0
+      estree-walker: 2.0.2
+      magic-string: 0.30.21
+      postcss: 8.5.34
+      source-map-js: 1.2.4
 
   '@vue/compiler-sfc@3.5.46':
     dependencies:
@@ -8567,6 +8823,11 @@ snapshots:
       magic-string: 0.30.21
       postcss: 8.5.33
       source-map-js: 1.2.4
+
+  '@vue/compiler-ssr@3.5.0':
+    dependencies:
+      '@vue/compiler-dom': 3.5.0
+      '@vue/shared': 3.5.0
 
   '@vue/compiler-ssr@3.5.46':
     dependencies:
@@ -8596,14 +8857,30 @@ snapshots:
       path-browserify: 1.0.1
       picomatch: 4.0.7
 
+  '@vue/reactivity@3.5.0':
+    dependencies:
+      '@vue/shared': 3.5.0
+
   '@vue/reactivity@3.5.46':
     dependencies:
       '@vue/shared': 3.5.46
+
+  '@vue/runtime-core@3.5.0':
+    dependencies:
+      '@vue/reactivity': 3.5.0
+      '@vue/shared': 3.5.0
 
   '@vue/runtime-core@3.5.46':
     dependencies:
       '@vue/reactivity': 3.5.46
       '@vue/shared': 3.5.46
+
+  '@vue/runtime-dom@3.5.0':
+    dependencies:
+      '@vue/reactivity': 3.5.0
+      '@vue/runtime-core': 3.5.0
+      '@vue/shared': 3.5.0
+      csstype: 3.2.4
 
   '@vue/runtime-dom@3.5.46':
     dependencies:
@@ -8612,18 +8889,26 @@ snapshots:
       '@vue/shared': 3.5.46
       csstype: 3.2.4
 
+  '@vue/server-renderer@3.5.0(vue@3.5.0(typescript@6.0.3))':
+    dependencies:
+      '@vue/compiler-ssr': 3.5.0
+      '@vue/shared': 3.5.0
+      vue: 3.5.0(typescript@6.0.3)
+
   '@vue/server-renderer@3.5.46':
     dependencies:
       '@vue/compiler-ssr': 3.5.46
       '@vue/runtime-dom': 3.5.46
       '@vue/shared': 3.5.46
 
+  '@vue/shared@3.5.0': {}
+
   '@vue/shared@3.5.46': {}
 
-  '@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@6.0.3))':
+  '@vue/test-utils@2.4.11(@vue/compiler-dom@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@vue/compiler-dom': 3.5.46
-      js-beautify: 2.0.3
+      js-beautify: 1.15.4
       vue: 3.5.46(typescript@6.0.3)
       vue-component-type-helpers: 3.3.14
     optionalDependencies:
@@ -8709,7 +8994,7 @@ snapshots:
 
   '@xtuc/long@4.2.2': {}
 
-  abbrev@5.0.0: {}
+  abbrev@2.0.0: {}
 
   abortcontroller-polyfill@1.7.8: {}
 
@@ -8881,6 +9166,14 @@ snapshots:
       - debug
       - supports-color
 
+  axios@1.7.9:
+    dependencies:
+      follow-redirects: 1.16.3
+      form-data: 4.0.6
+      proxy-from-env: 1.1.0
+    transitivePeerDependencies:
+      - debug
+
   babel-loader@8.2.1(@babel/core@7.29.13)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)):
     dependencies:
       '@babel/core': 7.29.13
@@ -8954,7 +9247,7 @@ snapshots:
       '@babel/core': 7.29.13
       lodash: 4.18.1
 
-  babel-preset-taro@4.3.3(@babel/core@7.29.13)(@babel/plugin-transform-typescript@7.29.15(@babel/core@7.29.13))(@babel/preset-react@7.29.7(@babel/core@7.29.13))(react-refresh@0.14.2):
+  babel-preset-taro@4.3.3(@babel/core@7.29.13)(@babel/plugin-transform-typescript@7.29.15(@babel/core@7.29.13))(@babel/preset-react@7.24.1(@babel/core@7.29.13))(react-refresh@0.14.2):
     dependencies:
       '@babel/core': 7.29.13
       '@babel/helper-plugin-utils': 7.29.7
@@ -8972,7 +9265,7 @@ snapshots:
       babel-plugin-transform-solid-jsx: 4.3.3(@babel/core@7.29.13)
       core-js: 3.51.0
     optionalDependencies:
-      '@babel/preset-react': 7.29.7(@babel/core@7.29.13)
+      '@babel/preset-react': 7.24.1(@babel/core@7.29.13)
       react-refresh: 0.14.2
     transitivePeerDependencies:
       - '@babel/plugin-transform-typescript'
@@ -9191,9 +9484,14 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
+  chokidar@4.0.3:
+    dependencies:
+      readdirp: 4.1.2
+
   chokidar@5.0.0:
     dependencies:
       readdirp: 5.1.1
+    optional: true
 
   chokidar@6.0.0:
     dependencies:
@@ -9266,7 +9564,7 @@ snapshots:
     dependencies:
       delayed-stream: 1.0.0
 
-  commander@14.0.3: {}
+  commander@10.0.1: {}
 
   commander@2.20.3: {}
 
@@ -9702,11 +10000,11 @@ snapshots:
 
   eastasianwidth@0.2.0: {}
 
-  editorconfig@3.0.2:
+  editorconfig@1.0.7:
     dependencies:
-      '@one-ini/wasm': 0.2.1
-      commander: 14.0.3
-      minimatch: 10.2.6
+      '@one-ini/wasm': 0.1.1
+      commander: 10.0.1
+      minimatch: 9.0.9
       semver: 7.7.4
 
   ee-first@1.1.1: {}
@@ -10232,12 +10530,6 @@ snapshots:
       package-json-from-dist: 1.0.1
       path-scurry: 1.11.1
 
-  glob@13.0.7:
-    dependencies:
-      minimatch: 10.2.3
-      minipass: 7.1.3
-      path-scurry: 2.0.2
-
   glob@7.2.3:
     dependencies:
       fs.realpath: 1.0.0
@@ -10691,13 +10983,13 @@ snapshots:
       '@sideway/formula': 3.0.1
       '@sideway/pinpoint': 2.0.0
 
-  js-beautify@2.0.3:
+  js-beautify@1.15.4:
     dependencies:
       config-chain: 1.1.13
-      editorconfig: 3.0.2
-      glob: 13.0.7
+      editorconfig: 1.0.7
+      glob: 10.4.5
       js-cookie: 3.0.8
-      nopt: 10.0.1
+      nopt: 7.2.1
 
   js-cookie@3.0.8: {}
 
@@ -10953,8 +11245,6 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lru-cache@11.5.3: {}
-
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
@@ -11050,6 +11340,7 @@ snapshots:
   minimatch@10.2.3:
     dependencies:
       brace-expansion: 5.0.13
+    optional: true
 
   minimatch@10.2.6:
     dependencies:
@@ -11149,9 +11440,9 @@ snapshots:
 
   node-releases@2.0.65: {}
 
-  nopt@10.0.1:
+  nopt@7.2.1:
     dependencies:
-      abbrev: 5.0.0
+      abbrev: 2.0.0
 
   normalize-path@3.0.0: {}
 
@@ -11349,11 +11640,6 @@ snapshots:
       lru-cache: 10.4.3
       minipass: 6.0.2
 
-  path-scurry@2.0.2:
-    dependencies:
-      lru-cache: 11.5.3
-      minipass: 7.1.3
-
   path-to-regexp@0.1.13: {}
 
   path-to-regexp@6.3.0: {}
@@ -11379,6 +11665,14 @@ snapshots:
   pify@3.0.0: {}
 
   pify@4.0.1: {}
+
+  pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.0(typescript@6.0.3)):
+    dependencies:
+      '@vue/devtools-api': 8.2.1
+      nostics: 1.4.0
+      vue: 3.5.0(typescript@6.0.3)
+    optionalDependencies:
+      typescript: 6.0.3
 
   pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)):
     dependencies:
@@ -11682,6 +11976,8 @@ snapshots:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
 
+  proxy-from-env@1.1.0: {}
+
   proxy-from-env@2.1.0: {}
 
   prr@1.0.1:
@@ -11786,6 +12082,8 @@ snapshots:
   readdirp@3.6.0:
     dependencies:
       picomatch: 2.3.2
+
+  readdirp@4.1.2: {}
 
   readdirp@5.1.1: {}
 
@@ -11924,16 +12222,25 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sass-loader@14.2.1(sass@1.108.2)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)):
+  sass-loader@14.2.1(sass@1.83.0)(webpack@5.91.0(@swc/core@1.3.96)(postcss@8.5.34)):
     dependencies:
       neo-async: 2.6.2
     optionalDependencies:
-      sass: 1.108.2
+      sass: 1.83.0
       webpack: 5.91.0(@swc/core@1.3.96)(postcss@8.5.34)
 
   sass@1.108.2:
     dependencies:
       chokidar: 5.0.0
+      immutable: 5.2.1
+      source-map-js: 1.2.4
+    optionalDependencies:
+      '@parcel/watcher': 2.6.0
+    optional: true
+
+  sass@1.83.0:
+    dependencies:
+      chokidar: 4.0.3
       immutable: 5.2.1
       source-map-js: 1.2.4
     optionalDependencies:
@@ -12002,7 +12309,7 @@ snapshots:
       loglevel: 1.9.2
       loglevel-plugin-prefix: 0.8.4
       pretty-bytes: 5.6.0
-      sass: 1.108.2
+      sass: 1.83.0
       tslib: 1.14.1
 
   scule@1.3.0: {}
@@ -12681,6 +12988,40 @@ snapshots:
 
   vue-component-type-helpers@3.3.14: {}
 
+  vue-router@5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.0(typescript@6.0.3)))(rolldown@1.3.4)(rollup@3.30.0)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(stylus@0.64.0)(terser@5.51.4))(vue@3.5.0(typescript@6.0.3))(webpack@5.91.0(esbuild@0.28.2)):
+    dependencies:
+      '@vue-macros/common': 3.1.4(vue@3.5.0(typescript@6.0.3))
+      '@vue/devtools-api': 8.2.1
+      ast-walker-scope: 0.10.0
+      chokidar: 6.0.0
+      confbox: 0.3.2
+      local-pkg: 2.0.0
+      magic-string: 1.4.5
+      mlly: 1.8.2
+      muggle-string: 1.0.6
+      nostics: 1.4.0
+      pathe: 2.0.3
+      picomatch: 4.0.7
+      scule: 1.3.0
+      tinyglobby: 0.2.17
+      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@3.30.0)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(stylus@0.64.0)(terser@5.51.4))(webpack@5.91.0(esbuild@0.28.2))
+      unplugin-utils: 0.3.2
+      vue: 3.5.0(typescript@6.0.3)
+    optionalDependencies:
+      '@vue/compiler-sfc': 3.5.46
+      pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.0(typescript@6.0.3))
+      vite: 8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(stylus@0.64.0)(terser@5.51.4)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - bun-types-no-globals
+      - esbuild
+      - rolldown
+      - rollup
+      - unloader
+      - webpack
+
   vue-router@5.6.0(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(rolldown@1.3.4)(rollup@3.30.0)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(stylus@0.64.0)(terser@5.51.4))(vue@3.5.46(typescript@6.0.3))(webpack@5.91.0(esbuild@0.28.2)):
     dependencies:
       '@vue-macros/common': 3.1.4(vue@3.5.46(typescript@6.0.3))
@@ -12719,6 +13060,16 @@ snapshots:
     dependencies:
       '@volar/typescript': 2.4.30(typescript@6.0.3)
       '@vue/language-core': 3.3.14
+      typescript: 6.0.3
+
+  vue@3.5.0(typescript@6.0.3):
+    dependencies:
+      '@vue/compiler-dom': 3.5.0
+      '@vue/compiler-sfc': 3.5.0
+      '@vue/runtime-dom': 3.5.0
+      '@vue/server-renderer': 3.5.0(vue@3.5.0(typescript@6.0.3))
+      '@vue/shared': 3.5.0
+    optionalDependencies:
       typescript: 6.0.3
 
   vue@3.5.46(typescript@5.8.3):
