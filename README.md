@@ -9,11 +9,11 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-catering/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-catering/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-catering/demo/manager/"><b>🏠 门店管家</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-catering/demo/cashier/"><b>💰 收银点餐台</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-catering/demo/miniapp/"><b>🍜 扫码点餐</b></a>
+  <a href="https://itxinfei-catering.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-catering.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-catering.pages.dev/demo/manager/"><b>🏠 门店管家</b></a> ·
+  <a href="https://itxinfei-catering.pages.dev/demo/cashier/"><b>💰 收银点餐台</b></a> ·
+  <a href="https://itxinfei-catering.pages.dev/demo/miniapp/"><b>🍜 扫码点餐</b></a>
 </p>
 
 <p align="center">
