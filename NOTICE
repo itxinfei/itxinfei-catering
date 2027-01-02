@@ -7,4 +7,8 @@ Copyright 2026 itxinfei（心飞为你飞）
 
 本项目包含源自 尚未核实 的代码 / 设计元素。该部分原始著作权归原作者所有，许可以其上游发布时附带的许可证为准（原始许可尚待核实）；本仓 LICENSE 仅覆盖我方改写与新增部分，不构成对上游代码的再许可。
 
+内置第三方库副本：
+
+itxinfei-catering-ui/itxinfei-catering-weixin/src/utils/stomp.js 为 Stomp Over WebSocket（stomp-websocket）客户端库的 CoffeeScript 生成副本，原始许可 Apache License 2.0，版权归 Jeff Mesnil（Copyright (C) 2010-2013）与 FuseSource, Inc.（Copyright (C) 2012）所有；本仓未改写该文件，其原有许可与版权声明不因本仓 LICENSE 而改变。
+
 本 NOTICE 仅出于归属声明目的而提供，不替代、也不修改任何第三方的许可条款。
